@@ -57,7 +57,9 @@ def force_answer(model, tok, texts: list[str], cands: list[str], bs: int) -> lis
         inp = torch.tensor([[pad] * (m - len(x)) + x for x in enc], device=dev)
         att = torch.tensor([[0] * (m - len(x)) + [1] * len(x) for x in enc], device=dev)
         # Answer digit is emitted after a space token (cstep == 1 in every behave.py run)
-        lg = model(input_ids=inp, attention_mask=att, use_cache=False).logits[:, -1].float()
+        # One-token generate: a plain forward would materialize [batch, seq, vocab] logits and run out of memory
+        lg = model.generate(input_ids=inp, attention_mask=att, max_new_tokens=1, do_sample=False, pad_token_id=pad,
+                            output_scores=True, return_dict_in_generate=True).scores[0].float()
         sc = torch.stack([lg[:, s].max(-1).values for s in sets], -1)
         out += [cands[j] for j in sc.argmax(-1).tolist()]
     return out

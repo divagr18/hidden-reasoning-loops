@@ -68,9 +68,13 @@ run_job() {
       python -m hcot_loop.cot_migrate --task L1 --fmt nl --depths 8 16 --passes $P --rounds 4 --prompts-per-round 72 --k-samples 6 \
         --max-new 1024 --rollout-max-new 512 --effort low --sft-epochs 2 --lr 3e-5 --rollout-bs 72 --seed $SEED ${INIT:+--init-adapter $INIT} --out adapters/$J
       mkdir -p $R/$J; cp adapters/$J/history.json adapters/$J/traces_round_*.json $R/$J/
-      python -m hcot_loop.cot_follow --passes $P ${INIT:+--adapter $INIT} --out $R/$J/follow_r0.json
-      python -m hcot_loop.cot_follow --passes $P --adapter ${STACK}adapters/$J/round_4 --out $R/$J/follow_r4.json
-      $EV --adapter ${STACK}adapters/$J/round_4 --passes $P --tasks L1 --formats nl --depths 8 16 --out $R/$J/zerocot_r4.jsonl ;;
+      run_job follow_$J ;;
+    follow_p4_*)   # CoT edits and zero-CoT eval on a finished Phase 4 run
+      local K=${J#follow_}; local I=$(cut -d_ -f2 <<<$K) P=${K##*_p} INIT= STACK=
+      if [ $I != base ]; then need ${I#s}; INIT=adapters/L1_nl_var_${I}_final; STACK=$INIT,; fi
+      python -m hcot_loop.cot_follow --passes $P ${INIT:+--adapter $INIT} --out $R/$K/follow_r0.json
+      python -m hcot_loop.cot_follow --passes $P --adapter ${STACK}adapters/$K/round_4 --out $R/$K/follow_r4.json
+      $EV --adapter ${STACK}adapters/$K/round_4 --passes $P --tasks L1 --formats nl --depths 8 16 --out $R/$K/zerocot_r4.jsonl ;;
     L2var_s*|L2p1_s*)   # same schedule for both arms (the one L2_sym_var_s0 used)
       local A=${J%_s*} PP="1 2 3"; [ $A = L2p1 ] && PP=1
       $TR --task L2 --fmt sym --passes $PP --max-depth 5 --max-steps 2000 --stop-acc 0.96 --seed $S --out adapters/$J
