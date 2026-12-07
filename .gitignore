@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv*/
+/adapters/
+/adapters_stage/
+/logs/
+
+# local only: AWS state, presigned URLs, drafts, unsanitized originals
+/.optc/
+/.local/
+/.backup_optC/
+/docs/BLOG_OUTLINE.md
+/results/optC/

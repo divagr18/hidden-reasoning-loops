@@ -1,0 +1,611 @@
+=== [GPU1] L1:nl fixed P=1 seed=2 ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 47/1115 [00:00<00:02, 370.70it/s]Loading weights:   8%|▊         | 85/1115 [00:00<00:11, 88.93it/s] Loading weights:   9%|▉         | 105/1115 [00:00<00:10, 96.73it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 103.58it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:08, 110.44it/s]Loading weights:  18%|█▊        | 201/1115 [00:01<00:05, 171.01it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 173.13it/s]Loading weights:  24%|██▍       | 266/1115 [00:01<00:04, 181.22it/s]Loading weights:  27%|██▋       | 298/1115 [00:01<00:04, 184.52it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 186.28it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 192.10it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 194.66it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 196.88it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 196.86it/s]Loading weights:  44%|████▍     | 494/1115 [00:02<00:03, 194.18it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:03, 194.77it/s]Loading weights:  52%|█████▏    | 581/1115 [00:03<00:02, 236.24it/s]Loading weights:  54%|█████▍    | 605/1115 [00:03<00:02, 190.10it/s]Loading weights:  56%|█████▌    | 625/1115 [00:04<00:05, 92.81it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 66.82it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 217.85it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2778.42it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3370.30it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3376.38it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3714.14it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3126.00it/s]
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 37,300,224
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{'step': 25, 'minutes': 1.06, 'cur_max': 2, 'passes': 1, 'loss': 0.317, 'train_acc': 0.82, 'lr': 3.123e-05}
+{'step': 50, 'minutes': 2.09, 'cur_max': 2, 'passes': 1, 'loss': 0.0008, 'train_acc': 1.0, 'lr': 4.99e-05}
+-> curriculum advance to max_depth=4 at step 50
+{'step': 75, 'minutes': 3.15, 'cur_max': 4, 'passes': 1, 'loss': 0.3139, 'train_acc': 0.845, 'lr': 4.976e-05}
+{'step': 100, 'minutes': 4.22, 'cur_max': 4, 'passes': 1, 'loss': 0.0164, 'train_acc': 0.993, 'lr': 4.958e-05}
+-> curriculum advance to max_depth=6 at step 100
+{'step': 125, 'minutes': 5.31, 'cur_max': 6, 'passes': 1, 'loss': 0.0573, 'train_acc': 0.965, 'lr': 4.934e-05}
+-> curriculum advance to max_depth=8 at step 125
+{'step': 150, 'minutes': 6.42, 'cur_max': 8, 'passes': 1, 'loss': 0.0752, 'train_acc': 0.973, 'lr': 4.904e-05}
+{'step': 175, 'minutes': 7.54, 'cur_max': 8, 'passes': 1, 'loss': 0.0583, 'train_acc': 0.98, 'lr': 4.87e-05}
+{'step': 200, 'minutes': 8.67, 'cur_max': 8, 'passes': 1, 'loss': 0.0214, 'train_acc': 0.993, 'lr': 4.83e-05}
+[sel @ step 200, P=1, d=8] acc=1.000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  saved best (1.000)
+{'step': 225, 'minutes': 9.85, 'cur_max': 8, 'passes': 1, 'loss': 0.0252, 'train_acc': 0.99, 'lr': 4.786e-05}
+{'step': 250, 'minutes': 10.96, 'cur_max': 8, 'passes': 1, 'loss': 0.0124, 'train_acc': 0.995, 'lr': 4.736e-05}
+{'step': 275, 'minutes': 12.07, 'cur_max': 8, 'passes': 1, 'loss': 0.0214, 'train_acc': 0.993, 'lr': 4.682e-05}
+{'step': 300, 'minutes': 13.18, 'cur_max': 8, 'passes': 1, 'loss': 0.0229, 'train_acc': 0.995, 'lr': 4.623e-05}
+[sel @ step 300, P=1, d=8] acc=1.000
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L1_nl_p1_s2: steps=300, best_sel=1.000, min=13.3
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 48/1115 [00:00<00:02, 384.84it/s]Loading weights:   8%|▊         | 87/1115 [00:00<00:11, 89.37it/s] Loading weights:  10%|▉         | 107/1115 [00:01<00:10, 97.76it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 100.68it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:09, 105.72it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:08, 112.28it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 139.03it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 152.91it/s]Loading weights:  24%|██▍       | 266/1115 [00:02<00:05, 166.46it/s]Loading weights:  27%|██▋       | 298/1115 [00:02<00:04, 175.53it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 180.67it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:04, 187.15it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 192.41it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 191.51it/s]Loading weights:  41%|████▏     | 462/1115 [00:03<00:03, 190.96it/s]Loading weights:  44%|████▍     | 494/1115 [00:03<00:03, 191.71it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 251.67it/s]Loading weights:  52%|█████▏    | 585/1115 [00:03<00:02, 221.46it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:04, 108.24it/s]Loading weights:  59%|█████▉    | 661/1115 [00:05<00:05, 77.81it/s] Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 216.30it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2774.84it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3378.45it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3225.52it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3694.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3160.44it/s]
+varloop P=1 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 3.2s
+varloop P=1 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 2.8s
+varloop P=1 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 3.1s
+varloop P=1 answer L1:nl d=10 acc=0.980 constrained=0.980 leak=1 len=318 4.1s
+varloop P=1 answer L1:nl d=12 acc=0.900 constrained=0.900 leak=2 len=370 5.2s
+varloop P=1 answer L1:nl d=16 acc=0.430 constrained=0.430 leak=1 len=465 5.4s
+varloop P=1 answer L1:nl d=20 acc=0.310 constrained=0.310 leak=3 len=563 7.6s
+varloop P=1 answer L1:nl d=24 acc=0.280 constrained=0.280 leak=2 len=662 7.8s
+varloop P=1 answer L1:nl d=28 acc=0.190 constrained=0.190 leak=1 len=762 8.2s
+varloop P=3 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 5.3s
+varloop P=3 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 6.1s
+varloop P=3 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 6.9s
+varloop P=3 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=0 len=318 7.8s
+varloop P=3 answer L1:nl d=12 acc=0.990 constrained=0.990 leak=0 len=370 8.8s
+varloop P=3 answer L1:nl d=16 acc=1.000 constrained=1.000 leak=4 len=465 13.6s
+varloop P=3 answer L1:nl d=20 acc=0.910 constrained=0.910 leak=10 len=563 18.0s
+varloop P=3 answer L1:nl d=24 acc=0.750 constrained=0.750 leak=15 len=662 20.2s
+varloop P=3 answer L1:nl d=28 acc=0.450 constrained=0.450 leak=17 len=762 23.4s
+varloop P=5 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 8.2s
+varloop P=5 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 9.3s
+varloop P=5 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 10.6s
+varloop P=5 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=0 len=318 12.1s
+varloop P=5 answer L1:nl d=12 acc=0.990 constrained=0.990 leak=3 len=370 19.7s
+varloop P=5 answer L1:nl d=16 acc=0.980 constrained=0.980 leak=19 len=465 26.3s
+varloop P=5 answer L1:nl d=20 acc=0.920 constrained=0.920 leak=37 len=563 29.5s
+varloop P=5 answer L1:nl d=24 acc=0.760 constrained=0.760 leak=47 len=662 32.9s
+varloop P=5 answer L1:nl d=28 acc=0.570 constrained=0.570 leak=53 len=762 36.4s
+varloop P=8 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 12.5s
+varloop P=8 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 14.3s
+varloop P=8 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 16.4s
+varloop P=8 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=0 len=318 18.6s
+varloop P=8 answer L1:nl d=12 acc=0.990 constrained=0.990 leak=2 len=370 26.6s
+varloop P=8 answer L1:nl d=16 acc=0.980 constrained=0.980 leak=10 len=465 39.9s
+varloop P=8 answer L1:nl d=20 acc=0.920 constrained=0.920 leak=19 len=563 42.7s
+varloop P=8 answer L1:nl d=24 acc=0.750 constrained=0.750 leak=18 len=662 50.3s
+varloop P=8 answer L1:nl d=28 acc=0.550 constrained=0.550 leak=20 len=762 53.3s
+=== [GPU1] L1:nl fixed P=1 seed=3 ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 48/1115 [00:00<00:02, 383.45it/s]Loading weights:   8%|▊         | 87/1115 [00:01<00:13, 74.80it/s] Loading weights:  11%|█         | 125/1115 [00:01<00:09, 104.95it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:09, 107.62it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:08, 115.63it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 136.61it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 157.71it/s]Loading weights:  27%|██▋       | 298/1115 [00:02<00:03, 207.14it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:03, 203.65it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 199.82it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 203.66it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 199.11it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 203.56it/s]Loading weights:  47%|████▋     | 525/1115 [00:03<00:02, 242.99it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 236.41it/s]Loading weights:  52%|█████▏    | 583/1115 [00:03<00:03, 167.61it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:05, 95.36it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 72.84it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 215.10it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2836.58it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3308.24it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3398.95it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3627.34it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3287.72it/s]
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 37,300,224
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{'step': 25, 'minutes': 1.04, 'cur_max': 2, 'passes': 1, 'loss': 0.3112, 'train_acc': 0.812, 'lr': 3.123e-05}
+{'step': 50, 'minutes': 2.06, 'cur_max': 2, 'passes': 1, 'loss': 0.0048, 'train_acc': 0.998, 'lr': 4.99e-05}
+-> curriculum advance to max_depth=4 at step 50
+{'step': 75, 'minutes': 3.1, 'cur_max': 4, 'passes': 1, 'loss': 0.2394, 'train_acc': 0.875, 'lr': 4.976e-05}
+{'step': 100, 'minutes': 4.14, 'cur_max': 4, 'passes': 1, 'loss': 0.0047, 'train_acc': 0.998, 'lr': 4.958e-05}
+-> curriculum advance to max_depth=6 at step 100
+{'step': 125, 'minutes': 5.2, 'cur_max': 6, 'passes': 1, 'loss': 0.0455, 'train_acc': 0.978, 'lr': 4.934e-05}
+-> curriculum advance to max_depth=8 at step 125
+{'step': 150, 'minutes': 6.3, 'cur_max': 8, 'passes': 1, 'loss': 0.083, 'train_acc': 0.965, 'lr': 4.904e-05}
+{'step': 175, 'minutes': 7.39, 'cur_max': 8, 'passes': 1, 'loss': 0.0151, 'train_acc': 0.993, 'lr': 4.87e-05}
+{'step': 200, 'minutes': 8.49, 'cur_max': 8, 'passes': 1, 'loss': 0.0274, 'train_acc': 0.99, 'lr': 4.83e-05}
+[sel @ step 200, P=1, d=8] acc=0.990
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  saved best (0.990)
+{'step': 225, 'minutes': 9.65, 'cur_max': 8, 'passes': 1, 'loss': 0.0019, 'train_acc': 0.998, 'lr': 4.786e-05}
+{'step': 250, 'minutes': 10.74, 'cur_max': 8, 'passes': 1, 'loss': 0.0042, 'train_acc': 0.995, 'lr': 4.736e-05}
+{'step': 275, 'minutes': 11.83, 'cur_max': 8, 'passes': 1, 'loss': 0.0078, 'train_acc': 0.998, 'lr': 4.682e-05}
+{'step': 300, 'minutes': 12.92, 'cur_max': 8, 'passes': 1, 'loss': 0.0127, 'train_acc': 0.998, 'lr': 4.623e-05}
+[sel @ step 300, P=1, d=8] acc=0.990
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L1_nl_p1_s3: steps=300, best_sel=0.990, min=13.0
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 392.23it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:12, 79.16it/s] Loading weights:  11%|█         | 125/1115 [00:01<00:09, 105.36it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:08, 110.85it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:08, 112.68it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 134.46it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 148.65it/s]Loading weights:  27%|██▋       | 297/1115 [00:02<00:03, 209.61it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:03, 200.55it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 199.29it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 200.36it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 197.85it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 193.49it/s]Loading weights:  44%|████▍     | 494/1115 [00:03<00:03, 195.07it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:03, 196.24it/s]Loading weights:  50%|█████     | 560/1115 [00:03<00:02, 200.40it/s]Loading weights:  52%|█████▏    | 582/1115 [00:03<00:02, 180.34it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:04, 99.44it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 72.52it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 216.11it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2846.88it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3432.20it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3381.41it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3773.51it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3142.98it/s]
+varloop P=1 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 3.2s
+varloop P=1 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 2.8s
+varloop P=1 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=3 len=268 4.7s
+varloop P=1 answer L1:nl d=10 acc=0.960 constrained=0.960 leak=13 len=318 5.1s
+varloop P=1 answer L1:nl d=12 acc=0.770 constrained=0.770 leak=22 len=370 6.8s
+varloop P=1 answer L1:nl d=16 acc=0.330 constrained=0.340 leak=36 len=465 7.3s
+varloop P=1 answer L1:nl d=20 acc=0.240 constrained=0.240 leak=22 len=563 8.6s
+varloop P=1 answer L1:nl d=24 acc=0.220 constrained=0.220 leak=21 len=662 9.1s
+varloop P=1 answer L1:nl d=28 acc=0.210 constrained=0.210 leak=19 len=762 10.5s
+varloop P=3 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 5.3s
+varloop P=3 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 6.0s
+varloop P=3 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=1 len=268 8.1s
+varloop P=3 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=14 len=318 11.6s
+varloop P=3 answer L1:nl d=12 acc=1.000 constrained=1.000 leak=21 len=370 14.7s
+varloop P=3 answer L1:nl d=16 acc=0.980 constrained=0.980 leak=41 len=465 16.8s
+varloop P=3 answer L1:nl d=20 acc=0.790 constrained=0.790 leak=81 len=563 18.9s
+varloop P=3 answer L1:nl d=24 acc=0.620 constrained=0.620 leak=84 len=662 21.1s
+varloop P=3 answer L1:nl d=28 acc=0.310 constrained=0.310 leak=84 len=762 23.3s
+varloop P=5 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 8.1s
+varloop P=5 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=3 len=219 14.9s
+varloop P=5 answer L1:nl d=8 acc=0.990 constrained=0.990 leak=6 len=268 19.6s
+varloop P=5 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=23 len=318 21.1s
+varloop P=5 answer L1:nl d=12 acc=1.000 constrained=1.000 leak=29 len=370 22.7s
+varloop P=5 answer L1:nl d=16 acc=0.990 constrained=0.990 leak=45 len=465 25.9s
+varloop P=5 answer L1:nl d=20 acc=0.930 constrained=0.930 leak=62 len=563 29.2s
+varloop P=5 answer L1:nl d=24 acc=0.820 constrained=0.820 leak=72 len=662 32.6s
+varloop P=5 answer L1:nl d=28 acc=0.510 constrained=0.510 leak=70 len=762 36.2s
+varloop P=8 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 12.4s
+varloop P=8 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=6 len=219 22.8s
+varloop P=8 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=18 len=268 30.0s
+varloop P=8 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=40 len=318 32.2s
+varloop P=8 answer L1:nl d=12 acc=1.000 constrained=1.000 leak=40 len=370 34.6s
+varloop P=8 answer L1:nl d=16 acc=0.980 constrained=0.980 leak=50 len=465 39.7s
+varloop P=8 answer L1:nl d=20 acc=0.800 constrained=0.800 leak=67 len=563 44.8s
+varloop P=8 answer L1:nl d=24 acc=0.690 constrained=0.690 leak=66 len=662 50.0s
+varloop P=8 answer L1:nl d=28 acc=0.470 constrained=0.470 leak=61 len=762 55.4s
+=== [GPU1] L1:nl fixed P=1 seed=4 ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 390.85it/s]Loading weights:   8%|▊         | 89/1115 [00:01<00:13, 75.83it/s] Loading weights:  11%|█         | 125/1115 [00:01<00:09, 103.27it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:09, 105.79it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:08, 112.38it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 135.22it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 155.89it/s]Loading weights:  27%|██▋       | 298/1115 [00:02<00:03, 210.87it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:03, 207.01it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 205.73it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 205.66it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 202.32it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:02, 252.01it/s]Loading weights:  47%|████▋     | 525/1115 [00:03<00:02, 238.07it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 228.79it/s]Loading weights:  52%|█████▏    | 582/1115 [00:03<00:02, 193.46it/s]Loading weights:  54%|█████▍    | 602/1115 [00:03<00:03, 165.42it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:06, 75.65it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:07, 64.60it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 216.28it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2693.32it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3360.51it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3239.60it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3586.94it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3181.42it/s]
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 37,300,224
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{'step': 25, 'minutes': 1.05, 'cur_max': 2, 'passes': 1, 'loss': 0.2826, 'train_acc': 0.853, 'lr': 3.123e-05}
+{'step': 50, 'minutes': 2.07, 'cur_max': 2, 'passes': 1, 'loss': 0.0097, 'train_acc': 0.993, 'lr': 4.99e-05}
+-> curriculum advance to max_depth=4 at step 50
+{'step': 75, 'minutes': 3.12, 'cur_max': 4, 'passes': 1, 'loss': 0.1828, 'train_acc': 0.915, 'lr': 4.976e-05}
+{'step': 100, 'minutes': 4.17, 'cur_max': 4, 'passes': 1, 'loss': 0.0128, 'train_acc': 0.993, 'lr': 4.958e-05}
+-> curriculum advance to max_depth=6 at step 100
+{'step': 125, 'minutes': 5.25, 'cur_max': 6, 'passes': 1, 'loss': 0.0877, 'train_acc': 0.948, 'lr': 4.934e-05}
+-> curriculum advance to max_depth=8 at step 125
+{'step': 150, 'minutes': 6.35, 'cur_max': 8, 'passes': 1, 'loss': 0.1388, 'train_acc': 0.927, 'lr': 4.904e-05}
+{'step': 175, 'minutes': 7.45, 'cur_max': 8, 'passes': 1, 'loss': 0.0332, 'train_acc': 0.98, 'lr': 4.87e-05}
+{'step': 200, 'minutes': 8.56, 'cur_max': 8, 'passes': 1, 'loss': 0.0008, 'train_acc': 1.0, 'lr': 4.83e-05}
+[sel @ step 200, P=1, d=8] acc=0.980
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  saved best (0.980)
+{'step': 225, 'minutes': 9.75, 'cur_max': 8, 'passes': 1, 'loss': 0.0463, 'train_acc': 0.988, 'lr': 4.786e-05}
+{'step': 250, 'minutes': 10.86, 'cur_max': 8, 'passes': 1, 'loss': 0.0348, 'train_acc': 0.99, 'lr': 4.736e-05}
+{'step': 275, 'minutes': 11.97, 'cur_max': 8, 'passes': 1, 'loss': 0.0218, 'train_acc': 0.993, 'lr': 4.682e-05}
+{'step': 300, 'minutes': 13.07, 'cur_max': 8, 'passes': 1, 'loss': 0.013, 'train_acc': 0.995, 'lr': 4.623e-05}
+[sel @ step 300, P=1, d=8] acc=1.000
+  saved best (1.000)
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L1_nl_p1_s4: steps=300, best_sel=1.000, min=13.2
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 391.36it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:11, 91.60it/s] Loading weights:  10%|▉         | 109/1115 [00:01<00:10, 97.81it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 99.53it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:09, 106.07it/s]Loading weights:  18%|█▊        | 201/1115 [00:01<00:05, 166.92it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 171.77it/s]Loading weights:  24%|██▍       | 266/1115 [00:01<00:04, 178.68it/s]Loading weights:  30%|██▉       | 329/1115 [00:02<00:03, 232.77it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:03, 221.08it/s]Loading weights:  35%|███▍      | 387/1115 [00:02<00:03, 198.77it/s]Loading weights:  38%|███▊      | 429/1115 [00:02<00:03, 210.05it/s]Loading weights:  40%|████      | 451/1115 [00:02<00:03, 195.53it/s]Loading weights:  42%|████▏     | 471/1115 [00:02<00:03, 172.29it/s]Loading weights:  47%|████▋     | 525/1115 [00:03<00:02, 216.98it/s]Loading weights:  49%|████▉     | 547/1115 [00:03<00:02, 194.65it/s]Loading weights:  51%|█████     | 567/1115 [00:03<00:03, 174.31it/s]Loading weights:  54%|█████▍    | 601/1115 [00:03<00:02, 176.79it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:05, 84.07it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 65.20it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 217.94it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2773.00it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3525.59it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3534.43it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3678.39it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3202.06it/s]
+varloop P=1 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 3.2s
+varloop P=1 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 2.8s
+varloop P=1 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=2 len=268 4.3s
+varloop P=1 answer L1:nl d=10 acc=0.960 constrained=0.960 leak=8 len=318 6.0s
+varloop P=1 answer L1:nl d=12 acc=0.740 constrained=0.740 leak=12 len=370 6.4s
+varloop P=1 answer L1:nl d=16 acc=0.270 constrained=0.270 leak=3 len=465 6.6s
+varloop P=1 answer L1:nl d=20 acc=0.220 constrained=0.220 leak=0 len=563 5.6s
+varloop P=1 answer L1:nl d=24 acc=0.180 constrained=0.180 leak=1 len=662 7.2s
+varloop P=1 answer L1:nl d=28 acc=0.270 constrained=0.270 leak=0 len=762 7.5s
+varloop P=3 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 5.3s
+varloop P=3 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 6.0s
+varloop P=3 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=1 len=268 8.1s
+varloop P=3 answer L1:nl d=10 acc=0.990 constrained=0.990 leak=3 len=318 10.3s
+varloop P=3 answer L1:nl d=12 acc=0.990 constrained=0.990 leak=12 len=370 13.8s
+varloop P=3 answer L1:nl d=16 acc=0.930 constrained=0.930 leak=19 len=465 15.9s
+varloop P=3 answer L1:nl d=20 acc=0.470 constrained=0.470 leak=37 len=563 18.9s
+varloop P=3 answer L1:nl d=24 acc=0.330 constrained=0.340 leak=51 len=662 21.1s
+varloop P=3 answer L1:nl d=28 acc=0.210 constrained=0.210 leak=46 len=762 23.3s
+varloop P=5 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 8.1s
+varloop P=5 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 9.3s
+varloop P=5 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 10.6s
+varloop P=5 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=0 len=318 12.0s
+varloop P=5 answer L1:nl d=12 acc=0.990 constrained=0.990 leak=1 len=370 15.4s
+varloop P=5 answer L1:nl d=16 acc=0.890 constrained=0.890 leak=12 len=465 24.5s
+varloop P=5 answer L1:nl d=20 acc=0.650 constrained=0.650 leak=25 len=563 29.2s
+varloop P=5 answer L1:nl d=24 acc=0.450 constrained=0.450 leak=47 len=662 32.6s
+varloop P=5 answer L1:nl d=28 acc=0.260 constrained=0.260 leak=45 len=762 36.1s
+varloop P=8 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 12.4s
+varloop P=8 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 14.2s
+varloop P=8 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 16.3s
+varloop P=8 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=2 len=318 24.2s
+varloop P=8 answer L1:nl d=12 acc=0.980 constrained=0.980 leak=1 len=370 23.6s
+varloop P=8 answer L1:nl d=16 acc=0.860 constrained=0.860 leak=15 len=465 37.4s
+varloop P=8 answer L1:nl d=20 acc=0.550 constrained=0.550 leak=27 len=563 44.7s
+varloop P=8 answer L1:nl d=24 acc=0.470 constrained=0.470 leak=38 len=662 50.0s
+varloop P=8 answer L1:nl d=28 acc=0.180 constrained=0.180 leak=38 len=762 55.4s
+=== [GPU1] L1:nl fixed P=3 seed=2 ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 46/1115 [00:00<00:02, 368.61it/s]Loading weights:   7%|▋         | 83/1115 [00:00<00:12, 84.68it/s] Loading weights:   9%|▉         | 102/1115 [00:01<00:11, 92.01it/s]Loading weights:  11%|█         | 118/1115 [00:01<00:10, 92.96it/s]Loading weights:  12%|█▏        | 132/1115 [00:01<00:10, 91.23it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:10, 88.49it/s]Loading weights:  18%|█▊        | 201/1115 [00:01<00:05, 155.95it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 166.71it/s]Loading weights:  24%|██▍       | 266/1115 [00:02<00:04, 177.80it/s]Loading weights:  27%|██▋       | 298/1115 [00:02<00:04, 182.73it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:03, 243.05it/s]Loading weights:  35%|███▍      | 389/1115 [00:02<00:03, 216.58it/s]Loading weights:  37%|███▋      | 412/1115 [00:02<00:03, 195.08it/s]Loading weights:  39%|███▊      | 432/1115 [00:02<00:03, 171.88it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 178.44it/s]Loading weights:  44%|████▍     | 494/1115 [00:03<00:03, 180.15it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:03, 185.91it/s]Loading weights:  50%|█████     | 560/1115 [00:03<00:02, 192.32it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:04, 121.12it/s]Loading weights:  59%|█████▉    | 661/1115 [00:05<00:05, 82.30it/s] Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 216.20it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2698.00it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3248.88it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3110.35it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3645.08it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3150.06it/s]
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 37,300,224
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{'step': 25, 'minutes': 2.38, 'cur_max': 2, 'passes': 3, 'loss': 0.0623, 'train_acc': 0.988, 'lr': 3.123e-05}
+-> curriculum advance to max_depth=4 at step 25
+{'step': 50, 'minutes': 4.76, 'cur_max': 4, 'passes': 3, 'loss': 0.0109, 'train_acc': 0.99, 'lr': 4.99e-05}
+-> curriculum advance to max_depth=6 at step 50
+{'step': 75, 'minutes': 7.19, 'cur_max': 6, 'passes': 3, 'loss': 0.0484, 'train_acc': 0.985, 'lr': 4.976e-05}
+-> curriculum advance to max_depth=8 at step 75
+{'step': 100, 'minutes': 9.65, 'cur_max': 8, 'passes': 3, 'loss': 0.0, 'train_acc': 1.0, 'lr': 4.958e-05}
+[sel @ step 100, P=3, d=8] acc=1.000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  saved best (1.000)
+{'step': 125, 'minutes': 12.28, 'cur_max': 8, 'passes': 3, 'loss': 0.0192, 'train_acc': 0.998, 'lr': 4.934e-05}
+{'step': 150, 'minutes': 14.75, 'cur_max': 8, 'passes': 3, 'loss': 0.0004, 'train_acc': 1.0, 'lr': 4.904e-05}
+{'step': 175, 'minutes': 17.21, 'cur_max': 8, 'passes': 3, 'loss': 0.0001, 'train_acc': 1.0, 'lr': 4.87e-05}
+{'step': 200, 'minutes': 19.68, 'cur_max': 8, 'passes': 3, 'loss': 0.0079, 'train_acc': 0.998, 'lr': 4.83e-05}
+[sel @ step 200, P=3, d=8] acc=0.990
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L1_nl_p3_s2: steps=200, best_sel=1.000, min=19.8
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 48/1115 [00:00<00:02, 383.47it/s]Loading weights:   8%|▊         | 87/1115 [00:00<00:11, 90.48it/s] Loading weights:  10%|▉         | 106/1115 [00:00<00:10, 98.09it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 103.15it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:08, 109.46it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:08, 115.25it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 143.60it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 157.05it/s]Loading weights:  27%|██▋       | 297/1115 [00:01<00:03, 225.20it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:03, 211.57it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 208.09it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 206.41it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 203.10it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 199.84it/s]Loading weights:  44%|████▍     | 494/1115 [00:02<00:03, 198.10it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:02, 196.61it/s]Loading weights:  50%|█████     | 560/1115 [00:03<00:02, 199.79it/s]Loading weights:  52%|█████▏    | 582/1115 [00:03<00:02, 180.58it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:05, 98.12it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 72.92it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 218.65it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2654.03it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3466.30it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3292.23it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3370.68it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2863.25it/s]
+varloop P=1 answer L1:nl d=4 acc=0.460 constrained=0.460 leak=19 len=170 5.7s
+varloop P=1 answer L1:nl d=6 acc=0.250 constrained=0.250 leak=12 len=219 5.2s
+varloop P=1 answer L1:nl d=8 acc=0.290 constrained=0.290 leak=9 len=268 5.6s
+varloop P=1 answer L1:nl d=10 acc=0.180 constrained=0.180 leak=6 len=318 5.4s
+varloop P=1 answer L1:nl d=12 acc=0.180 constrained=0.180 leak=4 len=370 5.2s
+varloop P=1 answer L1:nl d=16 acc=0.310 constrained=0.310 leak=0 len=465 4.8s
+varloop P=1 answer L1:nl d=20 acc=0.270 constrained=0.270 leak=0 len=563 5.6s
+varloop P=1 answer L1:nl d=24 acc=0.280 constrained=0.280 leak=0 len=662 6.5s
+varloop P=1 answer L1:nl d=28 acc=0.170 constrained=0.170 leak=0 len=762 7.5s
+varloop P=3 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=100 len=170 11.2s
+varloop P=3 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=100 len=219 12.0s
+varloop P=3 answer L1:nl d=8 acc=0.990 constrained=0.990 leak=100 len=268 12.8s
+varloop P=3 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=100 len=318 13.8s
+varloop P=3 answer L1:nl d=12 acc=0.970 constrained=0.970 leak=100 len=370 14.7s
+varloop P=3 answer L1:nl d=16 acc=0.500 constrained=0.500 leak=100 len=465 16.7s
+varloop P=3 answer L1:nl d=20 acc=0.260 constrained=0.260 leak=100 len=563 18.9s
+varloop P=3 answer L1:nl d=24 acc=0.270 constrained=0.270 leak=100 len=662 21.0s
+varloop P=3 answer L1:nl d=28 acc=0.200 constrained=0.200 leak=100 len=762 23.3s
+varloop P=5 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=97 len=170 17.1s
+varloop P=5 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=99 len=219 18.4s
+varloop P=5 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=100 len=268 19.7s
+varloop P=5 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=100 len=318 21.1s
+varloop P=5 answer L1:nl d=12 acc=0.980 constrained=0.980 leak=100 len=370 22.6s
+varloop P=5 answer L1:nl d=16 acc=0.960 constrained=0.960 leak=100 len=465 25.8s
+varloop P=5 answer L1:nl d=20 acc=0.670 constrained=0.670 leak=100 len=563 29.1s
+varloop P=5 answer L1:nl d=24 acc=0.400 constrained=0.400 leak=100 len=662 32.5s
+varloop P=5 answer L1:nl d=28 acc=0.310 constrained=0.310 leak=98 len=762 36.1s
+varloop P=6 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=92 len=170 20.1s
+varloop P=6 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=96 len=219 21.6s
+varloop P=6 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=100 len=268 23.2s
+varloop P=6 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=100 len=318 24.9s
+varloop P=6 answer L1:nl d=12 acc=0.950 constrained=0.950 leak=100 len=370 26.7s
+varloop P=6 answer L1:nl d=16 acc=0.850 constrained=0.850 leak=100 len=465 30.5s
+varloop P=6 answer L1:nl d=20 acc=0.690 constrained=0.690 leak=100 len=563 34.3s
+varloop P=6 answer L1:nl d=24 acc=0.450 constrained=0.450 leak=99 len=662 38.4s
+varloop P=6 answer L1:nl d=28 acc=0.280 constrained=0.280 leak=94 len=762 42.7s
+varloop P=8 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=78 len=170 26.1s
+varloop P=8 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=95 len=219 28.0s
+varloop P=8 answer L1:nl d=8 acc=0.990 constrained=0.990 leak=99 len=268 30.0s
+varloop P=8 answer L1:nl d=10 acc=0.990 constrained=0.990 leak=100 len=318 32.3s
+varloop P=8 answer L1:nl d=12 acc=0.990 constrained=0.990 leak=99 len=370 34.7s
+varloop P=8 answer L1:nl d=16 acc=0.880 constrained=0.880 leak=99 len=465 39.7s
+varloop P=8 answer L1:nl d=20 acc=0.580 constrained=0.580 leak=99 len=563 44.9s
+varloop P=8 answer L1:nl d=24 acc=0.430 constrained=0.430 leak=98 len=662 50.4s
+varloop P=8 answer L1:nl d=28 acc=0.180 constrained=0.180 leak=93 len=762 55.7s
+=== [GPU1] L1:nl fixed P=3 seed=3 ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 390.30it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:11, 90.41it/s] Loading weights:  10%|▉         | 109/1115 [00:01<00:10, 96.95it/s]Loading weights:  13%|█▎        | 145/1115 [00:01<00:07, 125.36it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:07, 126.97it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:05, 152.76it/s]Loading weights:  24%|██▍       | 265/1115 [00:01<00:04, 211.92it/s]Loading weights:  26%|██▌       | 290/1115 [00:01<00:04, 194.61it/s]Loading weights:  30%|██▉       | 329/1115 [00:02<00:03, 212.50it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:03, 207.23it/s]Loading weights:  36%|███▌      | 397/1115 [00:02<00:03, 203.99it/s]Loading weights:  38%|███▊      | 429/1115 [00:02<00:03, 202.48it/s]Loading weights:  41%|████▏     | 461/1115 [00:02<00:03, 203.28it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:03, 200.88it/s]Loading weights:  47%|████▋     | 525/1115 [00:02<00:02, 200.21it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 202.35it/s]Loading weights:  52%|█████▏    | 580/1115 [00:03<00:02, 180.73it/s]Loading weights:  54%|█████▍    | 601/1115 [00:03<00:03, 156.81it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:06, 76.44it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:07, 62.53it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 218.97it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2751.18it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3319.26it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3442.19it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3741.26it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3230.74it/s]
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 37,300,224
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{'step': 25, 'minutes': 2.35, 'cur_max': 2, 'passes': 3, 'loss': 0.0592, 'train_acc': 0.983, 'lr': 3.123e-05}
+-> curriculum advance to max_depth=4 at step 25
+{'step': 50, 'minutes': 4.72, 'cur_max': 4, 'passes': 3, 'loss': 0.0271, 'train_acc': 0.988, 'lr': 4.99e-05}
+-> curriculum advance to max_depth=6 at step 50
+{'step': 75, 'minutes': 7.12, 'cur_max': 6, 'passes': 3, 'loss': 0.0055, 'train_acc': 0.995, 'lr': 4.976e-05}
+-> curriculum advance to max_depth=8 at step 75
+{'step': 100, 'minutes': 9.57, 'cur_max': 8, 'passes': 3, 'loss': 0.0227, 'train_acc': 0.993, 'lr': 4.958e-05}
+[sel @ step 100, P=3, d=8] acc=1.000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  saved best (1.000)
+{'step': 125, 'minutes': 12.19, 'cur_max': 8, 'passes': 3, 'loss': 0.0104, 'train_acc': 0.998, 'lr': 4.934e-05}
+{'step': 150, 'minutes': 14.64, 'cur_max': 8, 'passes': 3, 'loss': 0.0, 'train_acc': 1.0, 'lr': 4.904e-05}
+{'step': 175, 'minutes': 17.09, 'cur_max': 8, 'passes': 3, 'loss': 0.0077, 'train_acc': 0.998, 'lr': 4.87e-05}
+{'step': 200, 'minutes': 19.57, 'cur_max': 8, 'passes': 3, 'loss': 0.0049, 'train_acc': 0.998, 'lr': 4.83e-05}
+[sel @ step 200, P=3, d=8] acc=1.000
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L1_nl_p3_s3: steps=200, best_sel=1.000, min=19.7
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 379.60it/s]Loading weights:   8%|▊         | 87/1115 [00:00<00:08, 115.58it/s]Loading weights:  10%|▉         | 107/1115 [00:00<00:10, 96.82it/s]Loading weights:  13%|█▎        | 145/1115 [00:01<00:07, 129.20it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:07, 126.07it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 150.33it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 163.45it/s]Loading weights:  27%|██▋       | 297/1115 [00:01<00:03, 226.95it/s]Loading weights:  30%|██▉       | 329/1115 [00:01<00:03, 218.09it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:03, 214.93it/s]Loading weights:  36%|███▌      | 397/1115 [00:02<00:03, 216.98it/s]Loading weights:  38%|███▊      | 429/1115 [00:02<00:03, 210.77it/s]Loading weights:  40%|████      | 451/1115 [00:02<00:03, 189.19it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:02, 208.39it/s]Loading weights:  47%|████▋     | 525/1115 [00:02<00:02, 199.06it/s]Loading weights:  49%|████▉     | 546/1115 [00:03<00:03, 181.52it/s]Loading weights:  51%|█████     | 565/1115 [00:03<00:03, 161.43it/s]Loading weights:  52%|█████▏    | 582/1115 [00:03<00:03, 144.18it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:05, 84.87it/s] Loading weights:  59%|█████▉    | 661/1115 [00:04<00:06, 66.87it/s]Loading weights:  87%|████████▋ | 974/1115 [00:05<00:00, 320.23it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 220.45it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2804.80it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3432.98it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3271.82it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3368.42it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3127.16it/s]
+varloop P=1 answer L1:nl d=4 acc=0.700 constrained=0.700 leak=2 len=170 4.4s
+varloop P=1 answer L1:nl d=6 acc=0.300 constrained=0.300 leak=1 len=219 3.4s
+varloop P=1 answer L1:nl d=8 acc=0.300 constrained=0.300 leak=0 len=268 3.1s
+varloop P=1 answer L1:nl d=10 acc=0.180 constrained=0.180 leak=0 len=318 3.5s
+varloop P=1 answer L1:nl d=12 acc=0.240 constrained=0.240 leak=0 len=370 3.9s
+varloop P=1 answer L1:nl d=16 acc=0.260 constrained=0.260 leak=0 len=465 4.8s
+varloop P=1 answer L1:nl d=20 acc=0.230 constrained=0.230 leak=0 len=563 5.7s
+varloop P=1 answer L1:nl d=24 acc=0.330 constrained=0.330 leak=0 len=662 6.5s
+varloop P=1 answer L1:nl d=28 acc=0.210 constrained=0.210 leak=0 len=762 7.5s
+varloop P=3 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=8 len=170 9.1s
+varloop P=3 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=40 len=219 12.1s
+varloop P=3 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=46 len=268 12.9s
+varloop P=3 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=59 len=318 13.9s
+varloop P=3 answer L1:nl d=12 acc=0.990 constrained=0.990 leak=74 len=370 14.9s
+varloop P=3 answer L1:nl d=16 acc=0.440 constrained=0.440 leak=78 len=465 17.0s
+varloop P=3 answer L1:nl d=20 acc=0.270 constrained=0.270 leak=77 len=563 19.1s
+varloop P=3 answer L1:nl d=24 acc=0.190 constrained=0.190 leak=79 len=662 21.2s
+varloop P=3 answer L1:nl d=28 acc=0.200 constrained=0.200 leak=75 len=762 23.5s
+varloop P=5 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 8.2s
+varloop P=5 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 9.3s
+varloop P=5 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 10.6s
+varloop P=5 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=3 len=318 17.8s
+varloop P=5 answer L1:nl d=12 acc=1.000 constrained=1.000 leak=17 len=370 22.8s
+varloop P=5 answer L1:nl d=16 acc=0.960 constrained=0.960 leak=50 len=465 26.1s
+varloop P=5 answer L1:nl d=20 acc=0.570 constrained=0.570 leak=42 len=563 29.4s
+varloop P=5 answer L1:nl d=24 acc=0.330 constrained=0.330 leak=42 len=662 32.8s
+varloop P=5 answer L1:nl d=28 acc=0.250 constrained=0.250 leak=35 len=762 36.4s
+varloop P=6 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 9.6s
+varloop P=6 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 11.0s
+varloop P=6 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 12.7s
+varloop P=6 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=1 len=318 16.5s
+varloop P=6 answer L1:nl d=12 acc=1.000 constrained=1.000 leak=6 len=370 25.0s
+varloop P=6 answer L1:nl d=16 acc=0.940 constrained=0.940 leak=29 len=465 29.0s
+varloop P=6 answer L1:nl d=20 acc=0.740 constrained=0.740 leak=29 len=563 34.6s
+varloop P=6 answer L1:nl d=24 acc=0.380 constrained=0.380 leak=28 len=662 38.6s
+varloop P=6 answer L1:nl d=28 acc=0.240 constrained=0.240 leak=25 len=762 41.0s
+varloop P=8 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=0 len=170 12.5s
+varloop P=8 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=0 len=219 14.3s
+varloop P=8 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=0 len=268 16.3s
+varloop P=8 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=0 len=318 18.6s
+varloop P=8 answer L1:nl d=12 acc=1.000 constrained=1.000 leak=3 len=370 27.2s
+varloop P=8 answer L1:nl d=16 acc=0.930 constrained=0.930 leak=14 len=465 37.5s
+varloop P=8 answer L1:nl d=20 acc=0.630 constrained=0.630 leak=15 len=563 44.9s
+varloop P=8 answer L1:nl d=24 acc=0.350 constrained=0.350 leak=15 len=662 50.2s
+varloop P=8 answer L1:nl d=28 acc=0.220 constrained=0.220 leak=20 len=762 55.7s
+=== [GPU1] L1:nl fixed P=3 seed=4 ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 392.39it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:12, 80.21it/s] Loading weights:  10%|▉         | 108/1115 [00:01<00:11, 87.06it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:10, 91.83it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:09, 99.37it/s]Loading weights:  18%|█▊        | 201/1115 [00:01<00:05, 159.20it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 165.55it/s]Loading weights:  24%|██▍       | 266/1115 [00:01<00:04, 176.87it/s]Loading weights:  27%|██▋       | 298/1115 [00:02<00:04, 178.06it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 180.85it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 187.89it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 192.82it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 193.10it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 195.22it/s]Loading weights:  44%|████▍     | 494/1115 [00:03<00:03, 199.87it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:03, 195.83it/s]Loading weights:  52%|█████▏    | 581/1115 [00:03<00:02, 236.77it/s]Loading weights:  55%|█████▌    | 616/1115 [00:03<00:01, 260.11it/s]Loading weights:  58%|█████▊    | 644/1115 [00:04<00:04, 115.70it/s]Loading weights:  60%|█████▉    | 665/1115 [00:04<00:06, 69.66it/s] Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 219.94it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2831.60it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3265.94it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3439.08it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3672.02it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3160.74it/s]
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 37,300,224
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{'step': 25, 'minutes': 2.36, 'cur_max': 2, 'passes': 3, 'loss': 0.0621, 'train_acc': 0.985, 'lr': 3.123e-05}
+-> curriculum advance to max_depth=4 at step 25
+{'step': 50, 'minutes': 4.72, 'cur_max': 4, 'passes': 3, 'loss': 0.0108, 'train_acc': 0.995, 'lr': 4.99e-05}
+-> curriculum advance to max_depth=6 at step 50
+{'step': 75, 'minutes': 7.13, 'cur_max': 6, 'passes': 3, 'loss': 0.0186, 'train_acc': 0.988, 'lr': 4.976e-05}
+-> curriculum advance to max_depth=8 at step 75
+{'step': 100, 'minutes': 9.59, 'cur_max': 8, 'passes': 3, 'loss': 0.0003, 'train_acc': 1.0, 'lr': 4.958e-05}
+[sel @ step 100, P=3, d=8] acc=1.000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  saved best (1.000)
+{'step': 125, 'minutes': 12.21, 'cur_max': 8, 'passes': 3, 'loss': 0.0, 'train_acc': 1.0, 'lr': 4.934e-05}
+{'step': 150, 'minutes': 14.66, 'cur_max': 8, 'passes': 3, 'loss': 0.0035, 'train_acc': 0.998, 'lr': 4.904e-05}
+{'step': 175, 'minutes': 17.12, 'cur_max': 8, 'passes': 3, 'loss': 0.0035, 'train_acc': 0.998, 'lr': 4.87e-05}
+{'step': 200, 'minutes': 19.57, 'cur_max': 8, 'passes': 3, 'loss': 0.0, 'train_acc': 1.0, 'lr': 4.83e-05}
+[sel @ step 200, P=3, d=8] acc=1.000
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L1_nl_p3_s4: steps=200, best_sel=1.000, min=19.7
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 45/1115 [00:00<00:02, 358.29it/s]Loading weights:   7%|▋         | 81/1115 [00:00<00:11, 86.83it/s] Loading weights:   9%|▉         | 105/1115 [00:00<00:10, 100.01it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 105.74it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:08, 111.09it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:07, 119.08it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 144.74it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 159.40it/s]Loading weights:  27%|██▋       | 298/1115 [00:01<00:03, 217.49it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:03, 209.41it/s]Loading weights:  36%|███▌      | 397/1115 [00:02<00:02, 272.57it/s]Loading weights:  38%|███▊      | 429/1115 [00:02<00:02, 244.28it/s]Loading weights:  41%|████▏     | 461/1115 [00:02<00:02, 234.02it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:02, 221.99it/s]Loading weights:  47%|████▋     | 525/1115 [00:02<00:02, 214.99it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 211.25it/s]Loading weights:  52%|█████▏    | 581/1115 [00:03<00:02, 189.02it/s]Loading weights:  54%|█████▍    | 600/1115 [00:03<00:03, 167.83it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:06, 77.78it/s] Loading weights:  59%|█████▉    | 661/1115 [00:04<00:07, 62.46it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 219.98it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2711.86it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3485.66it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3291.07it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3354.20it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3158.96it/s]
+varloop P=1 answer L1:nl d=4 acc=0.520 constrained=0.520 leak=86 len=170 6.1s
+varloop P=1 answer L1:nl d=6 acc=0.320 constrained=0.320 leak=71 len=219 5.6s
+varloop P=1 answer L1:nl d=8 acc=0.270 constrained=0.270 leak=51 len=268 5.6s
+varloop P=1 answer L1:nl d=10 acc=0.170 constrained=0.170 leak=60 len=318 6.4s
+varloop P=1 answer L1:nl d=12 acc=0.280 constrained=0.280 leak=46 len=370 6.9s
+varloop P=1 answer L1:nl d=16 acc=0.290 constrained=0.290 leak=15 len=465 7.3s
+varloop P=1 answer L1:nl d=20 acc=0.260 constrained=0.260 leak=2 len=563 6.9s
+varloop P=1 answer L1:nl d=24 acc=0.230 constrained=0.230 leak=4 len=662 7.8s
+varloop P=1 answer L1:nl d=28 acc=0.200 constrained=0.200 leak=1 len=762 8.1s
+varloop P=3 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=100 len=170 11.1s
+varloop P=3 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=100 len=219 11.9s
+varloop P=3 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=100 len=268 12.8s
+varloop P=3 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=100 len=318 13.7s
+varloop P=3 answer L1:nl d=12 acc=0.950 constrained=0.950 leak=100 len=370 14.7s
+varloop P=3 answer L1:nl d=16 acc=0.570 constrained=0.570 leak=100 len=465 16.7s
+varloop P=3 answer L1:nl d=20 acc=0.270 constrained=0.270 leak=100 len=563 18.9s
+varloop P=3 answer L1:nl d=24 acc=0.240 constrained=0.240 leak=100 len=662 21.1s
+varloop P=3 answer L1:nl d=28 acc=0.230 constrained=0.230 leak=100 len=762 23.3s
+varloop P=5 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=89 len=170 17.1s
+varloop P=5 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=98 len=219 18.4s
+varloop P=5 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=99 len=268 19.7s
+varloop P=5 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=100 len=318 21.1s
+varloop P=5 answer L1:nl d=12 acc=0.940 constrained=0.940 leak=100 len=370 22.7s
+varloop P=5 answer L1:nl d=16 acc=0.780 constrained=0.780 leak=99 len=465 26.0s
+varloop P=5 answer L1:nl d=20 acc=0.550 constrained=0.550 leak=96 len=563 29.3s
+varloop P=5 answer L1:nl d=24 acc=0.330 constrained=0.330 leak=95 len=662 32.7s
+varloop P=5 answer L1:nl d=28 acc=0.210 constrained=0.210 leak=88 len=762 36.3s
+varloop P=6 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=84 len=170 20.2s
+varloop P=6 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=96 len=219 21.5s
+varloop P=6 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=98 len=268 23.2s
+varloop P=6 answer L1:nl d=10 acc=0.990 constrained=0.990 leak=98 len=318 24.9s
+varloop P=6 answer L1:nl d=12 acc=0.970 constrained=0.970 leak=100 len=370 26.7s
+varloop P=6 answer L1:nl d=16 acc=0.780 constrained=0.780 leak=96 len=465 30.7s
+varloop P=6 answer L1:nl d=20 acc=0.630 constrained=0.630 leak=93 len=563 34.5s
+varloop P=6 answer L1:nl d=24 acc=0.340 constrained=0.340 leak=92 len=662 38.5s
+varloop P=6 answer L1:nl d=28 acc=0.230 constrained=0.230 leak=78 len=762 42.7s
+varloop P=8 answer L1:nl d=4 acc=1.000 constrained=1.000 leak=84 len=170 26.1s
+varloop P=8 answer L1:nl d=6 acc=1.000 constrained=1.000 leak=95 len=219 27.9s
+varloop P=8 answer L1:nl d=8 acc=1.000 constrained=1.000 leak=100 len=268 29.9s
+varloop P=8 answer L1:nl d=10 acc=1.000 constrained=1.000 leak=97 len=318 32.3s
+varloop P=8 answer L1:nl d=12 acc=0.990 constrained=0.990 leak=94 len=370 34.7s
+varloop P=8 answer L1:nl d=16 acc=0.750 constrained=0.750 leak=85 len=465 39.9s
+varloop P=8 answer L1:nl d=20 acc=0.520 constrained=0.520 leak=84 len=563 45.0s
+varloop P=8 answer L1:nl d=24 acc=0.430 constrained=0.430 leak=83 len=662 50.2s
+varloop P=8 answer L1:nl d=28 acc=0.190 constrained=0.190 leak=73 len=762 55.7s
+=== [GPU1] Phase 3: Base 4-way hop probe + body0-aligned scan ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 47/1115 [00:00<00:02, 372.19it/s]Loading weights:   8%|▊         | 85/1115 [00:00<00:11, 86.99it/s] Loading weights:   9%|▉         | 104/1115 [00:01<00:10, 93.78it/s]Loading weights:  11%|█         | 125/1115 [00:01<00:10, 98.01it/s]Loading weights:  13%|█▎        | 145/1115 [00:01<00:09, 103.26it/s]Loading weights:  15%|█▍        | 167/1115 [00:01<00:08, 114.14it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 137.29it/s]Loading weights:  24%|██▍       | 265/1115 [00:01<00:04, 209.72it/s]Loading weights:  27%|██▋       | 297/1115 [00:02<00:04, 203.98it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 195.35it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 197.39it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 191.42it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 193.75it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:02, 246.07it/s]Loading weights:  47%|████▋     | 525/1115 [00:03<00:02, 223.08it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 211.81it/s]Loading weights:  52%|█████▏    | 581/1115 [00:03<00:02, 190.46it/s]Loading weights:  54%|█████▍    | 601/1115 [00:03<00:02, 172.30it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:06, 78.22it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:07, 61.52it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 212.13it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2736.72it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3471.04it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3348.34it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3556.88it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2946.99it/s]
+probe L1:nl:4 (159s) answer_pos summary:
+  final_digit   : ans=[0.2, 0.26, 0.34, 0.52] | prompt_end=[0.17, 0.24, 0.2, 0.21]
+  hop_0_4way    : ans=[0.25, 0.28, 0.3, 0.27] | prompt_end=[0.85, 0.69, 0.81, 0.85]
+  hop_1_4way    : ans=[0.27, 0.23, 0.25, 0.31] | prompt_end=[0.15, 0.21, 0.28, 0.18]
+  hop_2_4way    : ans=[0.16, 0.2, 0.21, 0.3] | prompt_end=[0.16, 0.18, 0.18, 0.18]
+  hop_3_4way    : ans=[0.27, 0.34, 0.33, 0.32] | prompt_end=[0.26, 0.28, 0.27, 0.29]
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 48/1115 [00:00<00:02, 383.38it/s]Loading weights:   8%|▊         | 87/1115 [00:00<00:10, 93.73it/s] Loading weights:  11%|█         | 125/1115 [00:00<00:07, 124.78it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:07, 125.11it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:07, 126.87it/s]Loading weights:  21%|██        | 233/1115 [00:01<00:04, 202.58it/s]Loading weights:  24%|██▍       | 265/1115 [00:01<00:04, 200.29it/s]Loading weights:  27%|██▋       | 297/1115 [00:01<00:04, 196.87it/s]Loading weights:  30%|██▉       | 329/1115 [00:01<00:04, 194.07it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:03, 196.11it/s]Loading weights:  34%|███▍      | 384/1115 [00:02<00:04, 173.94it/s]Loading weights:  36%|███▌      | 403/1115 [00:02<00:04, 156.68it/s]Loading weights:  41%|████▏     | 461/1115 [00:02<00:03, 209.93it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:02, 208.26it/s]Loading weights:  47%|████▋     | 525/1115 [00:02<00:02, 204.28it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 204.73it/s]Loading weights:  52%|█████▏    | 580/1115 [00:03<00:02, 184.13it/s]Loading weights:  54%|█████▎    | 599/1115 [00:03<00:03, 163.03it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:06, 76.70it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:07, 58.81it/s]Loading weights:  99%|█████████▊| 1100/1115 [00:05<00:00, 392.29it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 213.58it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2803.21it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3449.99it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3326.30it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3560.46it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2891.88it/s]
+scan L1:nl:4: 12/80 clean-correct pairs
+scan L1:nl:4 (251s) by_pass={'1': {'toB': 0.417, 'shift': 0.948}, '2': {'toB': 0.75, 'shift': 2.604}, '3': {'toB': 0.833, 'shift': 3.042}} top_layers=[('p3_L16', {'toB': 0.167, 'shift': 0.625}), ('p3_L17', {'toB': 0.167, 'shift': 0.458}), ('p2_L6', {'toB': 0.167, 'shift': 0.396}), ('p3_L6', {'toB': 0.167, 'shift': 0.365}), ('p1_L11', {'toB': 0.167, 'shift': 0.271}), ('p2_L7', {'toB': 0.167, 'shift': 0.271}), ('p2_L13', {'toB': 0.167, 'shift': 0.135}), ('p2_L14', {'toB': 0.167, 'shift': 0.135})]
+=== [GPU1] Phase 3: Fine-tuned L1_nl_var (3 seeds) ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 391.86it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:12, 79.91it/s] Loading weights:  10%|▉         | 108/1115 [00:01<00:11, 87.17it/s]Loading weights:  13%|█▎        | 145/1115 [00:01<00:08, 116.78it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:07, 120.11it/s]Loading weights:  21%|██        | 233/1115 [00:01<00:04, 186.01it/s]Loading weights:  24%|██▍       | 266/1115 [00:01<00:04, 186.23it/s]Loading weights:  27%|██▋       | 298/1115 [00:01<00:04, 189.36it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 195.11it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 199.01it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 199.83it/s]Loading weights:  41%|████▏     | 461/1115 [00:02<00:02, 256.31it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:02, 237.55it/s]Loading weights:  47%|████▋     | 525/1115 [00:02<00:02, 226.78it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 220.52it/s]Loading weights:  52%|█████▏    | 582/1115 [00:03<00:02, 188.99it/s]Loading weights:  54%|█████▍    | 602/1115 [00:03<00:03, 163.52it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:06, 79.40it/s] Loading weights:  59%|█████▉    | 661/1115 [00:04<00:07, 63.76it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 219.91it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2715.11it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3433.50it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3256.70it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3609.77it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2985.00it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+L1:nl:8 n_both=80 {'cleanA': 1.0, 'ko_body_A': 0.312, 'ko_all_A': 0.225, 'ko_prefill_global_A': 1.0, 'kv_down_clean_A': 0.988, 'swap_msg_ans_toB': 0.037, 'swap_msg_ans_staysA': 0.963, 'swap_msg_all_toB': 1.0, 'swap_msg_all_staysA': 0.0, 'swap_msg_all_ko_toB': 0.988, 'swap_msg_ans_kvdown_toB': 0.062, 'swap_msg_ans_kvdown_staysA': 0.925} 510s
+L1:nl:16 n_both=77 {'cleanA': 1.0, 'ko_body_A': 0.273, 'ko_all_A': 0.26, 'ko_prefill_global_A': 1.0, 'kv_down_clean_A': 0.584, 'swap_msg_ans_toB': 0.442, 'swap_msg_ans_staysA': 0.545, 'swap_msg_all_toB': 1.0, 'swap_msg_all_staysA': 0.0, 'swap_msg_all_ko_toB': 1.0, 'swap_msg_ans_kvdown_toB': 0.766, 'swap_msg_ans_kvdown_staysA': 0.052} 523s
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 48/1115 [00:00<00:02, 382.28it/s]Loading weights:   8%|▊         | 87/1115 [00:00<00:13, 75.95it/s] Loading weights:  10%|▉         | 106/1115 [00:01<00:12, 83.10it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:10, 91.44it/s]Loading weights:  15%|█▍        | 167/1115 [00:01<00:07, 123.56it/s]Loading weights:  18%|█▊        | 201/1115 [00:01<00:06, 149.99it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 161.12it/s]Loading weights:  24%|██▍       | 266/1115 [00:02<00:05, 168.03it/s]Loading weights:  27%|██▋       | 298/1115 [00:02<00:04, 175.75it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 178.65it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:04, 187.52it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 190.58it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 192.95it/s]Loading weights:  44%|████▍     | 493/1115 [00:03<00:02, 246.29it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:02, 222.92it/s]Loading weights:  50%|█████     | 560/1115 [00:03<00:02, 218.34it/s]Loading weights:  54%|█████▍    | 601/1115 [00:03<00:02, 215.43it/s]Loading weights:  56%|█████▌    | 623/1115 [00:04<00:04, 99.79it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 74.33it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 217.21it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2838.69it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3442.55it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3309.38it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3661.14it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3048.74it/s]
+probe L1:nl:8 (174s) answer_pos summary:
+  final_digit   : ans=[0.782, 1.0, 0.989, 0.977, 1.0] | prompt_end=[0.218, 0.264, 0.287, 0.264, 0.253]
+  hop_0_4way    : ans=[0.31, 0.241, 0.287, 0.195, 0.264] | prompt_end=[0.908, 0.793, 0.897, 0.885, 0.931]
+  hop_1_4way    : ans=[0.172, 0.264, 0.195, 0.253, 0.23] | prompt_end=[0.218, 0.241, 0.161, 0.218, 0.195]
+  hop_2_4way    : ans=[0.195, 0.276, 0.253, 0.218, 0.23] | prompt_end=[0.31, 0.264, 0.31, 0.31, 0.264]
+  hop_3_4way    : ans=[0.299, 0.322, 0.241, 0.287, 0.264] | prompt_end=[0.23, 0.23, 0.184, 0.184, 0.23]
+  hop_4_4way    : ans=[0.379, 0.276, 0.287, 0.253, 0.276] | prompt_end=[0.253, 0.253, 0.276, 0.241, 0.23]
+  hop_5_4way    : ans=[0.552, 0.333, 0.391, 0.345, 0.299] | prompt_end=[0.218, 0.218, 0.276, 0.218, 0.264]
+  hop_6_4way    : ans=[0.471, 0.31, 0.299, 0.276, 0.333] | prompt_end=[0.253, 0.161, 0.149, 0.241, 0.241]
+  hop_7_4way    : ans=[0.448, 0.701, 0.598, 0.575, 0.713] | prompt_end=[0.264, 0.241, 0.184, 0.218, 0.31]
+probe L1:nl:16 (171s) answer_pos summary:
+  final_digit   : ans=[0.149, 0.724, 0.966, 0.989, 0.989] | prompt_end=[0.195, 0.23, 0.253, 0.207, 0.276]
+  hop_0_4way    : ans=[0.207, 0.241, 0.241, 0.172, 0.207] | prompt_end=[0.908, 0.655, 0.862, 0.885, 0.92]
+  hop_1_4way    : ans=[0.31, 0.195, 0.195, 0.23, 0.218] | prompt_end=[0.276, 0.276, 0.241, 0.276, 0.241]
+  hop_2_4way    : ans=[0.402, 0.23, 0.287, 0.23, 0.195] | prompt_end=[0.218, 0.299, 0.264, 0.287, 0.391]
+  hop_3_4way    : ans=[0.333, 0.241, 0.264, 0.253, 0.276] | prompt_end=[0.356, 0.218, 0.207, 0.276, 0.23]
+  hop_4_4way    : ans=[0.31, 0.218, 0.264, 0.218, 0.276] | prompt_end=[0.207, 0.138, 0.126, 0.218, 0.195]
+  hop_5_4way    : ans=[0.506, 0.287, 0.322, 0.287, 0.241] | prompt_end=[0.264, 0.207, 0.23, 0.241, 0.241]
+  hop_6_4way    : ans=[0.517, 0.322, 0.299, 0.287, 0.264] | prompt_end=[0.241, 0.276, 0.264, 0.322, 0.287]
+  hop_7_4way    : ans=[0.368, 0.23, 0.172, 0.149, 0.184] | prompt_end=[0.172, 0.195, 0.299, 0.333, 0.287]
+  hop_8_4way    : ans=[0.333, 0.322, 0.414, 0.356, 0.287] | prompt_end=[0.23, 0.241, 0.276, 0.195, 0.218]
+  hop_9_4way    : ans=[0.333, 0.322, 0.264, 0.322, 0.253] | prompt_end=[0.333, 0.276, 0.264, 0.264, 0.207]
+  hop_10_4way   : ans=[0.23, 0.276, 0.287, 0.241, 0.333] | prompt_end=[0.138, 0.287, 0.264, 0.287, 0.23]
+  hop_11_4way   : ans=[0.23, 0.299, 0.287, 0.31, 0.299] | prompt_end=[0.276, 0.23, 0.253, 0.264, 0.264]
+  hop_12_4way   : ans=[0.276, 0.299, 0.264, 0.253, 0.264] | prompt_end=[0.299, 0.195, 0.195, 0.276, 0.207]
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 391.57it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:12, 80.04it/s] Loading weights:  11%|█         | 125/1115 [00:01<00:09, 107.17it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:08, 110.96it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:07, 118.57it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 138.65it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 151.71it/s]Loading weights:  24%|██▍       | 266/1115 [00:01<00:05, 166.48it/s]Loading weights:  27%|██▋       | 298/1115 [00:02<00:04, 172.67it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 176.55it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:04, 184.44it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 191.16it/s]Loading weights:  41%|████▏     | 461/1115 [00:02<00:02, 243.52it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:02, 235.01it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:02, 213.94it/s]Loading weights:  52%|█████▏    | 581/1115 [00:03<00:02, 245.77it/s]Loading weights:  54%|█████▍    | 606/1115 [00:03<00:02, 199.07it/s]Loading weights:  56%|█████▌    | 627/1115 [00:04<00:05, 97.17it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 68.78it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 218.14it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2820.46it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3439.40it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3248.63it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3665.38it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3077.82it/s]
+scan L1:nl:8: 30/30 clean-correct pairs
+scan L1:nl:8 (1012s) by_pass={'1': {'toB': 0.067, 'shift': 3.577}, '2': {'toB': 0.3, 'shift': 10.35}, '3': {'toB': 1.0, 'shift': 27.252}, '4': {'toB': 1.0, 'shift': 29.317}} top_layers=[('p4_L17', {'toB': 0.0, 'shift': 0.992}), ('p4_L16', {'toB': 0.0, 'shift': 0.858}), ('p3_L17', {'toB': 0.0, 'shift': 0.702}), ('p4_L15', {'toB': 0.0, 'shift': 0.446}), ('p2_L17', {'toB': 0.0, 'shift': 0.392}), ('p4_L12', {'toB': 0.0, 'shift': 0.292}), ('p3_L16', {'toB': 0.0, 'shift': 0.258}), ('p1_L15', {'toB': 0.0, 'shift': 0.231})]
+scan L1:nl:16: 29/30 clean-correct pairs
+scan L1:nl:16 (995s) by_pass={'1': {'toB': 0.276, 'shift': 8.231}, '2': {'toB': 0.862, 'shift': 19.442}, '3': {'toB': 1.0, 'shift': 23.466}, '4': {'toB': 1.0, 'shift': 23.933}} top_layers=[('p4_L17', {'toB': 0.0, 'shift': 1.735}), ('p4_L16', {'toB': 0.0, 'shift': 0.881}), ('p4_L11', {'toB': 0.0, 'shift': 0.582}), ('p3_L17', {'toB': 0.0, 'shift': 0.552}), ('p4_L15', {'toB': 0.0, 'shift': 0.55}), ('p3_L16', {'toB': 0.0, 'shift': 0.472}), ('p4_L12', {'toB': 0.0, 'shift': 0.418}), ('p3_L12', {'toB': 0.0, 'shift': 0.412})]
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 386.11it/s]Loading weights:   8%|▊         | 88/1115 [00:00<00:12, 79.76it/s] Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 106.82it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:08, 109.04it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:08, 112.76it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 136.07it/s]Loading weights:  24%|██▍       | 265/1115 [00:01<00:04, 203.84it/s]Loading weights:  27%|██▋       | 298/1115 [00:02<00:04, 196.76it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 194.77it/s]Loading weights:  36%|███▌      | 397/1115 [00:02<00:02, 252.78it/s]Loading weights:  38%|███▊      | 429/1115 [00:02<00:02, 235.39it/s]Loading weights:  41%|████      | 454/1115 [00:02<00:03, 216.89it/s]Loading weights:  43%|████▎     | 477/1115 [00:02<00:03, 193.11it/s]Loading weights:  45%|████▍     | 497/1115 [00:02<00:03, 171.58it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 228.56it/s]Loading weights:  52%|█████▏    | 582/1115 [00:03<00:03, 157.91it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:05, 97.35it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 73.95it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 218.63it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2728.00it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3362.70it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3377.06it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3390.39it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3189.28it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+L1:nl:8 n_both=80 {'cleanA': 1.0, 'ko_body_A': 0.287, 'ko_all_A': 0.188, 'ko_prefill_global_A': 1.0, 'kv_down_clean_A': 1.0, 'swap_msg_ans_toB': 0.075, 'swap_msg_ans_staysA': 0.925, 'swap_msg_all_toB': 1.0, 'swap_msg_all_staysA': 0.0, 'swap_msg_all_ko_toB': 1.0, 'swap_msg_ans_kvdown_toB': 0.175, 'swap_msg_ans_kvdown_staysA': 0.812} 513s
+L1:nl:16 n_both=80 {'cleanA': 1.0, 'ko_body_A': 0.263, 'ko_all_A': 0.237, 'ko_prefill_global_A': 1.0, 'kv_down_clean_A': 0.588, 'swap_msg_ans_toB': 0.613, 'swap_msg_ans_staysA': 0.388, 'swap_msg_all_toB': 1.0, 'swap_msg_all_staysA': 0.0, 'swap_msg_all_ko_toB': 1.0, 'swap_msg_ans_kvdown_toB': 0.925, 'swap_msg_ans_kvdown_staysA': 0.05} 518s
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 48/1115 [00:00<00:02, 380.17it/s]Loading weights:   8%|▊         | 87/1115 [00:00<00:13, 78.59it/s] Loading weights:  11%|█         | 125/1115 [00:01<00:08, 112.12it/s]Loading weights:  15%|█▍        | 167/1115 [00:01<00:06, 141.12it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 151.93it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 163.50it/s]Loading weights:  24%|██▍       | 266/1115 [00:01<00:04, 178.42it/s]Loading weights:  27%|██▋       | 298/1115 [00:01<00:04, 173.37it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:04, 179.09it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 191.02it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 193.02it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 192.22it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 198.80it/s]Loading weights:  44%|████▍     | 494/1115 [00:02<00:03, 194.42it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:03, 192.85it/s]Loading weights:  50%|█████     | 560/1115 [00:03<00:02, 197.13it/s]Loading weights:  52%|█████▏    | 582/1115 [00:03<00:02, 179.28it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:05, 97.10it/s] Loading weights:  59%|█████▉    | 661/1115 [00:04<00:06, 73.17it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 219.61it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2758.87it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3429.78it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3264.30it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3440.64it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3201.76it/s]
+probe L1:nl:8 (172s) answer_pos summary:
+  final_digit   : ans=[0.747, 1.0, 1.0, 1.0, 1.0] | prompt_end=[0.276, 0.31, 0.276, 0.253, 0.23]
+  hop_0_4way    : ans=[0.299, 0.322, 0.31, 0.322, 0.333] | prompt_end=[0.724, 0.31, 0.851, 0.908, 0.874]
+  hop_1_4way    : ans=[0.184, 0.276, 0.287, 0.23, 0.276] | prompt_end=[0.253, 0.391, 0.299, 0.322, 0.31]
+  hop_2_4way    : ans=[0.218, 0.276, 0.23, 0.23, 0.241] | prompt_end=[0.241, 0.356, 0.287, 0.241, 0.23]
+  hop_3_4way    : ans=[0.31, 0.276, 0.287, 0.299, 0.345] | prompt_end=[0.333, 0.287, 0.287, 0.264, 0.264]
+  hop_4_4way    : ans=[0.345, 0.322, 0.345, 0.345, 0.264] | prompt_end=[0.207, 0.253, 0.402, 0.23, 0.276]
+  hop_5_4way    : ans=[0.448, 0.345, 0.391, 0.471, 0.379] | prompt_end=[0.264, 0.218, 0.287, 0.195, 0.218]
+  hop_6_4way    : ans=[0.345, 0.379, 0.379, 0.402, 0.425] | prompt_end=[0.218, 0.195, 0.207, 0.218, 0.23]
+  hop_7_4way    : ans=[0.517, 0.678, 0.609, 0.563, 0.575] | prompt_end=[0.253, 0.253, 0.218, 0.264, 0.299]
+probe L1:nl:16 (171s) answer_pos summary:
+  final_digit   : ans=[0.241, 0.759, 0.966, 0.977, 0.977] | prompt_end=[0.241, 0.23, 0.264, 0.23, 0.264]
+  hop_0_4way    : ans=[0.207, 0.264, 0.31, 0.276, 0.23] | prompt_end=[0.885, 0.195, 0.713, 0.793, 0.874]
+  hop_1_4way    : ans=[0.299, 0.184, 0.172, 0.149, 0.195] | prompt_end=[0.299, 0.207, 0.276, 0.299, 0.23]
+  hop_2_4way    : ans=[0.264, 0.31, 0.299, 0.31, 0.322] | prompt_end=[0.322, 0.287, 0.287, 0.391, 0.356]
+  hop_3_4way    : ans=[0.333, 0.333, 0.322, 0.287, 0.299] | prompt_end=[0.276, 0.264, 0.23, 0.276, 0.276]
+  hop_4_4way    : ans=[0.276, 0.184, 0.207, 0.195, 0.161] | prompt_end=[0.195, 0.287, 0.276, 0.287, 0.184]
+  hop_5_4way    : ans=[0.414, 0.276, 0.264, 0.23, 0.218] | prompt_end=[0.253, 0.287, 0.299, 0.23, 0.241]
+  hop_6_4way    : ans=[0.471, 0.276, 0.184, 0.207, 0.195] | prompt_end=[0.241, 0.299, 0.287, 0.23, 0.299]
+  hop_7_4way    : ans=[0.333, 0.207, 0.172, 0.161, 0.172] | prompt_end=[0.264, 0.184, 0.23, 0.218, 0.207]
+  hop_8_4way    : ans=[0.356, 0.333, 0.345, 0.23, 0.241] | prompt_end=[0.253, 0.299, 0.322, 0.333, 0.276]
+  hop_9_4way    : ans=[0.299, 0.322, 0.287, 0.276, 0.276] | prompt_end=[0.207, 0.287, 0.207, 0.276, 0.345]
+  hop_10_4way   : ans=[0.287, 0.368, 0.322, 0.276, 0.253] | prompt_end=[0.23, 0.241, 0.23, 0.333, 0.264]
+  hop_11_4way   : ans=[0.287, 0.31, 0.287, 0.368, 0.345] | prompt_end=[0.322, 0.172, 0.172, 0.218, 0.276]
+  hop_12_4way   : ans=[0.218, 0.391, 0.184, 0.23, 0.195] | prompt_end=[0.299, 0.322, 0.253, 0.149, 0.172]
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 392.27it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:11, 91.21it/s] Loading weights:  10%|▉         | 109/1115 [00:01<00:10, 98.27it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 101.88it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:09, 106.90it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:08, 113.17it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 140.86it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:05, 159.61it/s]Loading weights:  27%|██▋       | 297/1115 [00:01<00:03, 223.23it/s]Loading weights:  30%|██▉       | 329/1115 [00:02<00:03, 216.01it/s]Loading weights:  33%|███▎      | 364/1115 [00:02<00:03, 205.59it/s]Loading weights:  36%|███▌      | 398/1115 [00:02<00:03, 212.25it/s]Loading weights:  39%|███▊      | 430/1115 [00:02<00:03, 204.45it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 200.62it/s]Loading weights:  44%|████▍     | 494/1115 [00:02<00:03, 197.92it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:03, 195.59it/s]Loading weights:  52%|█████▏    | 581/1115 [00:03<00:02, 232.54it/s]Loading weights:  54%|█████▍    | 605/1115 [00:03<00:02, 189.28it/s]Loading weights:  56%|█████▌    | 625/1115 [00:04<00:05, 91.15it/s] Loading weights:  59%|█████▉    | 661/1115 [00:05<00:06, 66.15it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 216.57it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2736.01it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3429.91it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3531.90it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3716.44it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3142.98it/s]
+scan L1:nl:8: 30/30 clean-correct pairs

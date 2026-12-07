@@ -1,0 +1,149 @@
+{
+ "model": "varloop",
+ "task": "L1",
+ "fmt": "nl",
+ "depths": [
+  4,
+  6,
+  8
+ ],
+ "passes": 1,
+ "rounds": 4,
+ "prompts_per_round": 72,
+ "k_samples": 6,
+ "max_new": 512,
+ "effort": "low",
+ "sft_epochs": 2,
+ "lr": 3e-05,
+ "seed": 0,
+ "out": "adapters/cot_migrate_L1_nl_p1_s0",
+ "history": [
+  {
+   "round": 0,
+   "eval": {
+    "4": {
+     "acc": 1.0,
+     "mean_think": 221.1,
+     "mean_corr_think": 221.1,
+     "near_zero_cot_correct": 0.0
+    },
+    "6": {
+     "acc": 1.0,
+     "mean_think": 265.4,
+     "mean_corr_think": 265.4,
+     "near_zero_cot_correct": 0.0
+    },
+    "8": {
+     "acc": 1.0,
+     "mean_think": 314.6,
+     "mean_corr_think": 314.6,
+     "near_zero_cot_correct": 0.0
+    }
+   }
+  },
+  {
+   "round": 1,
+   "accepted": 72,
+   "selected_mean_think": 206.3,
+   "eval": {
+    "4": {
+     "acc": 1.0,
+     "mean_think": 196.8,
+     "mean_corr_think": 196.8,
+     "near_zero_cot_correct": 0.0
+    },
+    "6": {
+     "acc": 1.0,
+     "mean_think": 213.7,
+     "mean_corr_think": 213.7,
+     "near_zero_cot_correct": 0.0
+    },
+    "8": {
+     "acc": 1.0,
+     "mean_think": 246.6,
+     "mean_corr_think": 246.6,
+     "near_zero_cot_correct": 0.0
+    }
+   },
+   "minutes": 26.33
+  },
+  {
+   "round": 2,
+   "accepted": 72,
+   "selected_mean_think": 164.0,
+   "eval": {
+    "4": {
+     "acc": 1.0,
+     "mean_think": 157.2,
+     "mean_corr_think": 157.2,
+     "near_zero_cot_correct": 0.0
+    },
+    "6": {
+     "acc": 1.0,
+     "mean_think": 176.9,
+     "mean_corr_think": 176.9,
+     "near_zero_cot_correct": 0.0
+    },
+    "8": {
+     "acc": 1.0,
+     "mean_think": 190.2,
+     "mean_corr_think": 190.2,
+     "near_zero_cot_correct": 0.0
+    }
+   },
+   "minutes": 23.17
+  },
+  {
+   "round": 3,
+   "accepted": 72,
+   "selected_mean_think": 130.2,
+   "eval": {
+    "4": {
+     "acc": 1.0,
+     "mean_think": 131.4,
+     "mean_corr_think": 131.4,
+     "near_zero_cot_correct": 0.0
+    },
+    "6": {
+     "acc": 1.0,
+     "mean_think": 141.9,
+     "mean_corr_think": 141.9,
+     "near_zero_cot_correct": 0.0
+    },
+    "8": {
+     "acc": 1.0,
+     "mean_think": 144.3,
+     "mean_corr_think": 144.3,
+     "near_zero_cot_correct": 0.0
+    }
+   },
+   "minutes": 19.34
+  },
+  {
+   "round": 4,
+   "accepted": 71,
+   "selected_mean_think": 106.4,
+   "eval": {
+    "4": {
+     "acc": 1.0,
+     "mean_think": 107.7,
+     "mean_corr_think": 107.7,
+     "near_zero_cot_correct": 0.0
+    },
+    "6": {
+     "acc": 1.0,
+     "mean_think": 117.0,
+     "mean_corr_think": 117.0,
+     "near_zero_cot_correct": 0.0
+    },
+    "8": {
+     "acc": 1.0,
+     "mean_think": 114.7,
+     "mean_corr_think": 114.7,
+     "near_zero_cot_correct": 0.0
+    }
+   },
+   "minutes": 16.11
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "round": 0,
+    "eval": {
+      "4": {
+        "acc": 1.0,
+        "mean_think": 150.7,
+        "mean_corr_think": 150.7,
+        "near_zero_cot_correct": 0.0
+      },
+      "6": {
+        "acc": 1.0,
+        "mean_think": 190.2,
+        "mean_corr_think": 190.2,
+        "near_zero_cot_correct": 0.0
+      },
+      "8": {
+        "acc": 1.0,
+        "mean_think": 219.4,
+        "mean_corr_think": 219.4,
+        "near_zero_cot_correct": 0.0
+      }
+    }
+  },
+  {
+    "round": 1,
+    "accepted": 72,
+    "selected_mean_think": 136.4,
+    "eval": {
+      "4": {
+        "acc": 1.0,
+        "mean_think": 92.5,
+        "mean_corr_think": 92.5,
+        "near_zero_cot_correct": 0.0
+      },
+      "6": {
+        "acc": 1.0,
+        "mean_think": 127.8,
+        "mean_corr_think": 127.8,
+        "near_zero_cot_correct": 0.0
+      },
+      "8": {
+        "acc": 1.0,
+        "mean_think": 151.6,
+        "mean_corr_think": 151.6,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 72.12
+  },
+  {
+    "round": 2,
+    "accepted": 72,
+    "selected_mean_think": 95.6,
+    "eval": {
+      "4": {
+        "acc": 1.0,
+        "mean_think": 74.7,
+        "mean_corr_think": 74.7,
+        "near_zero_cot_correct": 0.0
+      },
+      "6": {
+        "acc": 1.0,
+        "mean_think": 93.4,
+        "mean_corr_think": 93.4,
+        "near_zero_cot_correct": 0.0
+      },
+      "8": {
+        "acc": 1.0,
+        "mean_think": 121.9,
+        "mean_corr_think": 121.9,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 59.65
+  },
+  {
+    "round": 3,
+    "accepted": 72,
+    "selected_mean_think": 73.2,
+    "eval": {
+      "4": {
+        "acc": 1.0,
+        "mean_think": 61.1,
+        "mean_corr_think": 61.1,
+        "near_zero_cot_correct": 0.0
+      },
+      "6": {
+        "acc": 1.0,
+        "mean_think": 69.8,
+        "mean_corr_think": 69.8,
+        "near_zero_cot_correct": 0.0
+      },
+      "8": {
+        "acc": 1.0,
+        "mean_think": 87.0,
+        "mean_corr_think": 87.0,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 41.43
+  },
+  {
+    "round": 4,
+    "accepted": 72,
+    "selected_mean_think": 67.4,
+    "eval": {
+      "4": {
+        "acc": 1.0,
+        "mean_think": 58.0,
+        "mean_corr_think": 58.0,
+        "near_zero_cot_correct": 0.0
+      },
+      "6": {
+        "acc": 1.0,
+        "mean_think": 66.4,
+        "mean_corr_think": 66.4,
+        "near_zero_cot_correct": 0.0
+      },
+      "8": {
+        "acc": 1.0,
+        "mean_think": 75.4,
+        "mean_corr_think": 75.4,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 32.01
+  }
+]

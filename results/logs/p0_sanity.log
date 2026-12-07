@@ -1,0 +1,136 @@
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 397.68it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:10, 98.77it/s] Loading weights:  10%|▉         | 109/1115 [00:00<00:09, 104.15it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 106.02it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:08, 109.64it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:08, 115.63it/s]Loading weights:  21%|██        | 233/1115 [00:01<00:04, 193.32it/s]Loading weights:  24%|██▍       | 266/1115 [00:01<00:04, 193.02it/s]Loading weights:  30%|██▉       | 329/1115 [00:01<00:03, 245.52it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:03, 237.42it/s]Loading weights:  35%|███▍      | 388/1115 [00:02<00:03, 221.22it/s]Loading weights:  37%|███▋      | 411/1115 [00:02<00:03, 196.76it/s]Loading weights:  39%|███▊      | 431/1115 [00:02<00:03, 173.92it/s]Loading weights:  41%|████▏     | 462/1115 [00:02<00:03, 180.86it/s]Loading weights:  44%|████▍     | 494/1115 [00:02<00:03, 183.44it/s]Loading weights:  47%|████▋     | 526/1115 [00:03<00:03, 186.88it/s]Loading weights:  50%|█████     | 560/1115 [00:03<00:02, 196.42it/s]Loading weights:  52%|█████▏    | 582/1115 [00:03<00:02, 177.69it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:06, 81.22it/s] Loading weights:  59%|█████▉    | 661/1115 [00:04<00:06, 73.60it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 220.77it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 230.53it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:  60%|██████    | 26/43 [00:00<00:00, 256.25it/s]Fetching 43 files: 100%|██████████| 43/43 [00:06<00:00,  7.05it/s] 
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2765.14it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3482.30it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 60.65it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 60.46it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{
+  "model": "varloop",
+  "load_sec": 218.02,
+  "num_hidden_layers": 24,
+  "loop_range": [
+    6,
+    18
+  ],
+  "sliding_window": 1024,
+  "sconv_kernel_size": 4,
+  "vram_allocated_gb": 52.84,
+  "sep_tokens": 6,
+  "sample_len": 107,
+  "q0": 77,
+  "cache_layer_attrs": [
+    "keys",
+    "values",
+    "is_initialized",
+    "sliding_window",
+    "cumulative_length",
+    "record_past",
+    "number_of_states",
+    "conv_states",
+    "recurrent_states",
+    "is_conv_states_initialized",
+    "is_recurrent_states_initialized",
+    "has_previous_state",
+    "conv_kernel_size",
+    "cumulative_length_linear",
+    "device",
+    "dtype"
+  ],
+  "cache_key_shape_p0": [
+    1,
+    8,
+    107,
+    128
+  ],
+  "cache_key_shape_p1": [
+    1,
+    8,
+    107,
+    128
+  ],
+  "p0_vs_p1_key_maxdiff": 9.125,
+  "conv_states_type": "dict",
+  "cache_checks": {
+    "1": {
+      "n_cache_layers": 24,
+      "max_logit_diff": 1.375,
+      "top1_match": true,
+      "sec": 1.11
+    },
+    "3": {
+      "n_cache_layers": 48,
+      "max_logit_diff": 2.5625,
+      "top1_match": true,
+      "sec": 0.904
+    },
+    "5": {
+      "n_cache_layers": 72,
+      "max_logit_diff": 2.2812,
+      "top1_match": true,
+      "sec": 1.403
+    },
+    "8": {
+      "n_cache_layers": 108,
+      "max_logit_diff": 3.8984,
+      "top1_match": true,
+      "sec": 2.153
+    }
+  },
+  "message_hook_check": {
+    "calls_at_P3": 24,
+    "sample_shape": [
+      1,
+      107,
+      4,
+      2304
+    ],
+    "zero_message_max_logit_shift": 15.5312
+  },
+  "lora_tensors": 240,
+  "full_loop_tensors": 193,
+  "trainable_params": 37300224,
+  "grad_check_P3": {
+    "loss": 0.7116,
+    "bwd_sec": 6.016,
+    "peak_vram_gb": 54.62,
+    "groups": {
+      "prelude_lora_L0": {
+        "count": 10,
+        "max_norm": 0.282208
+      },
+      "core_lora_L6": {
+        "count": 10,
+        "max_norm": 0.533691
+      },
+      "coda_lora_L20": {
+        "count": 10,
+        "max_norm": 0.298324
+      },
+      "message_input_query": {
+        "count": 1,
+        "max_norm": 0.06517
+      },
+      "q_message_gate": {
+        "count": 36,
+        "max_norm": 2.287436
+      },
+      "mlp_message_gate": {
+        "count": 36,
+        "max_norm": 4.374509
+      },
+      "attn_res_query": {
+        "count": 23,
+        "max_norm": 0.150875
+      }
+    }
+  }
+}

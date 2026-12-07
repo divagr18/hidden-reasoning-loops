@@ -1,0 +1,135 @@
+{
+ "model": "varloop",
+ "task": "L1",
+ "fmt": "nl",
+ "passes": [
+  3
+ ],
+ "gamma": 0.0,
+ "max_depth": 8,
+ "max_steps": 1600,
+ "bs": 16,
+ "micro_bs": 4,
+ "lr": 5e-05,
+ "eval_every": 100,
+ "sel_n": 100,
+ "stop_acc": 0.98,
+ "stop_patience": 2,
+ "seed": 1,
+ "attn": "eager",
+ "out": "adapters/L1_nl_gamma0_s1",
+ "steps": 300,
+ "best_sel": 1.0,
+ "log": [
+  {
+   "step": 25,
+   "minutes": 2.33,
+   "cur_max": 2,
+   "passes": 3,
+   "loss": 0.3714,
+   "train_acc": 0.723,
+   "lr": 3.123e-05
+  },
+  {
+   "step": 50,
+   "minutes": 4.65,
+   "cur_max": 2,
+   "passes": 3,
+   "loss": 0.0186,
+   "train_acc": 0.995,
+   "lr": 4.99e-05
+  },
+  {
+   "step": 75,
+   "minutes": 7.0,
+   "cur_max": 4,
+   "passes": 3,
+   "loss": 0.1935,
+   "train_acc": 0.922,
+   "lr": 4.976e-05
+  },
+  {
+   "step": 100,
+   "minutes": 9.43,
+   "cur_max": 6,
+   "passes": 3,
+   "loss": 0.1882,
+   "train_acc": 0.905,
+   "lr": 4.958e-05
+  },
+  {
+   "step": 125,
+   "minutes": 11.85,
+   "cur_max": 6,
+   "passes": 3,
+   "loss": 0.0388,
+   "train_acc": 0.988,
+   "lr": 4.934e-05
+  },
+  {
+   "step": 150,
+   "minutes": 14.32,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.1559,
+   "train_acc": 0.917,
+   "lr": 4.904e-05
+  },
+  {
+   "step": 175,
+   "minutes": 16.78,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0352,
+   "train_acc": 0.98,
+   "lr": 4.87e-05
+  },
+  {
+   "step": 200,
+   "minutes": 19.24,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0116,
+   "train_acc": 0.993,
+   "lr": 4.83e-05,
+   "sel_acc": 0.99
+  },
+  {
+   "step": 225,
+   "minutes": 21.87,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0154,
+   "train_acc": 0.995,
+   "lr": 4.786e-05
+  },
+  {
+   "step": 250,
+   "minutes": 24.34,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0144,
+   "train_acc": 0.988,
+   "lr": 4.736e-05
+  },
+  {
+   "step": 275,
+   "minutes": 26.81,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0233,
+   "train_acc": 0.99,
+   "lr": 4.682e-05
+  },
+  {
+   "step": 300,
+   "minutes": 29.28,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0201,
+   "train_acc": 0.995,
+   "lr": 4.623e-05,
+   "sel_acc": 1.0
+  }
+ ]
+}

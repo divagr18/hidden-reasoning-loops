@@ -1,0 +1,182 @@
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:03, 339.41it/s]Loading weights:   7%|▋         | 83/1115 [00:00<00:13, 75.14it/s] Loading weights:  10%|▉         | 106/1115 [00:01<00:11, 85.25it/s]Loading weights:  13%|█▎        | 145/1115 [00:01<00:08, 116.44it/s]Loading weights:  15%|█▌        | 168/1115 [00:01<00:07, 118.97it/s]Loading weights:  18%|█▊        | 202/1115 [00:01<00:06, 137.01it/s]Loading weights:  24%|██▍       | 265/1115 [00:01<00:04, 193.32it/s]Loading weights:  27%|██▋       | 297/1115 [00:02<00:04, 189.50it/s]Loading weights:  30%|██▉       | 329/1115 [00:02<00:04, 183.67it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:04, 185.69it/s]Loading weights:  34%|███▍      | 383/1115 [00:02<00:04, 164.81it/s]Loading weights:  38%|███▊      | 429/1115 [00:02<00:03, 189.67it/s]Loading weights:  40%|████      | 449/1115 [00:02<00:03, 167.45it/s]Loading weights:  42%|████▏     | 466/1115 [00:03<00:04, 146.12it/s]Loading weights:  47%|████▋     | 525/1115 [00:03<00:02, 199.48it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 194.29it/s]Loading weights:  52%|█████▏    | 581/1115 [00:03<00:03, 171.47it/s]Loading weights:  54%|█████▍    | 601/1115 [00:03<00:03, 153.17it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:08, 59.31it/s] Loading weights:  59%|█████▉    | 661/1115 [00:06<00:09, 46.96it/s]Loading weights: 100%|██████████| 1115/1115 [00:06<00:00, 183.29it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2840.42it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3440.05it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3218.84it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3662.55it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3201.45it/s]
+varloop P=1 answer L2:sym d=2 acc=0.573 constrained=0.573 leak=0 len=134 3.8s
+varloop P=1 answer L2:sym d=3 acc=0.467 constrained=0.467 leak=0 len=170 3.3s
+varloop P=1 answer L2:sym d=4 acc=0.487 constrained=0.487 leak=0 len=209 3.7s
+varloop P=1 answer L2:sym d=6 acc=0.447 constrained=0.447 leak=0 len=292 4.6s
+varloop P=1 answer L2:sym d=8 acc=0.560 constrained=0.560 leak=0 len=367 5.6s
+varloop P=1 answer L2:sym d=10 acc=0.480 constrained=0.480 leak=0 len=444 6.6s
+varloop P=1 answer L2:sym d=12 acc=0.620 constrained=0.620 leak=0 len=517 7.6s
+varloop P=1 answer L2:nl d=2 acc=0.473 constrained=0.473 leak=0 len=140 3.0s
+varloop P=1 answer L2:nl d=3 acc=0.540 constrained=0.540 leak=0 len=177 3.3s
+varloop P=1 answer L2:nl d=4 acc=0.487 constrained=0.487 leak=0 len=204 3.6s
+varloop P=1 answer L2:nl d=6 acc=0.560 constrained=0.560 leak=0 len=262 4.4s
+varloop P=1 answer L2:nl d=8 acc=0.520 constrained=0.520 leak=0 len=344 5.2s
+varloop P=1 answer L2:nl d=10 acc=0.473 constrained=0.473 leak=0 len=392 6.0s
+varloop P=1 answer L2:nl d=12 acc=0.553 constrained=0.553 leak=0 len=460 6.8s
+varloop P=2 answer L2:sym d=2 acc=0.573 constrained=0.573 leak=0 len=134 4.5s
+varloop P=2 answer L2:sym d=3 acc=0.467 constrained=0.467 leak=0 len=170 5.2s
+varloop P=2 answer L2:sym d=4 acc=0.487 constrained=0.487 leak=0 len=209 5.8s
+varloop P=2 answer L2:sym d=6 acc=0.447 constrained=0.447 leak=0 len=292 7.4s
+varloop P=2 answer L2:sym d=8 acc=0.560 constrained=0.560 leak=0 len=367 9.1s
+varloop P=2 answer L2:sym d=10 acc=0.480 constrained=0.480 leak=0 len=444 10.7s
+varloop P=2 answer L2:sym d=12 acc=0.620 constrained=0.620 leak=0 len=517 13.7s
+varloop P=2 answer L2:nl d=2 acc=0.427 constrained=0.453 leak=0 len=140 4.7s
+varloop P=2 answer L2:nl d=3 acc=0.453 constrained=0.473 leak=0 len=177 5.2s
+varloop P=2 answer L2:nl d=4 acc=0.460 constrained=0.500 leak=0 len=204 5.8s
+varloop P=2 answer L2:nl d=6 acc=0.507 constrained=0.533 leak=0 len=262 7.1s
+varloop P=2 answer L2:nl d=8 acc=0.460 constrained=0.487 leak=0 len=344 8.4s
+varloop P=2 answer L2:nl d=10 acc=0.540 constrained=0.553 leak=0 len=392 9.8s
+varloop P=2 answer L2:nl d=12 acc=0.513 constrained=0.513 leak=0 len=460 11.2s
+varloop P=3 answer L2:sym d=2 acc=0.553 constrained=0.553 leak=0 len=134 6.2s
+varloop P=3 answer L2:sym d=3 acc=0.467 constrained=0.467 leak=1 len=170 8.6s
+varloop P=3 answer L2:sym d=4 acc=0.487 constrained=0.487 leak=1 len=209 9.6s
+varloop P=3 answer L2:sym d=6 acc=0.447 constrained=0.447 leak=0 len=292 10.2s
+varloop P=3 answer L2:sym d=8 acc=0.560 constrained=0.560 leak=0 len=367 12.6s
+varloop P=3 answer L2:sym d=10 acc=0.480 constrained=0.480 leak=1 len=444 16.6s
+varloop P=3 answer L2:sym d=12 acc=0.620 constrained=0.620 leak=6 len=517 24.1s
+varloop P=3 answer L2:nl d=2 acc=0.107 constrained=0.500 leak=0 len=140 6.4s
+varloop P=3 answer L2:nl d=3 acc=0.080 constrained=0.447 leak=0 len=177 7.1s
+varloop P=3 answer L2:nl d=4 acc=0.107 constrained=0.513 leak=0 len=204 7.9s
+varloop P=3 answer L2:nl d=6 acc=0.087 constrained=0.540 leak=0 len=262 9.7s
+varloop P=3 answer L2:nl d=8 acc=0.127 constrained=0.513 leak=0 len=344 13.3s
+varloop P=3 answer L2:nl d=10 acc=0.120 constrained=0.553 leak=0 len=392 13.6s
+varloop P=3 answer L2:nl d=12 acc=0.187 constrained=0.513 leak=0 len=460 15.5s
+varloop P=4 answer L2:sym d=2 acc=0.540 constrained=0.540 leak=0 len=134 7.8s
+varloop P=4 answer L2:sym d=3 acc=0.460 constrained=0.460 leak=0 len=170 9.0s
+varloop P=4 answer L2:sym d=4 acc=0.487 constrained=0.487 leak=2 len=209 13.6s
+varloop P=4 answer L2:sym d=6 acc=0.447 constrained=0.447 leak=3 len=292 17.1s
+varloop P=4 answer L2:sym d=8 acc=0.560 constrained=0.560 leak=5 len=367 21.6s
+varloop P=4 answer L2:sym d=10 acc=0.480 constrained=0.480 leak=6 len=444 26.8s
+varloop P=4 answer L2:sym d=12 acc=0.620 constrained=0.620 leak=5 len=517 28.6s
+varloop P=4 answer L2:nl d=2 acc=0.313 constrained=0.540 leak=0 len=140 8.1s
+varloop P=4 answer L2:nl d=3 acc=0.147 constrained=0.447 leak=0 len=177 9.0s
+varloop P=4 answer L2:nl d=4 acc=0.287 constrained=0.527 leak=0 len=204 10.0s
+varloop P=4 answer L2:nl d=6 acc=0.327 constrained=0.540 leak=0 len=262 12.4s
+varloop P=4 answer L2:nl d=8 acc=0.273 constrained=0.473 leak=1 len=344 17.0s
+varloop P=4 answer L2:nl d=10 acc=0.393 constrained=0.520 leak=0 len=392 17.4s
+varloop P=4 answer L2:nl d=12 acc=0.413 constrained=0.507 leak=0 len=460 19.9s
+varloop P=5 answer L2:sym d=2 acc=0.527 constrained=0.527 leak=0 len=134 9.5s
+varloop P=5 answer L2:sym d=3 acc=0.500 constrained=0.500 leak=0 len=170 10.9s
+varloop P=5 answer L2:sym d=4 acc=0.487 constrained=0.487 leak=0 len=209 12.3s
+varloop P=5 answer L2:sym d=6 acc=0.453 constrained=0.460 leak=4 len=292 23.2s
+varloop P=5 answer L2:sym d=8 acc=0.560 constrained=0.567 leak=17 len=367 31.3s
+varloop P=5 answer L2:sym d=10 acc=0.467 constrained=0.480 leak=28 len=444 35.2s
+varloop P=5 answer L2:sym d=12 acc=0.620 constrained=0.620 leak=31 len=517 39.3s
+varloop P=5 answer L2:nl d=2 acc=0.107 constrained=0.560 leak=0 len=140 9.8s
+varloop P=5 answer L2:nl d=3 acc=0.093 constrained=0.513 leak=0 len=177 10.9s
+varloop P=5 answer L2:nl d=4 acc=0.133 constrained=0.447 leak=0 len=204 12.1s
+varloop P=5 answer L2:nl d=6 acc=0.213 constrained=0.440 leak=0 len=262 15.1s
+varloop P=5 answer L2:nl d=8 acc=0.353 constrained=0.533 leak=1 len=344 23.1s
+varloop P=5 answer L2:nl d=10 acc=0.427 constrained=0.520 leak=1 len=392 26.2s
+varloop P=5 answer L2:nl d=12 acc=0.507 constrained=0.520 leak=0 len=460 24.2s
+varloop P=6 answer L2:sym d=2 acc=0.547 constrained=0.547 leak=0 len=134 11.1s
+varloop P=6 answer L2:sym d=3 acc=0.487 constrained=0.487 leak=0 len=170 12.7s
+varloop P=6 answer L2:sym d=4 acc=0.460 constrained=0.460 leak=0 len=209 14.5s
+varloop P=6 answer L2:sym d=6 acc=0.453 constrained=0.453 leak=2 len=292 23.6s
+varloop P=6 answer L2:sym d=8 acc=0.560 constrained=0.560 leak=14 len=367 33.9s
+varloop P=6 answer L2:sym d=10 acc=0.480 constrained=0.480 leak=42 len=444 41.5s
+varloop P=6 answer L2:sym d=12 acc=0.613 constrained=0.620 leak=35 len=517 46.3s
+varloop P=6 answer L2:nl d=2 acc=0.187 constrained=0.520 leak=0 len=140 11.5s
+varloop P=6 answer L2:nl d=3 acc=0.173 constrained=0.507 leak=0 len=177 12.9s
+varloop P=6 answer L2:nl d=4 acc=0.193 constrained=0.460 leak=0 len=204 14.3s
+varloop P=6 answer L2:nl d=6 acc=0.333 constrained=0.500 leak=0 len=262 17.8s
+varloop P=6 answer L2:nl d=8 acc=0.393 constrained=0.493 leak=2 len=344 24.9s
+varloop P=6 answer L2:nl d=10 acc=0.527 constrained=0.567 leak=0 len=392 24.9s
+varloop P=6 answer L2:nl d=12 acc=0.493 constrained=0.513 leak=0 len=460 28.6s
+varloop P=8 answer L2:sym d=2 acc=0.560 constrained=0.560 leak=0 len=134 14.4s
+varloop P=8 answer L2:sym d=3 acc=0.500 constrained=0.500 leak=0 len=170 16.5s
+varloop P=8 answer L2:sym d=4 acc=0.467 constrained=0.467 leak=4 len=209 26.1s
+varloop P=8 answer L2:sym d=6 acc=0.447 constrained=0.447 leak=11 len=292 41.7s
+varloop P=8 answer L2:sym d=8 acc=0.560 constrained=0.567 leak=24 len=367 47.8s
+varloop P=8 answer L2:sym d=10 acc=0.480 constrained=0.480 leak=42 len=444 53.9s
+varloop P=8 answer L2:sym d=12 acc=0.620 constrained=0.620 leak=36 len=517 60.1s
+varloop P=8 answer L2:nl d=2 acc=0.180 constrained=0.520 leak=0 len=140 14.9s
+varloop P=8 answer L2:nl d=3 acc=0.207 constrained=0.487 leak=0 len=177 16.7s
+varloop P=8 answer L2:nl d=4 acc=0.187 constrained=0.533 leak=0 len=204 18.6s
+varloop P=8 answer L2:nl d=6 acc=0.320 constrained=0.533 leak=1 len=262 26.8s
+varloop P=8 answer L2:nl d=8 acc=0.373 constrained=0.487 leak=1 len=344 38.0s
+varloop P=8 answer L2:nl d=10 acc=0.513 constrained=0.567 leak=0 len=392 36.2s
+varloop P=8 answer L2:nl d=12 acc=0.493 constrained=0.507 leak=1 len=460 41.0s
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 397.56it/s]Loading weights:   8%|▊         | 89/1115 [00:00<00:11, 92.67it/s] Loading weights:  10%|▉         | 109/1115 [00:00<00:09, 101.03it/s]Loading weights:  11%|█▏        | 126/1115 [00:01<00:09, 102.36it/s]Loading weights:  13%|█▎        | 146/1115 [00:01<00:09, 107.05it/s]Loading weights:  18%|█▊        | 201/1115 [00:01<00:05, 168.21it/s]Loading weights:  21%|██        | 234/1115 [00:01<00:04, 177.41it/s]Loading weights:  27%|██▋       | 297/1115 [00:01<00:03, 227.47it/s]Loading weights:  30%|██▉       | 329/1115 [00:01<00:03, 228.47it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:03, 219.90it/s]Loading weights:  36%|███▌      | 397/1115 [00:02<00:03, 218.29it/s]Loading weights:  38%|███▊      | 429/1115 [00:02<00:03, 210.48it/s]Loading weights:  41%|████▏     | 461/1115 [00:02<00:03, 212.71it/s]Loading weights:  44%|████▍     | 493/1115 [00:02<00:02, 207.85it/s]Loading weights:  47%|████▋     | 525/1115 [00:02<00:02, 206.80it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:02, 205.95it/s]Loading weights:  52%|█████▏    | 581/1115 [00:03<00:02, 185.65it/s]Loading weights:  54%|█████▍    | 601/1115 [00:03<00:03, 167.07it/s]Loading weights:  56%|█████▌    | 621/1115 [00:04<00:06, 75.89it/s] Loading weights:  59%|█████▉    | 661/1115 [00:04<00:07, 61.86it/s]Loading weights: 100%|██████████| 1115/1115 [00:05<00:00, 221.63it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2816.20it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3461.44it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3413.75it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3707.81it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3357.46it/s]
+varloop P=1 answer L3:sym d=8 acc=0.473 constrained=0.473 leak=0 len=62 3.2s
+varloop P=1 answer L3:sym d=16 acc=0.453 constrained=0.453 leak=0 len=70 2.4s
+varloop P=1 answer L3:sym d=32 acc=0.567 constrained=0.567 leak=0 len=86 2.5s
+varloop P=1 answer L3:sym d=64 acc=0.467 constrained=0.467 leak=0 len=118 2.7s
+varloop P=1 answer L3:sym d=128 acc=0.533 constrained=0.533 leak=0 len=182 3.3s
+varloop P=1 answer L3:nl d=8 acc=0.473 constrained=0.473 leak=0 len=117 2.0s
+varloop P=1 answer L3:nl d=16 acc=0.453 constrained=0.453 leak=0 len=168 2.5s
+varloop P=1 answer L3:nl d=32 acc=0.493 constrained=0.493 leak=0 len=272 3.7s
+varloop P=1 answer L3:nl d=64 acc=0.433 constrained=0.433 leak=0 len=477 6.3s
+varloop P=1 answer L3:nl d=128 acc=0.480 constrained=0.480 leak=0 len=901 12.4s
+varloop P=2 answer L3:sym d=8 acc=0.473 constrained=0.473 leak=3 len=62 7.1s
+varloop P=2 answer L3:sym d=16 acc=0.453 constrained=0.453 leak=0 len=70 3.6s
+varloop P=2 answer L3:sym d=32 acc=0.560 constrained=0.560 leak=0 len=86 3.8s
+varloop P=2 answer L3:sym d=64 acc=0.467 constrained=0.467 leak=0 len=118 4.2s
+varloop P=2 answer L3:sym d=128 acc=0.533 constrained=0.533 leak=0 len=182 5.2s
+varloop P=2 answer L3:nl d=8 acc=0.460 constrained=0.473 leak=0 len=117 3.2s
+varloop P=2 answer L3:nl d=16 acc=0.407 constrained=0.453 leak=0 len=168 4.0s
+varloop P=2 answer L3:nl d=32 acc=0.320 constrained=0.493 leak=0 len=272 6.0s
+varloop P=2 answer L3:nl d=64 acc=0.333 constrained=0.433 leak=0 len=477 10.4s
+varloop P=2 answer L3:nl d=128 acc=0.433 constrained=0.480 leak=1 len=901 22.0s
+varloop P=3 answer L3:sym d=8 acc=0.540 constrained=0.540 leak=52 len=62 12.3s
+varloop P=3 answer L3:sym d=16 acc=0.473 constrained=0.473 leak=30 len=70 11.3s
+varloop P=3 answer L3:sym d=32 acc=0.553 constrained=0.553 leak=4 len=86 9.9s
+varloop P=3 answer L3:sym d=64 acc=0.480 constrained=0.480 leak=0 len=118 5.7s
+varloop P=3 answer L3:sym d=128 acc=0.547 constrained=0.547 leak=0 len=182 7.1s
+varloop P=3 answer L3:nl d=8 acc=0.473 constrained=0.480 leak=0 len=117 4.3s
+varloop P=3 answer L3:nl d=16 acc=0.393 constrained=0.453 leak=0 len=168 5.5s
+varloop P=3 answer L3:nl d=32 acc=0.320 constrained=0.493 leak=0 len=272 8.3s
+varloop P=3 answer L3:nl d=64 acc=0.393 constrained=0.433 leak=0 len=477 14.5s
+varloop P=3 answer L3:nl d=128 acc=0.213 constrained=0.480 leak=0 len=901 28.5s
+varloop P=4 answer L3:sym d=8 acc=0.487 constrained=0.487 leak=61 len=62 15.5s
+varloop P=4 answer L3:sym d=16 acc=0.460 constrained=0.460 leak=24 len=70 15.5s
+varloop P=4 answer L3:sym d=32 acc=0.553 constrained=0.553 leak=2 len=86 10.4s
+varloop P=4 answer L3:sym d=64 acc=0.467 constrained=0.467 leak=0 len=118 7.2s
+varloop P=4 answer L3:sym d=128 acc=0.533 constrained=0.533 leak=0 len=182 9.0s
+varloop P=4 answer L3:nl d=8 acc=0.487 constrained=0.487 leak=0 len=117 5.5s
+varloop P=4 answer L3:nl d=16 acc=0.420 constrained=0.453 leak=0 len=168 7.0s
+varloop P=4 answer L3:nl d=32 acc=0.287 constrained=0.493 leak=0 len=272 10.6s
+varloop P=4 answer L3:nl d=64 acc=0.260 constrained=0.433 leak=0 len=477 18.6s
+varloop P=4 answer L3:nl d=128 acc=0.140 constrained=0.480 leak=0 len=901 36.5s
+varloop P=5 answer L3:sym d=8 acc=0.500 constrained=0.500 leak=52 len=62 18.9s
+varloop P=5 answer L3:sym d=16 acc=0.447 constrained=0.447 leak=14 len=70 18.7s
+varloop P=5 answer L3:sym d=32 acc=0.527 constrained=0.527 leak=1 len=86 10.2s
+varloop P=5 answer L3:sym d=64 acc=0.560 constrained=0.560 leak=0 len=118 8.7s
+varloop P=5 answer L3:sym d=128 acc=0.553 constrained=0.553 leak=0 len=182 10.9s
+varloop P=5 answer L3:nl d=8 acc=0.493 constrained=0.493 leak=0 len=117 6.6s
+varloop P=5 answer L3:nl d=16 acc=0.427 constrained=0.453 leak=0 len=168 8.4s
+varloop P=5 answer L3:nl d=32 acc=0.293 constrained=0.493 leak=0 len=272 12.9s
+varloop P=5 answer L3:nl d=64 acc=0.233 constrained=0.433 leak=0 len=477 22.7s
+varloop P=5 answer L3:nl d=128 acc=0.127 constrained=0.480 leak=0 len=901 44.5s
+varloop P=6 answer L3:sym d=8 acc=0.480 constrained=0.480 leak=47 len=62 21.8s
+varloop P=6 answer L3:sym d=16 acc=0.460 constrained=0.460 leak=10 len=70 21.9s
+varloop P=6 answer L3:sym d=32 acc=0.553 constrained=0.553 leak=0 len=86 9.1s
+varloop P=6 answer L3:sym d=64 acc=0.513 constrained=0.513 leak=2 len=118 15.8s
+varloop P=6 answer L3:sym d=128 acc=0.527 constrained=0.527 leak=0 len=182 12.9s
+varloop P=6 answer L3:nl d=8 acc=0.487 constrained=0.487 leak=0 len=117 7.8s
+varloop P=6 answer L3:nl d=16 acc=0.400 constrained=0.453 leak=0 len=168 9.9s
+varloop P=6 answer L3:nl d=32 acc=0.253 constrained=0.493 leak=0 len=272 15.1s
+varloop P=6 answer L3:nl d=64 acc=0.187 constrained=0.433 leak=0 len=477 26.7s
+varloop P=6 answer L3:nl d=128 acc=0.080 constrained=0.480 leak=0 len=901 52.5s
+varloop P=8 answer L3:sym d=8 acc=0.480 constrained=0.480 leak=34 len=62 28.2s
+varloop P=8 answer L3:sym d=16 acc=0.460 constrained=0.460 leak=14 len=70 28.3s
+varloop P=8 answer L3:sym d=32 acc=0.547 constrained=0.547 leak=1 len=86 15.4s
+varloop P=8 answer L3:sym d=64 acc=0.493 constrained=0.493 leak=0 len=118 13.2s
+varloop P=8 answer L3:sym d=128 acc=0.520 constrained=0.520 leak=3 len=182 27.5s
+varloop P=8 answer L3:nl d=8 acc=0.480 constrained=0.487 leak=0 len=117 10.1s
+varloop P=8 answer L3:nl d=16 acc=0.320 constrained=0.453 leak=0 len=168 12.9s
+varloop P=8 answer L3:nl d=32 acc=0.233 constrained=0.493 leak=0 len=272 19.7s
+varloop P=8 answer L3:nl d=64 acc=0.180 constrained=0.433 leak=0 len=477 34.9s
+varloop P=8 answer L3:nl d=128 acc=0.160 constrained=0.480 leak=0 len=901 68.6s

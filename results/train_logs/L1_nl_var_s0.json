@@ -1,0 +1,64 @@
+{
+ "model": "varloop",
+ "task": "L1",
+ "fmt": "nl",
+ "passes": [
+  1,
+  2,
+  3
+ ],
+ "gamma": 1.0,
+ "max_depth": 8,
+ "max_steps": 1600,
+ "bs": 16,
+ "micro_bs": 4,
+ "lr": 5e-05,
+ "eval_every": 100,
+ "sel_n": 100,
+ "stop_acc": 0.98,
+ "stop_patience": 2,
+ "seed": 0,
+ "attn": "eager",
+ "out": "adapters/L1_nl_var_s0",
+ "steps": 100,
+ "best_sel": 0.99,
+ "log": [
+  {
+   "step": 25,
+   "minutes": 1.59,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.2024,
+   "train_acc": 0.902,
+   "lr": 3.123e-05
+  },
+  {
+   "step": 50,
+   "minutes": 3.37,
+   "cur_max": 2,
+   "passes": 3,
+   "loss": 0.0036,
+   "train_acc": 1.0,
+   "lr": 4.99e-05
+  },
+  {
+   "step": 75,
+   "minutes": 5.07,
+   "cur_max": 4,
+   "passes": 2,
+   "loss": 0.1475,
+   "train_acc": 0.92,
+   "lr": 4.976e-05
+  },
+  {
+   "step": 100,
+   "minutes": 7.0,
+   "cur_max": 6,
+   "passes": 1,
+   "loss": 0.0903,
+   "train_acc": 0.945,
+   "lr": 4.958e-05,
+   "sel_acc": 0.99
+  }
+ ]
+}

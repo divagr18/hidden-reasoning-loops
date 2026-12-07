@@ -1,0 +1,391 @@
+{
+ "model": "varloop",
+ "task": "L2",
+ "fmt": "sym",
+ "passes": [
+  1
+ ],
+ "gamma": 1.0,
+ "max_depth": 4,
+ "max_steps": 1000,
+ "bs": 16,
+ "micro_bs": 4,
+ "lr": 5e-05,
+ "eval_every": 100,
+ "sel_n": 100,
+ "stop_acc": 0.94,
+ "stop_patience": 2,
+ "seed": 1,
+ "attn": "eager",
+ "out": "adapters/L2_sym_p1_s1",
+ "steps": 1000,
+ "best_sel": 0.62,
+ "log": [
+  {
+   "step": 25,
+   "minutes": 1.05,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.4264,
+   "train_acc": 0.5,
+   "lr": 3.121e-05
+  },
+  {
+   "step": 50,
+   "minutes": 2.07,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3466,
+   "train_acc": 0.547,
+   "lr": 4.973e-05
+  },
+  {
+   "step": 75,
+   "minutes": 3.1,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3498,
+   "train_acc": 0.5,
+   "lr": 4.939e-05
+  },
+  {
+   "step": 100,
+   "minutes": 4.12,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3464,
+   "train_acc": 0.51,
+   "lr": 4.892e-05
+  },
+  {
+   "step": 125,
+   "minutes": 5.14,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3468,
+   "train_acc": 0.5,
+   "lr": 4.831e-05
+  },
+  {
+   "step": 150,
+   "minutes": 6.17,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3484,
+   "train_acc": 0.517,
+   "lr": 4.758e-05
+  },
+  {
+   "step": 175,
+   "minutes": 7.19,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3451,
+   "train_acc": 0.55,
+   "lr": 4.672e-05
+  },
+  {
+   "step": 200,
+   "minutes": 8.22,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3463,
+   "train_acc": 0.527,
+   "lr": 4.574e-05
+  },
+  {
+   "step": 225,
+   "minutes": 9.24,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3437,
+   "train_acc": 0.522,
+   "lr": 4.465e-05
+  },
+  {
+   "step": 250,
+   "minutes": 10.27,
+   "cur_max": 2,
+   "passes": 1,
+   "loss": 0.3463,
+   "train_acc": 0.51,
+   "lr": 4.346e-05
+  },
+  {
+   "step": 275,
+   "minutes": 11.31,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.3481,
+   "train_acc": 0.512,
+   "lr": 4.217e-05
+  },
+  {
+   "step": 300,
+   "minutes": 12.35,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.3438,
+   "train_acc": 0.555,
+   "lr": 4.078e-05
+  },
+  {
+   "step": 325,
+   "minutes": 13.39,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.3464,
+   "train_acc": 0.525,
+   "lr": 3.932e-05
+  },
+  {
+   "step": 350,
+   "minutes": 14.43,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.343,
+   "train_acc": 0.56,
+   "lr": 3.778e-05
+  },
+  {
+   "step": 375,
+   "minutes": 15.48,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.3414,
+   "train_acc": 0.555,
+   "lr": 3.618e-05
+  },
+  {
+   "step": 400,
+   "minutes": 16.52,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.3418,
+   "train_acc": 0.55,
+   "lr": 3.452e-05
+  },
+  {
+   "step": 425,
+   "minutes": 17.57,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.3443,
+   "train_acc": 0.552,
+   "lr": 3.282e-05
+  },
+  {
+   "step": 450,
+   "minutes": 18.61,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.342,
+   "train_acc": 0.568,
+   "lr": 3.109e-05
+  },
+  {
+   "step": 475,
+   "minutes": 19.65,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.3446,
+   "train_acc": 0.54,
+   "lr": 2.934e-05
+  },
+  {
+   "step": 500,
+   "minutes": 20.69,
+   "cur_max": 3,
+   "passes": 1,
+   "loss": 0.348,
+   "train_acc": 0.52,
+   "lr": 2.757e-05,
+   "sel_acc": 0.56
+  },
+  {
+   "step": 525,
+   "minutes": 21.83,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3418,
+   "train_acc": 0.56,
+   "lr": 2.581e-05
+  },
+  {
+   "step": 550,
+   "minutes": 22.89,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3439,
+   "train_acc": 0.522,
+   "lr": 2.405e-05
+  },
+  {
+   "step": 575,
+   "minutes": 23.95,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3413,
+   "train_acc": 0.532,
+   "lr": 2.232e-05
+  },
+  {
+   "step": 600,
+   "minutes": 25.02,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.344,
+   "train_acc": 0.552,
+   "lr": 2.061e-05,
+   "sel_acc": 0.62
+  },
+  {
+   "step": 625,
+   "minutes": 26.15,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.332,
+   "train_acc": 0.608,
+   "lr": 1.895e-05
+  },
+  {
+   "step": 650,
+   "minutes": 27.21,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3427,
+   "train_acc": 0.562,
+   "lr": 1.735e-05
+  },
+  {
+   "step": 675,
+   "minutes": 28.27,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3413,
+   "train_acc": 0.552,
+   "lr": 1.58e-05
+  },
+  {
+   "step": 700,
+   "minutes": 29.33,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3413,
+   "train_acc": 0.55,
+   "lr": 1.433e-05,
+   "sel_acc": 0.62
+  },
+  {
+   "step": 725,
+   "minutes": 30.46,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3432,
+   "train_acc": 0.522,
+   "lr": 1.294e-05
+  },
+  {
+   "step": 750,
+   "minutes": 31.52,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.338,
+   "train_acc": 0.593,
+   "lr": 1.164e-05
+  },
+  {
+   "step": 775,
+   "minutes": 32.58,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3439,
+   "train_acc": 0.573,
+   "lr": 1.044e-05
+  },
+  {
+   "step": 800,
+   "minutes": 33.65,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3383,
+   "train_acc": 0.568,
+   "lr": 9.34e-06,
+   "sel_acc": 0.6
+  },
+  {
+   "step": 825,
+   "minutes": 34.77,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3381,
+   "train_acc": 0.57,
+   "lr": 8.35e-06
+  },
+  {
+   "step": 850,
+   "minutes": 35.83,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3442,
+   "train_acc": 0.568,
+   "lr": 7.48e-06
+  },
+  {
+   "step": 875,
+   "minutes": 36.89,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3405,
+   "train_acc": 0.542,
+   "lr": 6.74e-06
+  },
+  {
+   "step": 900,
+   "minutes": 37.95,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3443,
+   "train_acc": 0.552,
+   "lr": 6.12e-06,
+   "sel_acc": 0.62
+  },
+  {
+   "step": 925,
+   "minutes": 39.08,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3444,
+   "train_acc": 0.535,
+   "lr": 5.64e-06
+  },
+  {
+   "step": 950,
+   "minutes": 40.14,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3434,
+   "train_acc": 0.552,
+   "lr": 5.29e-06
+  },
+  {
+   "step": 975,
+   "minutes": 41.2,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3349,
+   "train_acc": 0.603,
+   "lr": 5.08e-06
+  },
+  {
+   "step": 1000,
+   "minutes": 42.26,
+   "cur_max": 4,
+   "passes": 1,
+   "loss": 0.3362,
+   "train_acc": 0.59,
+   "lr": 5e-06,
+   "sel_acc": 0.58
+  }
+ ]
+}

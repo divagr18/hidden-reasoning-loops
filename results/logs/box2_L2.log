@@ -1,0 +1,234 @@
+=== L2:sym varloop P={1,2,3} seed=0 ===
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 49/1115 [00:00<00:02, 409.67it/s]Loading weights:   8%|▊         | 90/1115 [00:00<00:08, 120.94it/s]Loading weights:  10%|█         | 112/1115 [00:00<00:08, 118.21it/s]Loading weights:  12%|█▏        | 129/1115 [00:01<00:09, 102.84it/s]Loading weights:  13%|█▎        | 145/1115 [00:01<00:12, 76.86it/s] Loading weights:  18%|█▊        | 201/1115 [00:01<00:07, 120.98it/s]Loading weights:  21%|██        | 233/1115 [00:01<00:06, 126.34it/s]Loading weights:  24%|██▍       | 265/1115 [00:02<00:06, 129.33it/s]Loading weights:  27%|██▋       | 297/1115 [00:02<00:07, 112.89it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:05, 131.94it/s]Loading weights:  38%|███▊      | 429/1115 [00:03<00:04, 165.62it/s]Loading weights:  41%|████▏     | 461/1115 [00:03<00:04, 159.19it/s]Loading weights:  44%|████▍     | 493/1115 [00:03<00:04, 150.82it/s]Loading weights:  47%|████▋     | 525/1115 [00:04<00:04, 125.05it/s]Loading weights:  52%|█████▏    | 581/1115 [00:04<00:04, 132.25it/s]Loading weights:  56%|█████▌    | 621/1115 [00:06<00:10, 47.28it/s] Loading weights:  59%|█████▉    | 661/1115 [00:07<00:08, 51.28it/s]Loading weights:  61%|██████▏   | 683/1115 [00:07<00:09, 47.32it/s]Loading weights: 100%|██████████| 1115/1115 [00:07<00:00, 141.13it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3278.72it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 3791.76it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3688.11it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 4114.69it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3521.30it/s]
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 37,300,224
+/home/ubuntu/inkling-loop/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{'step': 25, 'minutes': 1.51, 'cur_max': 1, 'passes': 3, 'loss': 0.4144, 'train_acc': 0.537, 'lr': 3.124e-05}
+{'step': 50, 'minutes': 3.01, 'cur_max': 1, 'passes': 3, 'loss': 0.2602, 'train_acc': 0.708, 'lr': 4.993e-05}
+{'step': 75, 'minutes': 4.48, 'cur_max': 1, 'passes': 2, 'loss': 0.1612, 'train_acc': 0.858, 'lr': 4.985e-05}
+{'step': 100, 'minutes': 5.73, 'cur_max': 1, 'passes': 1, 'loss': 0.167, 'train_acc': 0.86, 'lr': 4.973e-05}
+{'step': 125, 'minutes': 7.1, 'cur_max': 1, 'passes': 2, 'loss': 0.0793, 'train_acc': 0.938, 'lr': 4.957e-05}
+-> curriculum advance to max_depth=2 at step 125
+{'step': 150, 'minutes': 8.57, 'cur_max': 2, 'passes': 1, 'loss': 0.3195, 'train_acc': 0.652, 'lr': 4.939e-05}
+{'step': 175, 'minutes': 9.97, 'cur_max': 2, 'passes': 1, 'loss': 0.2511, 'train_acc': 0.723, 'lr': 4.916e-05}
+{'step': 200, 'minutes': 11.5, 'cur_max': 2, 'passes': 2, 'loss': 0.2093, 'train_acc': 0.76, 'lr': 4.891e-05}
+{'step': 225, 'minutes': 12.96, 'cur_max': 2, 'passes': 3, 'loss': 0.1818, 'train_acc': 0.81, 'lr': 4.862e-05}
+{'step': 250, 'minutes': 14.48, 'cur_max': 2, 'passes': 3, 'loss': 0.1116, 'train_acc': 0.885, 'lr': 4.83e-05}
+{'step': 275, 'minutes': 15.76, 'cur_max': 2, 'passes': 1, 'loss': 0.2106, 'train_acc': 0.807, 'lr': 4.795e-05}
+{'step': 300, 'minutes': 17.13, 'cur_max': 2, 'passes': 3, 'loss': 0.132, 'train_acc': 0.853, 'lr': 4.756e-05}
+{'step': 325, 'minutes': 18.53, 'cur_max': 2, 'passes': 3, 'loss': 0.1153, 'train_acc': 0.897, 'lr': 4.715e-05}
+{'step': 350, 'minutes': 19.85, 'cur_max': 2, 'passes': 1, 'loss': 0.1405, 'train_acc': 0.868, 'lr': 4.67e-05}
+{'step': 375, 'minutes': 21.14, 'cur_max': 2, 'passes': 2, 'loss': 0.1047, 'train_acc': 0.91, 'lr': 4.623e-05}
+{'step': 400, 'minutes': 22.52, 'cur_max': 2, 'passes': 1, 'loss': 0.0875, 'train_acc': 0.917, 'lr': 4.572e-05}
+{'step': 425, 'minutes': 23.94, 'cur_max': 2, 'passes': 1, 'loss': 0.0783, 'train_acc': 0.955, 'lr': 4.519e-05}
+-> curriculum advance to max_depth=3 at step 425
+{'step': 450, 'minutes': 25.52, 'cur_max': 3, 'passes': 1, 'loss': 0.3023, 'train_acc': 0.745, 'lr': 4.463e-05}
+{'step': 475, 'minutes': 26.96, 'cur_max': 3, 'passes': 1, 'loss': 0.2297, 'train_acc': 0.75, 'lr': 4.405e-05}
+{'step': 500, 'minutes': 28.6, 'cur_max': 3, 'passes': 1, 'loss': 0.2485, 'train_acc': 0.752, 'lr': 4.343e-05}
+{'step': 525, 'minutes': 30.09, 'cur_max': 3, 'passes': 1, 'loss': 0.2095, 'train_acc': 0.735, 'lr': 4.28e-05}
+{'step': 550, 'minutes': 31.58, 'cur_max': 3, 'passes': 2, 'loss': 0.2233, 'train_acc': 0.738, 'lr': 4.214e-05}
+{'step': 575, 'minutes': 33.17, 'cur_max': 3, 'passes': 3, 'loss': 0.2034, 'train_acc': 0.767, 'lr': 4.146e-05}
+{'step': 600, 'minutes': 34.62, 'cur_max': 3, 'passes': 2, 'loss': 0.2158, 'train_acc': 0.735, 'lr': 4.075e-05}
+{'step': 625, 'minutes': 36.12, 'cur_max': 3, 'passes': 2, 'loss': 0.1883, 'train_acc': 0.762, 'lr': 4.003e-05}
+{'step': 650, 'minutes': 37.57, 'cur_max': 3, 'passes': 1, 'loss': 0.2227, 'train_acc': 0.752, 'lr': 3.929e-05}
+{'step': 675, 'minutes': 39.0, 'cur_max': 3, 'passes': 1, 'loss': 0.207, 'train_acc': 0.787, 'lr': 3.852e-05}
+{'step': 700, 'minutes': 40.39, 'cur_max': 3, 'passes': 1, 'loss': 0.2284, 'train_acc': 0.725, 'lr': 3.775e-05}
+{'step': 725, 'minutes': 41.97, 'cur_max': 3, 'passes': 3, 'loss': 0.1987, 'train_acc': 0.79, 'lr': 3.695e-05}
+{'step': 750, 'minutes': 43.49, 'cur_max': 3, 'passes': 3, 'loss': 0.1828, 'train_acc': 0.807, 'lr': 3.614e-05}
+{'step': 775, 'minutes': 44.99, 'cur_max': 3, 'passes': 2, 'loss': 0.1829, 'train_acc': 0.818, 'lr': 3.532e-05}
+{'step': 800, 'minutes': 46.36, 'cur_max': 3, 'passes': 1, 'loss': 0.2065, 'train_acc': 0.78, 'lr': 3.449e-05}
+{'step': 825, 'minutes': 47.76, 'cur_max': 3, 'passes': 2, 'loss': 0.1708, 'train_acc': 0.805, 'lr': 3.364e-05}
+{'step': 850, 'minutes': 49.33, 'cur_max': 3, 'passes': 3, 'loss': 0.1674, 'train_acc': 0.805, 'lr': 3.279e-05}
+{'step': 875, 'minutes': 50.84, 'cur_max': 3, 'passes': 2, 'loss': 0.1631, 'train_acc': 0.833, 'lr': 3.192e-05}
+-> curriculum advance to max_depth=4 at step 875
+{'step': 900, 'minutes': 52.28, 'cur_max': 4, 'passes': 1, 'loss': 0.2645, 'train_acc': 0.693, 'lr': 3.105e-05}
+{'step': 925, 'minutes': 53.81, 'cur_max': 4, 'passes': 1, 'loss': 0.2806, 'train_acc': 0.632, 'lr': 3.018e-05}
+{'step': 950, 'minutes': 55.34, 'cur_max': 4, 'passes': 2, 'loss': 0.2384, 'train_acc': 0.708, 'lr': 2.93e-05}
+{'step': 975, 'minutes': 56.88, 'cur_max': 4, 'passes': 3, 'loss': 0.2698, 'train_acc': 0.695, 'lr': 2.842e-05}
+{'step': 1000, 'minutes': 58.28, 'cur_max': 4, 'passes': 2, 'loss': 0.234, 'train_acc': 0.713, 'lr': 2.754e-05}
+{'step': 1025, 'minutes': 59.85, 'cur_max': 4, 'passes': 3, 'loss': 0.239, 'train_acc': 0.715, 'lr': 2.665e-05}
+{'step': 1050, 'minutes': 61.3, 'cur_max': 4, 'passes': 1, 'loss': 0.2585, 'train_acc': 0.68, 'lr': 2.577e-05}
+{'step': 1075, 'minutes': 62.8, 'cur_max': 4, 'passes': 3, 'loss': 0.2723, 'train_acc': 0.675, 'lr': 2.489e-05}
+{'step': 1100, 'minutes': 64.39, 'cur_max': 4, 'passes': 2, 'loss': 0.2558, 'train_acc': 0.677, 'lr': 2.402e-05}
+{'step': 1125, 'minutes': 65.7, 'cur_max': 4, 'passes': 3, 'loss': 0.2837, 'train_acc': 0.618, 'lr': 2.315e-05}
+{'step': 1150, 'minutes': 67.31, 'cur_max': 4, 'passes': 3, 'loss': 0.2577, 'train_acc': 0.7, 'lr': 2.228e-05}
+{'step': 1175, 'minutes': 68.76, 'cur_max': 4, 'passes': 1, 'loss': 0.246, 'train_acc': 0.672, 'lr': 2.143e-05}
+{'step': 1200, 'minutes': 70.52, 'cur_max': 4, 'passes': 3, 'loss': 0.2596, 'train_acc': 0.708, 'lr': 2.058e-05}
+{'step': 1225, 'minutes': 72.01, 'cur_max': 4, 'passes': 1, 'loss': 0.2823, 'train_acc': 0.632, 'lr': 1.975e-05}
+{'step': 1250, 'minutes': 73.47, 'cur_max': 4, 'passes': 1, 'loss': 0.26, 'train_acc': 0.665, 'lr': 1.892e-05}
+{'step': 1275, 'minutes': 74.86, 'cur_max': 4, 'passes': 1, 'loss': 0.2564, 'train_acc': 0.647, 'lr': 1.811e-05}
+{'step': 1300, 'minutes': 76.41, 'cur_max': 4, 'passes': 3, 'loss': 0.2404, 'train_acc': 0.7, 'lr': 1.732e-05}
+{'step': 1325, 'minutes': 77.74, 'cur_max': 4, 'passes': 2, 'loss': 0.2667, 'train_acc': 0.715, 'lr': 1.654e-05}
+-> curriculum advance to max_depth=5 at step 1325
+{'step': 1350, 'minutes': 79.3, 'cur_max': 5, 'passes': 1, 'loss': 0.2705, 'train_acc': 0.662, 'lr': 1.577e-05}
+{'step': 1375, 'minutes': 80.95, 'cur_max': 5, 'passes': 2, 'loss': 0.2757, 'train_acc': 0.608, 'lr': 1.503e-05}
+{'step': 1400, 'minutes': 82.5, 'cur_max': 5, 'passes': 3, 'loss': 0.2683, 'train_acc': 0.632, 'lr': 1.43e-05}
+[sel @ step 1400, P=3, d=5] acc=0.590
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  saved best (0.590)
+{'step': 1425, 'minutes': 84.34, 'cur_max': 5, 'passes': 3, 'loss': 0.2504, 'train_acc': 0.67, 'lr': 1.36e-05}
+{'step': 1450, 'minutes': 85.74, 'cur_max': 5, 'passes': 3, 'loss': 0.2753, 'train_acc': 0.625, 'lr': 1.291e-05}
+{'step': 1475, 'minutes': 87.13, 'cur_max': 5, 'passes': 3, 'loss': 0.2756, 'train_acc': 0.6, 'lr': 1.225e-05}
+{'step': 1500, 'minutes': 88.58, 'cur_max': 5, 'passes': 1, 'loss': 0.2823, 'train_acc': 0.662, 'lr': 1.162e-05}
+[sel @ step 1500, P=3, d=5] acc=0.540
+{'step': 1525, 'minutes': 90.23, 'cur_max': 5, 'passes': 1, 'loss': 0.2823, 'train_acc': 0.63, 'lr': 1.1e-05}
+{'step': 1550, 'minutes': 91.76, 'cur_max': 5, 'passes': 3, 'loss': 0.2685, 'train_acc': 0.657, 'lr': 1.041e-05}
+{'step': 1575, 'minutes': 93.25, 'cur_max': 5, 'passes': 1, 'loss': 0.2657, 'train_acc': 0.677, 'lr': 9.85e-06}
+{'step': 1600, 'minutes': 94.71, 'cur_max': 5, 'passes': 2, 'loss': 0.2708, 'train_acc': 0.652, 'lr': 9.32e-06}
+[sel @ step 1600, P=3, d=5] acc=0.530
+{'step': 1625, 'minutes': 96.27, 'cur_max': 5, 'passes': 3, 'loss': 0.2618, 'train_acc': 0.665, 'lr': 8.81e-06}
+{'step': 1650, 'minutes': 97.65, 'cur_max': 5, 'passes': 2, 'loss': 0.2807, 'train_acc': 0.608, 'lr': 8.33e-06}
+{'step': 1675, 'minutes': 99.25, 'cur_max': 5, 'passes': 2, 'loss': 0.2681, 'train_acc': 0.655, 'lr': 7.89e-06}
+{'step': 1700, 'minutes': 100.71, 'cur_max': 5, 'passes': 3, 'loss': 0.2847, 'train_acc': 0.632, 'lr': 7.47e-06}
+[sel @ step 1700, P=3, d=5] acc=0.500
+{'step': 1725, 'minutes': 102.34, 'cur_max': 5, 'passes': 1, 'loss': 0.2881, 'train_acc': 0.65, 'lr': 7.08e-06}
+{'step': 1750, 'minutes': 103.87, 'cur_max': 5, 'passes': 3, 'loss': 0.2791, 'train_acc': 0.68, 'lr': 6.73e-06}
+{'step': 1775, 'minutes': 105.31, 'cur_max': 5, 'passes': 2, 'loss': 0.2893, 'train_acc': 0.593, 'lr': 6.4e-06}
+{'step': 1800, 'minutes': 106.86, 'cur_max': 5, 'passes': 2, 'loss': 0.2865, 'train_acc': 0.618, 'lr': 6.11e-06}
+[sel @ step 1800, P=3, d=5] acc=0.530
+{'step': 1825, 'minutes': 108.7, 'cur_max': 5, 'passes': 2, 'loss': 0.266, 'train_acc': 0.645, 'lr': 5.85e-06}
+{'step': 1850, 'minutes': 110.09, 'cur_max': 5, 'passes': 2, 'loss': 0.2683, 'train_acc': 0.605, 'lr': 5.63e-06}
+{'step': 1875, 'minutes': 111.65, 'cur_max': 5, 'passes': 2, 'loss': 0.2684, 'train_acc': 0.635, 'lr': 5.44e-06}
+{'step': 1900, 'minutes': 113.04, 'cur_max': 5, 'passes': 2, 'loss': 0.2812, 'train_acc': 0.598, 'lr': 5.28e-06}
+[sel @ step 1900, P=3, d=5] acc=0.490
+{'step': 1925, 'minutes': 114.71, 'cur_max': 5, 'passes': 3, 'loss': 0.2612, 'train_acc': 0.667, 'lr': 5.16e-06}
+{'step': 1950, 'minutes': 116.25, 'cur_max': 5, 'passes': 3, 'loss': 0.2701, 'train_acc': 0.632, 'lr': 5.07e-06}
+{'step': 1975, 'minutes': 117.67, 'cur_max': 5, 'passes': 2, 'loss': 0.2744, 'train_acc': 0.66, 'lr': 5.02e-06}
+{'step': 2000, 'minutes': 119.16, 'cur_max': 5, 'passes': 2, 'loss': 0.2693, 'train_acc': 0.642, 'lr': 5e-06}
+[sel @ step 2000, P=3, d=5] acc=0.460
+DONE adapters/L2_sym_var_s0: steps=2000, best_sel=0.590, min=119.3
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 48/1115 [00:00<00:02, 398.09it/s]Loading weights:   8%|▊         | 88/1115 [00:00<00:08, 117.41it/s]Loading weights:  10%|▉         | 109/1115 [00:01<00:11, 91.27it/s]Loading weights:  13%|█▎        | 145/1115 [00:01<00:08, 113.55it/s]Loading weights:  15%|█▍        | 167/1115 [00:01<00:08, 107.50it/s]Loading weights:  18%|█▊        | 201/1115 [00:01<00:09, 99.97it/s] Loading weights:  24%|██▍       | 265/1115 [00:02<00:06, 141.49it/s]Loading weights:  27%|██▋       | 297/1115 [00:02<00:06, 124.93it/s]Loading weights:  30%|██▉       | 330/1115 [00:02<00:05, 142.99it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:04, 163.77it/s]Loading weights:  36%|███▌      | 397/1115 [00:02<00:04, 156.30it/s]Loading weights:  38%|███▊      | 429/1115 [00:03<00:05, 125.01it/s]Loading weights:  44%|████▍     | 493/1115 [00:03<00:04, 139.95it/s]Loading weights:  50%|█████     | 559/1115 [00:03<00:03, 170.00it/s]Loading weights:  52%|█████▏    | 581/1115 [00:04<00:03, 151.90it/s]Loading weights:  54%|█████▍    | 601/1115 [00:04<00:03, 133.93it/s]Loading weights:  56%|█████▌    | 621/1115 [00:06<00:13, 36.11it/s] Loading weights:  59%|█████▉    | 661/1115 [00:07<00:10, 43.83it/s]Loading weights:  61%|██████▏   | 683/1115 [00:07<00:10, 41.32it/s]Loading weights: 100%|██████████| 1115/1115 [00:07<00:00, 141.51it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3396.06it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 4175.56it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3812.83it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 4273.61it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3472.11it/s]
+varloop P=1 answer L2:sym d=2 acc=0.840 constrained=0.840 leak=8 len=134 5.5s
+varloop P=1 answer L2:sym d=3 acc=0.490 constrained=0.490 leak=32 len=170 5.2s
+varloop P=1 answer L2:sym d=4 acc=0.590 constrained=0.590 leak=18 len=209 5.1s
+varloop P=1 answer L2:sym d=5 acc=0.540 constrained=0.540 leak=9 len=246 5.4s
+varloop P=1 answer L2:sym d=6 acc=0.580 constrained=0.580 leak=5 len=292 5.6s
+varloop P=1 answer L2:sym d=8 acc=0.470 constrained=0.470 leak=7 len=367 6.0s
+varloop P=1 answer L2:sym d=10 acc=0.630 constrained=0.630 leak=4 len=444 6.4s
+varloop P=1 answer L2:sym d=12 acc=0.570 constrained=0.570 leak=4 len=517 6.9s
+varloop P=2 answer L2:sym d=2 acc=1.000 constrained=1.000 leak=0 len=134 3.7s
+varloop P=2 answer L2:sym d=3 acc=0.830 constrained=0.860 leak=8 len=170 7.5s
+varloop P=2 answer L2:sym d=4 acc=0.470 constrained=0.520 leak=30 len=209 8.5s
+varloop P=2 answer L2:sym d=5 acc=0.530 constrained=0.560 leak=22 len=246 8.9s
+varloop P=2 answer L2:sym d=6 acc=0.530 constrained=0.550 leak=10 len=292 9.4s
+varloop P=2 answer L2:sym d=8 acc=0.560 constrained=0.610 leak=7 len=367 10.1s
+varloop P=2 answer L2:sym d=10 acc=0.550 constrained=0.570 leak=3 len=444 10.5s
+varloop P=2 answer L2:sym d=12 acc=0.510 constrained=0.540 leak=6 len=517 11.4s
+varloop P=3 answer L2:sym d=2 acc=1.000 constrained=1.000 leak=0 len=134 4.6s
+varloop P=3 answer L2:sym d=3 acc=0.920 constrained=0.920 leak=0 len=170 5.6s
+varloop P=3 answer L2:sym d=4 acc=0.620 constrained=0.630 leak=11 len=209 11.5s
+varloop P=3 answer L2:sym d=5 acc=0.430 constrained=0.490 leak=16 len=246 11.6s
+varloop P=3 answer L2:sym d=6 acc=0.450 constrained=0.460 leak=10 len=292 12.3s
+varloop P=3 answer L2:sym d=8 acc=0.540 constrained=0.540 leak=1 len=367 10.7s
+varloop P=3 answer L2:sym d=10 acc=0.540 constrained=0.540 leak=1 len=444 12.3s
+varloop P=3 answer L2:sym d=12 acc=0.480 constrained=0.480 leak=2 len=517 14.9s
+varloop P=4 answer L2:sym d=2 acc=0.990 constrained=0.990 leak=0 len=134 6.3s
+varloop P=4 answer L2:sym d=3 acc=0.920 constrained=0.920 leak=0 len=170 6.8s
+varloop P=4 answer L2:sym d=4 acc=0.640 constrained=0.640 leak=16 len=209 13.8s
+varloop P=4 answer L2:sym d=5 acc=0.540 constrained=0.550 leak=23 len=246 15.4s
+varloop P=4 answer L2:sym d=6 acc=0.450 constrained=0.450 leak=21 len=292 15.5s
+varloop P=4 answer L2:sym d=8 acc=0.500 constrained=0.500 leak=7 len=367 17.5s
+varloop P=4 answer L2:sym d=10 acc=0.610 constrained=0.610 leak=5 len=444 18.3s
+varloop P=4 answer L2:sym d=12 acc=0.490 constrained=0.490 leak=5 len=517 22.6s
+varloop P=5 answer L2:sym d=2 acc=0.970 constrained=0.970 leak=0 len=134 8.2s
+varloop P=5 answer L2:sym d=3 acc=0.870 constrained=0.880 leak=2 len=170 10.6s
+varloop P=5 answer L2:sym d=4 acc=0.640 constrained=0.640 leak=18 len=209 16.7s
+varloop P=5 answer L2:sym d=5 acc=0.600 constrained=0.600 leak=33 len=246 18.7s
+varloop P=5 answer L2:sym d=6 acc=0.420 constrained=0.420 leak=34 len=292 18.8s
+varloop P=5 answer L2:sym d=8 acc=0.560 constrained=0.560 leak=16 len=367 22.2s
+varloop P=5 answer L2:sym d=10 acc=0.600 constrained=0.600 leak=15 len=444 24.8s
+varloop P=5 answer L2:sym d=12 acc=0.510 constrained=0.510 leak=8 len=517 25.9s
+varloop P=6 answer L2:sym d=2 acc=0.940 constrained=0.940 leak=0 len=134 10.1s
+varloop P=6 answer L2:sym d=3 acc=0.850 constrained=0.850 leak=2 len=170 13.7s
+varloop P=6 answer L2:sym d=4 acc=0.610 constrained=0.610 leak=15 len=209 19.3s
+varloop P=6 answer L2:sym d=5 acc=0.500 constrained=0.500 leak=41 len=246 21.9s
+varloop P=6 answer L2:sym d=6 acc=0.430 constrained=0.430 leak=39 len=292 22.1s
+varloop P=6 answer L2:sym d=8 acc=0.600 constrained=0.600 leak=27 len=367 26.1s
+varloop P=6 answer L2:sym d=10 acc=0.560 constrained=0.560 leak=16 len=444 29.2s
+varloop P=6 answer L2:sym d=12 acc=0.460 constrained=0.460 leak=11 len=517 32.4s
+varloop P=8 answer L2:sym d=2 acc=0.880 constrained=0.880 leak=0 len=134 12.5s
+varloop P=8 answer L2:sym d=3 acc=0.780 constrained=0.790 leak=2 len=170 17.8s
+varloop P=8 answer L2:sym d=4 acc=0.610 constrained=0.610 leak=9 len=209 22.6s
+varloop P=8 answer L2:sym d=5 acc=0.510 constrained=0.510 leak=42 len=246 28.5s
+varloop P=8 answer L2:sym d=6 acc=0.490 constrained=0.490 leak=45 len=292 30.2s
+varloop P=8 answer L2:sym d=8 acc=0.490 constrained=0.490 leak=32 len=367 34.0s
+varloop P=8 answer L2:sym d=10 acc=0.520 constrained=0.520 leak=19 len=444 37.9s
+varloop P=8 answer L2:sym d=12 acc=0.510 constrained=0.510 leak=11 len=517 42.1s
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]Loading weights:   4%|▍         | 45/1115 [00:00<00:02, 381.15it/s]Loading weights:   8%|▊         | 84/1115 [00:00<00:11, 93.52it/s] Loading weights:  11%|█         | 125/1115 [00:01<00:08, 122.35it/s]Loading weights:  13%|█▎        | 145/1115 [00:01<00:08, 120.98it/s]Loading weights:  15%|█▍        | 167/1115 [00:01<00:08, 114.67it/s]Loading weights:  18%|█▊        | 201/1115 [00:01<00:07, 123.47it/s]Loading weights:  21%|██        | 233/1115 [00:01<00:06, 127.47it/s]Loading weights:  24%|██▍       | 265/1115 [00:02<00:06, 129.82it/s]Loading weights:  27%|██▋       | 297/1115 [00:02<00:06, 130.01it/s]Loading weights:  30%|██▉       | 329/1115 [00:02<00:05, 134.42it/s]Loading weights:  33%|███▎      | 363/1115 [00:02<00:05, 140.04it/s]Loading weights:  36%|███▌      | 397/1115 [00:03<00:05, 140.55it/s]Loading weights:  38%|███▊      | 429/1115 [00:03<00:04, 139.73it/s]Loading weights:  41%|████▏     | 461/1115 [00:03<00:04, 139.69it/s]Loading weights:  44%|████▍     | 493/1115 [00:03<00:04, 138.40it/s]Loading weights:  47%|████▋     | 525/1115 [00:03<00:04, 137.60it/s]Loading weights:  50%|█████     | 559/1115 [00:04<00:03, 140.46it/s]Loading weights:  52%|█████▏    | 581/1115 [00:04<00:04, 107.56it/s]Loading weights:  56%|█████▌    | 621/1115 [00:06<00:12, 38.93it/s] Loading weights:  59%|█████▉    | 661/1115 [00:07<00:10, 41.80it/s]Loading weights:  61%|██████▏   | 683/1115 [00:08<00:10, 42.60it/s]Loading weights: 100%|██████████| 1115/1115 [00:08<00:00, 138.85it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3286.43it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 4021.21it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3799.53it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 4170.35it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2981.56it/s]
+varloop P=1 answer L2:sym d=2 acc=0.760 constrained=0.760 leak=2 len=134 3.4s
+varloop P=1 answer L2:sym d=3 acc=0.560 constrained=0.560 leak=16 len=170 4.6s
+varloop P=1 answer L2:sym d=4 acc=0.510 constrained=0.510 leak=9 len=209 5.1s
+varloop P=1 answer L2:sym d=5 acc=0.510 constrained=0.510 leak=3 len=246 4.1s
+varloop P=1 answer L2:sym d=6 acc=0.640 constrained=0.640 leak=1 len=292 3.8s
+varloop P=1 answer L2:sym d=8 acc=0.340 constrained=0.340 leak=1 len=367 4.4s
+varloop P=1 answer L2:sym d=10 acc=0.540 constrained=0.540 leak=0 len=444 4.5s
+varloop P=1 answer L2:sym d=12 acc=0.430 constrained=0.430 leak=3 len=517 7.1s
+varloop P=2 answer L2:sym d=2 acc=0.990 constrained=1.000 leak=0 len=134 4.7s
+varloop P=2 answer L2:sym d=3 acc=0.750 constrained=0.770 leak=9 len=170 7.6s
+varloop P=2 answer L2:sym d=4 acc=0.490 constrained=0.520 leak=22 len=209 8.0s
+varloop P=2 answer L2:sym d=5 acc=0.520 constrained=0.540 leak=17 len=246 8.9s
+varloop P=2 answer L2:sym d=6 acc=0.540 constrained=0.550 leak=4 len=292 7.4s
+varloop P=2 answer L2:sym d=8 acc=0.410 constrained=0.410 leak=9 len=367 9.2s
+varloop P=2 answer L2:sym d=10 acc=0.590 constrained=0.590 leak=4 len=444 10.2s
+varloop P=2 answer L2:sym d=12 acc=0.460 constrained=0.470 leak=4 len=517 11.2s
+varloop P=3 answer L2:sym d=2 acc=1.000 constrained=1.000 leak=0 len=134 4.6s
+varloop P=3 answer L2:sym d=3 acc=0.870 constrained=0.890 leak=0 len=170 7.9s
+varloop P=3 answer L2:sym d=4 acc=0.500 constrained=0.540 leak=12 len=209 10.9s
+varloop P=3 answer L2:sym d=5 acc=0.460 constrained=0.470 leak=7 len=246 11.4s
+varloop P=3 answer L2:sym d=6 acc=0.570 constrained=0.580 leak=3 len=292 8.8s
+varloop P=3 answer L2:sym d=8 acc=0.490 constrained=0.490 leak=0 len=367 9.2s
+varloop P=3 answer L2:sym d=10 acc=0.580 constrained=0.580 leak=0 len=444 10.6s
+varloop P=3 answer L2:sym d=12 acc=0.480 constrained=0.480 leak=0 len=517 11.8s
+varloop P=4 answer L2:sym d=2 acc=1.000 constrained=1.000 leak=0 len=134 5.9s
+varloop P=4 answer L2:sym d=3 acc=0.840 constrained=0.840 leak=2 len=170 8.4s
+varloop P=4 answer L2:sym d=4 acc=0.560 constrained=0.580 leak=22 len=209 13.9s
+varloop P=4 answer L2:sym d=5 acc=0.460 constrained=0.480 leak=26 len=246 15.5s
+varloop P=4 answer L2:sym d=6 acc=0.450 constrained=0.450 leak=12 len=292 14.3s
+varloop P=4 answer L2:sym d=8 acc=0.480 constrained=0.480 leak=4 len=367 16.2s
+varloop P=4 answer L2:sym d=10 acc=0.590 constrained=0.590 leak=3 len=444 17.0s
+varloop P=4 answer L2:sym d=12 acc=0.470 constrained=0.470 leak=4 len=517 21.6s
+varloop P=5 answer L2:sym d=2 acc=0.990 constrained=0.990 leak=0 len=134 7.5s
+varloop P=5 answer L2:sym d=3 acc=0.850 constrained=0.850 leak=4 len=170 12.1s
+varloop P=5 answer L2:sym d=4 acc=0.570 constrained=0.570 leak=19 len=209 16.5s
+varloop P=5 answer L2:sym d=5 acc=0.530 constrained=0.530 leak=31 len=246 18.8s
+varloop P=5 answer L2:sym d=6 acc=0.450 constrained=0.450 leak=20 len=292 18.9s
+varloop P=5 answer L2:sym d=8 acc=0.470 constrained=0.470 leak=10 len=367 22.2s
+varloop P=5 answer L2:sym d=10 acc=0.560 constrained=0.560 leak=10 len=444 23.8s
+varloop P=5 answer L2:sym d=12 acc=0.450 constrained=0.450 leak=10 len=517 26.3s
+varloop P=6 answer L2:sym d=2 acc=0.960 constrained=0.960 leak=0 len=134 8.8s
+varloop P=6 answer L2:sym d=3 acc=0.860 constrained=0.860 leak=3 len=170 13.7s
+varloop P=6 answer L2:sym d=4 acc=0.590 constrained=0.590 leak=22 len=209 19.3s
+varloop P=6 answer L2:sym d=5 acc=0.550 constrained=0.550 leak=33 len=246 22.0s
+varloop P=6 answer L2:sym d=6 acc=0.480 constrained=0.480 leak=32 len=292 23.3s
+varloop P=6 answer L2:sym d=8 acc=0.460 constrained=0.460 leak=14 len=367 26.2s
+varloop P=6 answer L2:sym d=10 acc=0.560 constrained=0.560 leak=16 len=444 29.2s
+varloop P=6 answer L2:sym d=12 acc=0.390 constrained=0.390 leak=10 len=517 30.9s
+varloop P=8 answer L2:sym d=2 acc=0.830 constrained=0.840 leak=1 len=134 14.6s
+varloop P=8 answer L2:sym d=3 acc=0.700 constrained=0.700 leak=3 len=170 19.7s
+varloop P=8 answer L2:sym d=4 acc=0.580 constrained=0.580 leak=21 len=209 25.0s
+varloop P=8 answer L2:sym d=5 acc=0.500 constrained=0.500 leak=37 len=246 28.5s
+varloop P=8 answer L2:sym d=6 acc=0.500 constrained=0.500 leak=31 len=292 30.3s
+varloop P=8 answer L2:sym d=8 acc=0.490 constrained=0.490 leak=25 len=367 34.1s
+varloop P=8 answer L2:sym d=10 acc=0.550 constrained=0.550 leak=16 len=444 38.0s
+varloop P=8 answer L2:sym d=12 acc=0.390 constrained=0.390 leak=11 len=517 40.3s

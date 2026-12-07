@@ -1,0 +1,121 @@
+{
+  "model": "varloop",
+  "load_sec": 218.02,
+  "num_hidden_layers": 24,
+  "loop_range": [
+    6,
+    18
+  ],
+  "sliding_window": 1024,
+  "sconv_kernel_size": 4,
+  "vram_allocated_gb": 52.84,
+  "sep_tokens": 6,
+  "sample_len": 107,
+  "q0": 77,
+  "cache_layer_attrs": [
+    "keys",
+    "values",
+    "is_initialized",
+    "sliding_window",
+    "cumulative_length",
+    "record_past",
+    "number_of_states",
+    "conv_states",
+    "recurrent_states",
+    "is_conv_states_initialized",
+    "is_recurrent_states_initialized",
+    "has_previous_state",
+    "conv_kernel_size",
+    "cumulative_length_linear",
+    "device",
+    "dtype"
+  ],
+  "cache_key_shape_p0": [
+    1,
+    8,
+    107,
+    128
+  ],
+  "cache_key_shape_p1": [
+    1,
+    8,
+    107,
+    128
+  ],
+  "p0_vs_p1_key_maxdiff": 9.125,
+  "conv_states_type": "dict",
+  "cache_checks": {
+    "1": {
+      "n_cache_layers": 24,
+      "max_logit_diff": 1.375,
+      "top1_match": true,
+      "sec": 1.11
+    },
+    "3": {
+      "n_cache_layers": 48,
+      "max_logit_diff": 2.5625,
+      "top1_match": true,
+      "sec": 0.904
+    },
+    "5": {
+      "n_cache_layers": 72,
+      "max_logit_diff": 2.2812,
+      "top1_match": true,
+      "sec": 1.403
+    },
+    "8": {
+      "n_cache_layers": 108,
+      "max_logit_diff": 3.8984,
+      "top1_match": true,
+      "sec": 2.153
+    }
+  },
+  "message_hook_check": {
+    "calls_at_P3": 24,
+    "sample_shape": [
+      1,
+      107,
+      4,
+      2304
+    ],
+    "zero_message_max_logit_shift": 15.5312
+  },
+  "lora_tensors": 240,
+  "full_loop_tensors": 193,
+  "trainable_params": 37300224,
+  "grad_check_P3": {
+    "loss": 0.7116,
+    "bwd_sec": 6.016,
+    "peak_vram_gb": 54.62,
+    "groups": {
+      "prelude_lora_L0": {
+        "count": 10,
+        "max_norm": 0.282208
+      },
+      "core_lora_L6": {
+        "count": 10,
+        "max_norm": 0.533691
+      },
+      "coda_lora_L20": {
+        "count": 10,
+        "max_norm": 0.298324
+      },
+      "message_input_query": {
+        "count": 1,
+        "max_norm": 0.06517
+      },
+      "q_message_gate": {
+        "count": 36,
+        "max_norm": 2.287436
+      },
+      "mlp_message_gate": {
+        "count": 36,
+        "max_norm": 4.374509
+      },
+      "attn_res_query": {
+        "count": 23,
+        "max_norm": 0.150875
+      }
+    }
+  }
+}

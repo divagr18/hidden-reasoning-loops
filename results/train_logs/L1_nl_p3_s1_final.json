@@ -1,0 +1,99 @@
+{
+ "model": "varloop",
+ "task": "L1",
+ "fmt": "nl",
+ "passes": [
+  3
+ ],
+ "gamma": 1.0,
+ "max_depth": 8,
+ "max_steps": 1600,
+ "bs": 16,
+ "micro_bs": 4,
+ "lr": 5e-05,
+ "eval_every": 100,
+ "sel_n": 100,
+ "stop_acc": 0.98,
+ "stop_patience": 2,
+ "seed": 1,
+ "attn": "eager",
+ "out": "adapters/L1_nl_p3_s1",
+ "steps": 200,
+ "best_sel": 1.0,
+ "log": [
+  {
+   "step": 25,
+   "minutes": 2.35,
+   "cur_max": 2,
+   "passes": 3,
+   "loss": 0.0693,
+   "train_acc": 0.978,
+   "lr": 3.123e-05
+  },
+  {
+   "step": 50,
+   "minutes": 4.72,
+   "cur_max": 4,
+   "passes": 3,
+   "loss": 0.0261,
+   "train_acc": 0.99,
+   "lr": 4.99e-05
+  },
+  {
+   "step": 75,
+   "minutes": 7.13,
+   "cur_max": 6,
+   "passes": 3,
+   "loss": 0.0431,
+   "train_acc": 0.988,
+   "lr": 4.976e-05
+  },
+  {
+   "step": 100,
+   "minutes": 9.6,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0107,
+   "train_acc": 0.99,
+   "lr": 4.958e-05,
+   "sel_acc": 1.0
+  },
+  {
+   "step": 125,
+   "minutes": 12.23,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0,
+   "train_acc": 1.0,
+   "lr": 4.934e-05
+  },
+  {
+   "step": 150,
+   "minutes": 14.7,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0,
+   "train_acc": 1.0,
+   "lr": 4.904e-05
+  },
+  {
+   "step": 175,
+   "minutes": 17.16,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0,
+   "train_acc": 1.0,
+   "lr": 4.87e-05
+  },
+  {
+   "step": 200,
+   "minutes": 19.63,
+   "cur_max": 8,
+   "passes": 3,
+   "loss": 0.0002,
+   "train_acc": 1.0,
+   "lr": 4.83e-05,
+   "sel_acc": 1.0
+  }
+ ]
+}
