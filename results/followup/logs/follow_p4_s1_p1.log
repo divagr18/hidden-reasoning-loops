@@ -1,2 +1,1 @@
-varloop P=1 answer L1:nl d=8 acc=0.980 constrained=0.980 leak=0 len=268 4.0s
-varloop P=1 answer L1:nl d=16 acc=0.350 constrained=0.350 leak=0 len=465 5.0s
+

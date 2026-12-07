@@ -15,7 +15,7 @@ need() {  # fetch var_s$1 from S3 if another box trained it; give up after 40 mi
   local N=L1_nl_var_s${1}_final U=GET_var_s$1
   for _ in $(seq 160); do
     [ -f adapters/$N/READY ] && return 0
-    if curl -sf -o /tmp/$N.tgz "${!U}"; then rm -rf in; mkdir in; tar xzf /tmp/$N.tgz -C in && mv in/$N adapters/ && return 0; fi
+    if curl -sf -o /tmp/$N.tgz "${!U}"; then rm -rf in; mkdir in; tar xzf /tmp/$N.tgz --no-same-owner -C in && mv in/$N adapters/ && return 0; fi
     sleep 15
   done
   echo "TIMEOUT waiting for $N"; return 1

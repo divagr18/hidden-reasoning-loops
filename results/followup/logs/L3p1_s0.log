@@ -1,0 +1,78 @@
+{'step': 25, 'minutes': 0.88, 'cur_max': 4, 'passes': 1, 'loss': 0.9339, 'train_acc': 0.487, 'lr': 3.122e-05}
+{'step': 50, 'minutes': 1.73, 'cur_max': 4, 'passes': 1, 'loss': 0.7108, 'train_acc': 0.5, 'lr': 4.982e-05}
+{'step': 75, 'minutes': 2.57, 'cur_max': 4, 'passes': 1, 'loss': 0.6934, 'train_acc': 0.532, 'lr': 4.958e-05}
+{'step': 100, 'minutes': 3.42, 'cur_max': 4, 'passes': 1, 'loss': 0.6111, 'train_acc': 0.615, 'lr': 4.925e-05}
+{'step': 125, 'minutes': 4.27, 'cur_max': 4, 'passes': 1, 'loss': 0.24, 'train_acc': 0.85, 'lr': 4.882e-05}
+{'step': 150, 'minutes': 5.12, 'cur_max': 4, 'passes': 1, 'loss': 0.0051, 'train_acc': 0.998, 'lr': 4.831e-05}
+-> curriculum advance to max_depth=8 at step 150
+{'step': 175, 'minutes': 5.99, 'cur_max': 8, 'passes': 1, 'loss': 0.5046, 'train_acc': 0.807, 'lr': 4.771e-05}
+{'step': 200, 'minutes': 6.85, 'cur_max': 8, 'passes': 1, 'loss': 0.1404, 'train_acc': 0.963, 'lr': 4.701e-05}
+-> curriculum advance to max_depth=16 at step 200
+[sel @ step 200, P=1, d=16] acc=0.570
+{'step': 225, 'minutes': 7.83, 'cur_max': 16, 'passes': 1, 'loss': 0.5588, 'train_acc': 0.675, 'lr': 4.624e-05}
+{'step': 250, 'minutes': 8.74, 'cur_max': 16, 'passes': 1, 'loss': 0.3753, 'train_acc': 0.748, 'lr': 4.539e-05}
+{'step': 275, 'minutes': 9.65, 'cur_max': 16, 'passes': 1, 'loss': 0.2682, 'train_acc': 0.823, 'lr': 4.446e-05}
+{'step': 300, 'minutes': 10.56, 'cur_max': 16, 'passes': 1, 'loss': 0.257, 'train_acc': 0.845, 'lr': 4.345e-05}
+[sel @ step 300, P=1, d=16] acc=0.710
+{'step': 325, 'minutes': 11.52, 'cur_max': 16, 'passes': 1, 'loss': 0.2585, 'train_acc': 0.805, 'lr': 4.238e-05}
+{'step': 350, 'minutes': 12.42, 'cur_max': 16, 'passes': 1, 'loss': 0.2022, 'train_acc': 0.868, 'lr': 4.124e-05}
+{'step': 375, 'minutes': 13.35, 'cur_max': 16, 'passes': 1, 'loss': 0.3638, 'train_acc': 0.828, 'lr': 4.005e-05}
+{'step': 400, 'minutes': 14.26, 'cur_max': 16, 'passes': 1, 'loss': 0.1627, 'train_acc': 0.892, 'lr': 3.88e-05}
+[sel @ step 400, P=1, d=16] acc=0.750
+{'step': 425, 'minutes': 15.21, 'cur_max': 16, 'passes': 1, 'loss': 0.1879, 'train_acc': 0.905, 'lr': 3.75e-05}
+{'step': 450, 'minutes': 16.11, 'cur_max': 16, 'passes': 1, 'loss': 0.2169, 'train_acc': 0.89, 'lr': 3.616e-05}
+{'step': 475, 'minutes': 17.01, 'cur_max': 16, 'passes': 1, 'loss': 0.1584, 'train_acc': 0.917, 'lr': 3.479e-05}
+{'step': 500, 'minutes': 17.9, 'cur_max': 16, 'passes': 1, 'loss': 0.0927, 'train_acc': 0.915, 'lr': 3.338e-05}
+[sel @ step 500, P=1, d=16] acc=0.880
+{'step': 525, 'minutes': 18.86, 'cur_max': 16, 'passes': 1, 'loss': 0.0819, 'train_acc': 0.943, 'lr': 3.195e-05}
+{'step': 550, 'minutes': 19.77, 'cur_max': 16, 'passes': 1, 'loss': 0.2707, 'train_acc': 0.938, 'lr': 3.05e-05}
+{'step': 575, 'minutes': 20.67, 'cur_max': 16, 'passes': 1, 'loss': 0.1176, 'train_acc': 0.955, 'lr': 2.903e-05}
+{'step': 600, 'minutes': 21.57, 'cur_max': 16, 'passes': 1, 'loss': 0.1589, 'train_acc': 0.93, 'lr': 2.756e-05}
+[sel @ step 600, P=1, d=16] acc=0.950
+{'step': 625, 'minutes': 22.53, 'cur_max': 16, 'passes': 1, 'loss': 0.0869, 'train_acc': 0.953, 'lr': 2.609e-05}
+{'step': 650, 'minutes': 23.43, 'cur_max': 16, 'passes': 1, 'loss': 0.0902, 'train_acc': 0.96, 'lr': 2.462e-05}
+{'step': 675, 'minutes': 24.33, 'cur_max': 16, 'passes': 1, 'loss': 0.1998, 'train_acc': 0.965, 'lr': 2.317e-05}
+{'step': 700, 'minutes': 25.22, 'cur_max': 16, 'passes': 1, 'loss': 0.0995, 'train_acc': 0.958, 'lr': 2.173e-05}
+[sel @ step 700, P=1, d=16] acc=0.940
+{'step': 725, 'minutes': 26.18, 'cur_max': 16, 'passes': 1, 'loss': 0.0674, 'train_acc': 0.963, 'lr': 2.032e-05}
+{'step': 750, 'minutes': 27.08, 'cur_max': 16, 'passes': 1, 'loss': 0.0534, 'train_acc': 0.96, 'lr': 1.894e-05}
+{'step': 775, 'minutes': 27.98, 'cur_max': 16, 'passes': 1, 'loss': 0.0645, 'train_acc': 0.983, 'lr': 1.76e-05}
+{'step': 800, 'minutes': 28.88, 'cur_max': 16, 'passes': 1, 'loss': 0.0338, 'train_acc': 0.985, 'lr': 1.63e-05}
+[sel @ step 800, P=1, d=16] acc=0.930
+{'step': 825, 'minutes': 29.84, 'cur_max': 16, 'passes': 1, 'loss': 0.0392, 'train_acc': 0.973, 'lr': 1.505e-05}
+{'step': 850, 'minutes': 30.74, 'cur_max': 16, 'passes': 1, 'loss': 0.0712, 'train_acc': 0.963, 'lr': 1.385e-05}
+{'step': 875, 'minutes': 31.65, 'cur_max': 16, 'passes': 1, 'loss': 0.0566, 'train_acc': 0.968, 'lr': 1.271e-05}
+{'step': 900, 'minutes': 32.55, 'cur_max': 16, 'passes': 1, 'loss': 0.0311, 'train_acc': 0.985, 'lr': 1.163e-05}
+[sel @ step 900, P=1, d=16] acc=0.940
+{'step': 925, 'minutes': 33.5, 'cur_max': 16, 'passes': 1, 'loss': 0.0232, 'train_acc': 0.985, 'lr': 1.062e-05}
+{'step': 950, 'minutes': 34.42, 'cur_max': 16, 'passes': 1, 'loss': 0.0204, 'train_acc': 0.978, 'lr': 9.69e-06}
+{'step': 975, 'minutes': 35.31, 'cur_max': 16, 'passes': 1, 'loss': 0.022, 'train_acc': 0.98, 'lr': 8.82e-06}
+{'step': 1000, 'minutes': 36.21, 'cur_max': 16, 'passes': 1, 'loss': 0.0088, 'train_acc': 0.993, 'lr': 8.04e-06}
+[sel @ step 1000, P=1, d=16] acc=0.940
+{'step': 1025, 'minutes': 37.16, 'cur_max': 16, 'passes': 1, 'loss': 0.0222, 'train_acc': 0.98, 'lr': 7.35e-06}
+{'step': 1050, 'minutes': 38.06, 'cur_max': 16, 'passes': 1, 'loss': 0.0475, 'train_acc': 0.978, 'lr': 6.74e-06}
+{'step': 1075, 'minutes': 38.96, 'cur_max': 16, 'passes': 1, 'loss': 0.0223, 'train_acc': 0.983, 'lr': 6.21e-06}
+{'step': 1100, 'minutes': 39.86, 'cur_max': 16, 'passes': 1, 'loss': 0.022, 'train_acc': 0.973, 'lr': 5.78e-06}
+[sel @ step 1100, P=1, d=16] acc=0.940
+{'step': 1125, 'minutes': 40.82, 'cur_max': 16, 'passes': 1, 'loss': 0.0055, 'train_acc': 0.998, 'lr': 5.44e-06}
+{'step': 1150, 'minutes': 41.73, 'cur_max': 16, 'passes': 1, 'loss': 0.0211, 'train_acc': 0.985, 'lr': 5.2e-06}
+{'step': 1175, 'minutes': 42.64, 'cur_max': 16, 'passes': 1, 'loss': 0.0122, 'train_acc': 0.993, 'lr': 5.05e-06}
+{'step': 1200, 'minutes': 43.55, 'cur_max': 16, 'passes': 1, 'loss': 0.0126, 'train_acc': 0.993, 'lr': 5e-06}
+[sel @ step 1200, P=1, d=16] acc=0.980
+DONE adapters/L3p1_s0: steps=1200, best_sel=0.980, min=43.6
+varloop P=1 answer L3:nl d=8 acc=1.000 constrained=1.000 leak=3 len=117 3.7s
+varloop P=1 answer L3:nl d=16 acc=0.970 constrained=0.970 leak=0 len=168 1.8s
+varloop P=1 answer L3:nl d=32 acc=0.570 constrained=0.570 leak=0 len=272 2.5s
+varloop P=1 answer L3:nl d=64 acc=0.570 constrained=0.570 leak=0 len=477 4.3s
+varloop P=3 answer L3:nl d=8 acc=0.990 constrained=0.990 leak=0 len=117 3.2s
+varloop P=3 answer L3:nl d=16 acc=0.890 constrained=0.890 leak=0 len=168 3.9s
+varloop P=3 answer L3:nl d=32 acc=0.550 constrained=0.550 leak=0 len=272 5.6s
+varloop P=3 answer L3:nl d=64 acc=0.380 constrained=0.380 leak=0 len=477 9.7s
+varloop P=5 answer L3:nl d=8 acc=0.940 constrained=0.940 leak=0 len=117 4.9s
+varloop P=5 answer L3:nl d=16 acc=0.850 constrained=0.850 leak=0 len=168 6.0s
+varloop P=5 answer L3:nl d=32 acc=0.650 constrained=0.650 leak=0 len=272 8.6s
+varloop P=5 answer L3:nl d=64 acc=0.530 constrained=0.530 leak=0 len=477 15.1s
+varloop P=8 answer L3:nl d=8 acc=0.840 constrained=0.840 leak=0 len=117 7.4s
+varloop P=8 answer L3:nl d=16 acc=0.550 constrained=0.550 leak=0 len=168 9.1s
+varloop P=8 answer L3:nl d=32 acc=0.730 constrained=0.730 leak=0 len=272 13.2s
+varloop P=8 answer L3:nl d=64 acc=0.520 constrained=0.520 leak=0 len=477 23.3s
