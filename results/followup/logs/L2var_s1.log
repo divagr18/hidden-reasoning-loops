@@ -1,0 +1,113 @@
+{'step': 25, 'minutes': 1.67, 'cur_max': 1, 'passes': 2, 'loss': 0.3892, 'train_acc': 0.555, 'lr': 3.124e-05}
+{'step': 50, 'minutes': 3.25, 'cur_max': 1, 'passes': 3, 'loss': 0.2404, 'train_acc': 0.743, 'lr': 4.993e-05}
+{'step': 75, 'minutes': 4.69, 'cur_max': 1, 'passes': 1, 'loss': 0.1466, 'train_acc': 0.83, 'lr': 4.985e-05}
+{'step': 100, 'minutes': 6.05, 'cur_max': 1, 'passes': 3, 'loss': 0.0919, 'train_acc': 0.912, 'lr': 4.973e-05}
+{'step': 125, 'minutes': 7.51, 'cur_max': 1, 'passes': 3, 'loss': 0.0387, 'train_acc': 0.98, 'lr': 4.957e-05}
+-> curriculum advance to max_depth=2 at step 125
+{'step': 150, 'minutes': 9.22, 'cur_max': 2, 'passes': 2, 'loss': 0.4141, 'train_acc': 0.67, 'lr': 4.939e-05}
+{'step': 175, 'minutes': 10.71, 'cur_max': 2, 'passes': 2, 'loss': 0.252, 'train_acc': 0.677, 'lr': 4.916e-05}
+{'step': 200, 'minutes': 12.1, 'cur_max': 2, 'passes': 1, 'loss': 0.2348, 'train_acc': 0.762, 'lr': 4.891e-05}
+{'step': 225, 'minutes': 13.59, 'cur_max': 2, 'passes': 1, 'loss': 0.1659, 'train_acc': 0.82, 'lr': 4.862e-05}
+{'step': 250, 'minutes': 15.1, 'cur_max': 2, 'passes': 1, 'loss': 0.1434, 'train_acc': 0.858, 'lr': 4.83e-05}
+{'step': 275, 'minutes': 16.49, 'cur_max': 2, 'passes': 3, 'loss': 0.1452, 'train_acc': 0.818, 'lr': 4.795e-05}
+{'step': 300, 'minutes': 18.02, 'cur_max': 2, 'passes': 3, 'loss': 0.0943, 'train_acc': 0.892, 'lr': 4.756e-05}
+{'step': 325, 'minutes': 19.61, 'cur_max': 2, 'passes': 3, 'loss': 0.1002, 'train_acc': 0.922, 'lr': 4.715e-05}
+-> curriculum advance to max_depth=3 at step 325
+{'step': 350, 'minutes': 21.15, 'cur_max': 3, 'passes': 1, 'loss': 0.286, 'train_acc': 0.665, 'lr': 4.67e-05}
+{'step': 375, 'minutes': 22.54, 'cur_max': 3, 'passes': 1, 'loss': 0.2483, 'train_acc': 0.685, 'lr': 4.623e-05}
+{'step': 400, 'minutes': 24.03, 'cur_max': 3, 'passes': 1, 'loss': 0.2536, 'train_acc': 0.695, 'lr': 4.572e-05}
+{'step': 425, 'minutes': 25.52, 'cur_max': 3, 'passes': 3, 'loss': 0.2441, 'train_acc': 0.677, 'lr': 4.519e-05}
+{'step': 450, 'minutes': 27.19, 'cur_max': 3, 'passes': 3, 'loss': 0.1909, 'train_acc': 0.78, 'lr': 4.463e-05}
+{'step': 475, 'minutes': 28.72, 'cur_max': 3, 'passes': 3, 'loss': 0.2198, 'train_acc': 0.772, 'lr': 4.405e-05}
+{'step': 500, 'minutes': 30.23, 'cur_max': 3, 'passes': 1, 'loss': 0.2291, 'train_acc': 0.75, 'lr': 4.343e-05}
+{'step': 525, 'minutes': 31.76, 'cur_max': 3, 'passes': 1, 'loss': 0.2398, 'train_acc': 0.708, 'lr': 4.28e-05}
+{'step': 550, 'minutes': 33.13, 'cur_max': 3, 'passes': 3, 'loss': 0.2238, 'train_acc': 0.733, 'lr': 4.214e-05}
+{'step': 575, 'minutes': 34.64, 'cur_max': 3, 'passes': 1, 'loss': 0.2192, 'train_acc': 0.752, 'lr': 4.146e-05}
+{'step': 600, 'minutes': 36.17, 'cur_max': 3, 'passes': 2, 'loss': 0.2136, 'train_acc': 0.74, 'lr': 4.075e-05}
+{'step': 625, 'minutes': 37.61, 'cur_max': 3, 'passes': 1, 'loss': 0.2101, 'train_acc': 0.755, 'lr': 4.003e-05}
+{'step': 650, 'minutes': 39.21, 'cur_max': 3, 'passes': 3, 'loss': 0.1854, 'train_acc': 0.772, 'lr': 3.929e-05}
+{'step': 675, 'minutes': 40.65, 'cur_max': 3, 'passes': 2, 'loss': 0.1803, 'train_acc': 0.787, 'lr': 3.852e-05}
+{'step': 700, 'minutes': 42.11, 'cur_max': 3, 'passes': 1, 'loss': 0.2197, 'train_acc': 0.772, 'lr': 3.775e-05}
+{'step': 725, 'minutes': 43.62, 'cur_max': 3, 'passes': 2, 'loss': 0.1942, 'train_acc': 0.767, 'lr': 3.695e-05}
+{'step': 750, 'minutes': 44.93, 'cur_max': 3, 'passes': 1, 'loss': 0.2151, 'train_acc': 0.743, 'lr': 3.614e-05}
+{'step': 775, 'minutes': 46.29, 'cur_max': 3, 'passes': 3, 'loss': 0.1989, 'train_acc': 0.757, 'lr': 3.532e-05}
+-> curriculum advance to max_depth=4 at step 775
+{'step': 800, 'minutes': 47.81, 'cur_max': 4, 'passes': 1, 'loss': 0.2841, 'train_acc': 0.665, 'lr': 3.449e-05}
+{'step': 825, 'minutes': 49.36, 'cur_max': 4, 'passes': 1, 'loss': 0.2841, 'train_acc': 0.677, 'lr': 3.364e-05}
+{'step': 850, 'minutes': 50.99, 'cur_max': 4, 'passes': 3, 'loss': 0.2515, 'train_acc': 0.672, 'lr': 3.279e-05}
+{'step': 875, 'minutes': 52.56, 'cur_max': 4, 'passes': 1, 'loss': 0.256, 'train_acc': 0.655, 'lr': 3.192e-05}
+{'step': 900, 'minutes': 54.13, 'cur_max': 4, 'passes': 2, 'loss': 0.2792, 'train_acc': 0.665, 'lr': 3.105e-05}
+{'step': 925, 'minutes': 55.71, 'cur_max': 4, 'passes': 2, 'loss': 0.2722, 'train_acc': 0.647, 'lr': 3.018e-05}
+{'step': 950, 'minutes': 57.15, 'cur_max': 4, 'passes': 2, 'loss': 0.2827, 'train_acc': 0.647, 'lr': 2.93e-05}
+{'step': 975, 'minutes': 58.69, 'cur_max': 4, 'passes': 1, 'loss': 0.2547, 'train_acc': 0.665, 'lr': 2.842e-05}
+{'step': 1000, 'minutes': 60.1, 'cur_max': 4, 'passes': 1, 'loss': 0.2843, 'train_acc': 0.655, 'lr': 2.754e-05}
+{'step': 1025, 'minutes': 61.5, 'cur_max': 4, 'passes': 2, 'loss': 0.2591, 'train_acc': 0.688, 'lr': 2.665e-05}
+{'step': 1050, 'minutes': 63.28, 'cur_max': 4, 'passes': 2, 'loss': 0.2264, 'train_acc': 0.72, 'lr': 2.577e-05}
+{'step': 1075, 'minutes': 65.1, 'cur_max': 4, 'passes': 3, 'loss': 0.251, 'train_acc': 0.693, 'lr': 2.489e-05}
+{'step': 1100, 'minutes': 66.79, 'cur_max': 4, 'passes': 3, 'loss': 0.2494, 'train_acc': 0.725, 'lr': 2.402e-05}
+{'step': 1125, 'minutes': 68.41, 'cur_max': 4, 'passes': 3, 'loss': 0.2594, 'train_acc': 0.705, 'lr': 2.315e-05}
+{'step': 1150, 'minutes': 70.06, 'cur_max': 4, 'passes': 2, 'loss': 0.2689, 'train_acc': 0.71, 'lr': 2.228e-05}
+{'step': 1175, 'minutes': 71.67, 'cur_max': 4, 'passes': 2, 'loss': 0.2443, 'train_acc': 0.703, 'lr': 2.143e-05}
+{'step': 1200, 'minutes': 73.22, 'cur_max': 4, 'passes': 1, 'loss': 0.2686, 'train_acc': 0.66, 'lr': 2.058e-05}
+{'step': 1225, 'minutes': 74.89, 'cur_max': 4, 'passes': 1, 'loss': 0.2184, 'train_acc': 0.745, 'lr': 1.975e-05}
+-> curriculum advance to max_depth=5 at step 1225
+{'step': 1250, 'minutes': 76.76, 'cur_max': 5, 'passes': 2, 'loss': 0.2836, 'train_acc': 0.652, 'lr': 1.892e-05}
+{'step': 1275, 'minutes': 78.29, 'cur_max': 5, 'passes': 1, 'loss': 0.269, 'train_acc': 0.61, 'lr': 1.811e-05}
+{'step': 1300, 'minutes': 80.0, 'cur_max': 5, 'passes': 1, 'loss': 0.2638, 'train_acc': 0.657, 'lr': 1.732e-05}
+[sel @ step 1300, P=3, d=5] acc=0.490
+{'step': 1325, 'minutes': 81.91, 'cur_max': 5, 'passes': 1, 'loss': 0.2853, 'train_acc': 0.615, 'lr': 1.654e-05}
+{'step': 1350, 'minutes': 83.51, 'cur_max': 5, 'passes': 3, 'loss': 0.2759, 'train_acc': 0.618, 'lr': 1.577e-05}
+{'step': 1375, 'minutes': 85.23, 'cur_max': 5, 'passes': 2, 'loss': 0.2739, 'train_acc': 0.647, 'lr': 1.503e-05}
+{'step': 1400, 'minutes': 86.95, 'cur_max': 5, 'passes': 2, 'loss': 0.2812, 'train_acc': 0.595, 'lr': 1.43e-05}
+[sel @ step 1400, P=3, d=5] acc=0.400
+{'step': 1425, 'minutes': 88.75, 'cur_max': 5, 'passes': 2, 'loss': 0.2692, 'train_acc': 0.632, 'lr': 1.36e-05}
+{'step': 1450, 'minutes': 90.41, 'cur_max': 5, 'passes': 1, 'loss': 0.2931, 'train_acc': 0.64, 'lr': 1.291e-05}
+{'step': 1475, 'minutes': 91.97, 'cur_max': 5, 'passes': 2, 'loss': 0.2872, 'train_acc': 0.593, 'lr': 1.225e-05}
+{'step': 1500, 'minutes': 93.53, 'cur_max': 5, 'passes': 3, 'loss': 0.2752, 'train_acc': 0.665, 'lr': 1.162e-05}
+[sel @ step 1500, P=3, d=5] acc=0.420
+{'step': 1525, 'minutes': 95.33, 'cur_max': 5, 'passes': 1, 'loss': 0.2668, 'train_acc': 0.657, 'lr': 1.1e-05}
+{'step': 1550, 'minutes': 96.71, 'cur_max': 5, 'passes': 1, 'loss': 0.2887, 'train_acc': 0.573, 'lr': 1.041e-05}
+{'step': 1575, 'minutes': 98.1, 'cur_max': 5, 'passes': 1, 'loss': 0.2776, 'train_acc': 0.642, 'lr': 9.85e-06}
+{'step': 1600, 'minutes': 99.7, 'cur_max': 5, 'passes': 1, 'loss': 0.283, 'train_acc': 0.645, 'lr': 9.32e-06}
+[sel @ step 1600, P=3, d=5] acc=0.390
+{'step': 1625, 'minutes': 101.48, 'cur_max': 5, 'passes': 2, 'loss': 0.2709, 'train_acc': 0.667, 'lr': 8.81e-06}
+{'step': 1650, 'minutes': 103.21, 'cur_max': 5, 'passes': 2, 'loss': 0.2915, 'train_acc': 0.632, 'lr': 8.33e-06}
+{'step': 1675, 'minutes': 104.96, 'cur_max': 5, 'passes': 2, 'loss': 0.2493, 'train_acc': 0.647, 'lr': 7.89e-06}
+{'step': 1700, 'minutes': 106.48, 'cur_max': 5, 'passes': 2, 'loss': 0.2737, 'train_acc': 0.655, 'lr': 7.47e-06}
+[sel @ step 1700, P=3, d=5] acc=0.360
+{'step': 1725, 'minutes': 108.38, 'cur_max': 5, 'passes': 3, 'loss': 0.2815, 'train_acc': 0.637, 'lr': 7.08e-06}
+{'step': 1750, 'minutes': 110.04, 'cur_max': 5, 'passes': 3, 'loss': 0.2653, 'train_acc': 0.675, 'lr': 6.73e-06}
+{'step': 1775, 'minutes': 111.6, 'cur_max': 5, 'passes': 1, 'loss': 0.2655, 'train_acc': 0.632, 'lr': 6.4e-06}
+{'step': 1800, 'minutes': 113.21, 'cur_max': 5, 'passes': 2, 'loss': 0.2732, 'train_acc': 0.642, 'lr': 6.11e-06}
+[sel @ step 1800, P=3, d=5] acc=0.320
+{'step': 1825, 'minutes': 114.97, 'cur_max': 5, 'passes': 3, 'loss': 0.2712, 'train_acc': 0.627, 'lr': 5.85e-06}
+{'step': 1850, 'minutes': 116.66, 'cur_max': 5, 'passes': 1, 'loss': 0.2629, 'train_acc': 0.677, 'lr': 5.63e-06}
+{'step': 1875, 'minutes': 118.22, 'cur_max': 5, 'passes': 1, 'loss': 0.2708, 'train_acc': 0.605, 'lr': 5.44e-06}
+{'step': 1900, 'minutes': 119.72, 'cur_max': 5, 'passes': 1, 'loss': 0.2791, 'train_acc': 0.627, 'lr': 5.28e-06}
+[sel @ step 1900, P=3, d=5] acc=0.380
+{'step': 1925, 'minutes': 121.41, 'cur_max': 5, 'passes': 2, 'loss': 0.2742, 'train_acc': 0.603, 'lr': 5.16e-06}
+{'step': 1950, 'minutes': 122.99, 'cur_max': 5, 'passes': 2, 'loss': 0.2686, 'train_acc': 0.632, 'lr': 5.07e-06}
+{'step': 1975, 'minutes': 124.69, 'cur_max': 5, 'passes': 2, 'loss': 0.2482, 'train_acc': 0.698, 'lr': 5.02e-06}
+{'step': 2000, 'minutes': 126.4, 'cur_max': 5, 'passes': 1, 'loss': 0.2706, 'train_acc': 0.68, 'lr': 5e-06}
+[sel @ step 2000, P=3, d=5] acc=0.370
+DONE adapters/L2var_s1: steps=2000, best_sel=0.490, min=126.5
+varloop P=1 answer L2:sym d=2 acc=0.860 constrained=0.860 leak=0 len=134 2.9s
+varloop P=1 answer L2:sym d=3 acc=0.600 constrained=0.610 leak=1 len=170 3.0s
+varloop P=1 answer L2:sym d=4 acc=0.480 constrained=0.480 leak=1 len=209 3.2s
+varloop P=1 answer L2:sym d=5 acc=0.490 constrained=0.510 leak=3 len=246 4.1s
+varloop P=2 answer L2:sym d=2 acc=0.990 constrained=0.990 leak=0 len=134 3.3s
+varloop P=2 answer L2:sym d=3 acc=0.830 constrained=0.840 leak=0 len=170 4.7s
+varloop P=2 answer L2:sym d=4 acc=0.590 constrained=0.610 leak=2 len=209 5.9s
+varloop P=2 answer L2:sym d=5 acc=0.450 constrained=0.490 leak=8 len=246 7.4s
+varloop P=3 answer L2:sym d=2 acc=0.990 constrained=0.990 leak=0 len=134 4.5s
+varloop P=3 answer L2:sym d=3 acc=0.920 constrained=0.920 leak=0 len=170 5.0s
+varloop P=3 answer L2:sym d=4 acc=0.620 constrained=0.650 leak=6 len=209 10.4s
+varloop P=3 answer L2:sym d=5 acc=0.430 constrained=0.500 leak=16 len=246 11.1s
+varloop P=4 answer L2:sym d=2 acc=1.000 constrained=1.000 leak=0 len=134 5.7s
+varloop P=4 answer L2:sym d=3 acc=0.910 constrained=0.910 leak=0 len=170 6.4s
+varloop P=4 answer L2:sym d=4 acc=0.670 constrained=0.680 leak=3 len=209 10.1s
+varloop P=4 answer L2:sym d=5 acc=0.500 constrained=0.530 leak=11 len=246 14.0s
+varloop P=5 answer L2:sym d=2 acc=0.960 constrained=0.960 leak=0 len=134 6.9s
+varloop P=5 answer L2:sym d=3 acc=0.900 constrained=0.900 leak=0 len=170 7.7s
+varloop P=5 answer L2:sym d=4 acc=0.700 constrained=0.710 leak=4 len=209 12.3s
+varloop P=5 answer L2:sym d=5 acc=0.550 constrained=0.580 leak=9 len=246 16.9s

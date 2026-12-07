@@ -65,5 +65,48 @@
       }
     },
     "minutes": 83.61
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 222,
+        "truncated": 0,
+        "n_skip": 217,
+        "acc_skip": 1.0,
+        "acc_full": 1.0
+      },
+      "16": {
+        "n": 210,
+        "truncated": 15,
+        "n_skip": 210,
+        "acc_skip": 0.929,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 2,
+    "accepted": 72,
+    "selected_mean_think": 76.5,
+    "eval": {
+      "8": {
+        "vis_correct": 0.648,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 52.0,
+        "mean_corr_think": 52.0,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.601,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 88.0,
+        "mean_corr_think": 88.0,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 70.73
   }
 ]

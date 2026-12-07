@@ -36,6 +36,10 @@ def chains_of(it: dict) -> list[list[str]]:
     return out
 
 
+def states(think: str, word: str) -> bool:
+    return re.search(rf"\b{re.escape(word)}\b", think) is not None
+
+
 def swap_chain(think: str, true: list[str], other: list[str]) -> str:
     """Exchange hops 1..D of the two chains (start word untouched)."""
     m = {}
@@ -94,7 +98,7 @@ def main():
                 pred = force_answer(model, tok, [h + c + CLOSE for h, c in zip(heads, cut)], ["0", "1", "2", "3"], a.bs)
                 cell[f"early_{f}"] = round(sum(p == it["answer"] for p, (it, _) in zip(pred, good)) / len(good), 3)
             # Usable if the text states the answer digit and at least one intermediate hop (many traces skip hops)
-            full = [k for k, (it, r) in enumerate(good) if r["vis"] > 0 and re.search(rf"{it['answer']}", thinks[k])]
+            full = [k for k, (it, r) in enumerate(good) if r["vis"] > 0 and states(thinks[k], it["answer"])]
             if full:
                 edited, alt = [], []
                 for k in full:

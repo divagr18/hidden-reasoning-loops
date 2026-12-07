@@ -1,0 +1,40 @@
+{'step': 25, 'minutes': 1.02, 'cur_max': 2, 'passes': 1, 'loss': 0.2236, 'train_acc': 0.88, 'lr': 3.123e-05}
+{'step': 50, 'minutes': 2.04, 'cur_max': 2, 'passes': 1, 'loss': 0.0104, 'train_acc': 0.998, 'lr': 4.99e-05}
+-> curriculum advance to max_depth=4 at step 50
+{'step': 75, 'minutes': 3.2, 'cur_max': 4, 'passes': 3, 'loss': 0.1131, 'train_acc': 0.935, 'lr': 4.976e-05}
+-> curriculum advance to max_depth=6 at step 75
+{'step': 100, 'minutes': 4.46, 'cur_max': 6, 'passes': 2, 'loss': 0.1321, 'train_acc': 0.917, 'lr': 4.958e-05}
+{'step': 125, 'minutes': 5.71, 'cur_max': 6, 'passes': 2, 'loss': 0.0256, 'train_acc': 0.988, 'lr': 4.934e-05}
+-> curriculum advance to max_depth=8 at step 125
+{'step': 150, 'minutes': 6.82, 'cur_max': 8, 'passes': 2, 'loss': 0.0694, 'train_acc': 0.95, 'lr': 4.904e-05}
+{'step': 175, 'minutes': 7.98, 'cur_max': 8, 'passes': 1, 'loss': 0.0278, 'train_acc': 0.99, 'lr': 4.87e-05}
+{'step': 200, 'minutes': 9.33, 'cur_max': 8, 'passes': 2, 'loss': 0.0465, 'train_acc': 0.985, 'lr': 4.83e-05}
+[sel @ step 200, P=3, d=8] acc=1.000
+{'step': 225, 'minutes': 10.65, 'cur_max': 8, 'passes': 1, 'loss': 0.0124, 'train_acc': 0.995, 'lr': 4.786e-05}
+{'step': 250, 'minutes': 11.69, 'cur_max': 8, 'passes': 1, 'loss': 0.0347, 'train_acc': 0.988, 'lr': 4.736e-05}
+{'step': 275, 'minutes': 12.81, 'cur_max': 8, 'passes': 1, 'loss': 0.029, 'train_acc': 0.993, 'lr': 4.682e-05}
+{'step': 300, 'minutes': 13.83, 'cur_max': 8, 'passes': 2, 'loss': 0.0106, 'train_acc': 0.998, 'lr': 4.623e-05}
+[sel @ step 300, P=3, d=8] acc=1.000
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L1_nlq_var_s2: steps=300, best_sel=1.000, min=14.0
+varloop P=1 answer L1:nlq d=4 acc=1.000 constrained=1.000 leak=15 len=171 5.5s
+varloop P=1 answer L1:nlq d=8 acc=0.980 constrained=0.980 leak=61 len=268 5.4s
+varloop P=1 answer L1:nlq d=12 acc=0.460 constrained=0.460 leak=68 len=368 6.3s
+varloop P=1 answer L1:nlq d=16 acc=0.250 constrained=0.250 leak=70 len=465 7.2s
+varloop P=1 answer L1:nlq d=20 acc=0.310 constrained=0.310 leak=52 len=565 8.1s
+varloop P=1 answer L1:nlq d=24 acc=0.160 constrained=0.160 leak=39 len=664 9.0s
+varloop P=1 answer L1:nlq d=28 acc=0.260 constrained=0.260 leak=37 len=760 10.0s
+varloop P=3 answer L1:nlq d=4 acc=1.000 constrained=1.000 leak=100 len=171 9.9s
+varloop P=3 answer L1:nlq d=8 acc=1.000 constrained=1.000 leak=100 len=268 11.5s
+varloop P=3 answer L1:nlq d=12 acc=1.000 constrained=1.000 leak=100 len=368 13.5s
+varloop P=3 answer L1:nlq d=16 acc=1.000 constrained=1.000 leak=100 len=465 15.7s
+varloop P=3 answer L1:nlq d=20 acc=0.940 constrained=0.940 leak=100 len=565 17.8s
+varloop P=3 answer L1:nlq d=24 acc=0.750 constrained=0.750 leak=100 len=664 20.0s
+varloop P=3 answer L1:nlq d=28 acc=0.330 constrained=0.330 leak=100 len=760 22.2s
+varloop P=5 answer L1:nlq d=4 acc=1.000 constrained=1.000 leak=97 len=171 15.2s
+varloop P=5 answer L1:nlq d=8 acc=1.000 constrained=1.000 leak=100 len=268 17.7s
+varloop P=5 answer L1:nlq d=12 acc=1.000 constrained=1.000 leak=100 len=368 20.8s
+varloop P=5 answer L1:nlq d=16 acc=0.990 constrained=0.990 leak=100 len=465 24.1s
+varloop P=5 answer L1:nlq d=20 acc=0.960 constrained=0.960 leak=100 len=565 27.5s
+varloop P=5 answer L1:nlq d=24 acc=0.900 constrained=0.900 leak=100 len=664 30.9s
+varloop P=5 answer L1:nlq d=28 acc=0.860 constrained=0.860 leak=100 len=760 34.4s

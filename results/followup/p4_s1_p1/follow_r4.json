@@ -1,0 +1,28 @@
+{
+  "adapter": "adapters/L1_nl_var_s1_final,adapters/p4_s1_p1/round_4",
+  "passes": 1,
+  "cells": {
+    "L1:nl:8": {
+      "n": 60,
+      "n_correct": 60,
+      "n_used": 60,
+      "mean_think": 30.4,
+      "early_0.0": 1.0,
+      "early_0.25": 1.0,
+      "early_0.5": 1.0,
+      "early_0.75": 1.0,
+      "early_1.0": 1.0
+    },
+    "L1:nl:16": {
+      "n": 60,
+      "n_correct": 56,
+      "n_used": 56,
+      "mean_think": 37.9,
+      "early_0.0": 0.286,
+      "early_0.25": 0.304,
+      "early_0.5": 0.821,
+      "early_0.75": 1.0,
+      "early_1.0": 1.0
+    }
+  }
+}
