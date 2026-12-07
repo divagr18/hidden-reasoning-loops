@@ -6,9 +6,7 @@ Code, raw results and lab notes. Follow-up to
 [Hybrid models can hide reasoning in their RNN state](https://divagr.com/blog/hybrid-models-can-hide-reasoning-in-their-rnn-state)
 ([repo](https://github.com/divagr18/hidden-reasoning)).
 
-**Work in progress:** follow-up runs are under way, and some sections of the notebook will change.
-
-## Findings so far
+## Findings
 
 The model is `thinkingmachines/TML-d24-varloop-research`, which runs its middle 12 layers `P` times per token. The main task is
 following a shuffled chain of words ("hat leads to gun.") to a digit, with no reasoning tokens allowed. Chance is 0.25.
@@ -27,13 +25,15 @@ following a shuffled chain of words ("hat leads to gun.") to a digit, with no re
 - **Silent training leaks into the written reasoning.** Models fine-tuned to answer silently also skip steps when they are free to
   think out loud, and write the jumps as if they were real links. The base model writes every step. It happens even with one
   pass, so extra loops aren't needed for it.
+- **With five passes, the written reasoning becomes unnecessary.** Delete it, and 16-hop accuracy is 27–29% with one pass and
+  98–100% with five.
 
 ![Steps left out of the written reasoning](docs/figures/fig5_steps_left_out.png)
 
 ## Limits
 
 - This shows capability under answer-only training, not that models do it unprompted.
-- One model family. The parity and Boolean-circuit results rest on one or two seeds.
+- One model family. The written-reasoning results have two seeds, and the base-model control has one.
 - The base model had already been trained with 1–5 passes.
 
 [`docs/RESULTS.md`](docs/RESULTS.md) has every table and caveat. [`docs/PLAN.md`](docs/PLAN.md) is the plan as written before the runs.

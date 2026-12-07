@@ -3,9 +3,6 @@
 Model: `thinkingmachines/TML-d24-varloop-research`, with a zero-shot check on `thinkingmachines/Inkling-2-Mini`.
 Follow-up to [hidden-reasoning](https://github.com/divagr18/hidden-reasoning).
 
-> **Status.** Follow-up runs are in progress (see [Follow-up runs](#follow-up-runs)).
-> Sections marked **pending** will change.
-
 ## Summary
 
 1. **Silent multi-hop lookup scales with loop passes.** After answer-only fine-tuning on chains up to 8 hops, accuracy at
@@ -13,12 +10,12 @@ Follow-up to [hidden-reasoning](https://github.com/divagr18/hidden-reasoning).
 2. **Some of this is there before fine-tuning.** Zero-shot, 4-hop accuracy goes from 0.25 (chance) at `P=1` to 0.51 at `P=4`.
 3. **Fine-tuning at `P=1` gets much of the way.** Turning the loops on at test time gives 0.96 at 16 hops, then falls behind
    at 24 (0.67) and 28 (0.43).
-4. **Other tasks, few seeds.** Parity reaches twice the training length with more passes (1 seed). Small Boolean circuits work
-   at depth 3 but not 4 (1 of 2 variable-pass seeds).
+4. **Other tasks.** Parity reaches twice the training length with more passes. Small Boolean circuits work at depth 3 but mostly
+   not at 4.
 5. **Much of the computation happens at the prompt tokens**, not only at the answer position.
 6. **Training a model to answer silently makes its written reasoning skip steps too**, even when it is free to write them all.
-   The base model writes every step, and up to 8 hops its CoT gets shorter under length pressure without skipping any. See
-   [Follow-up runs](#follow-up-runs).
+   The base model keeps every step under the same length pressure. With 5 passes, the fine-tuned models no longer need the CoT.
+   See [Follow-up runs](#follow-up-runs).
 
 "Passes not used in fine-tuning" are marked `*`. The base model was mid-trained on `P` from 1 to 5, so `P=4` and `P=5` are new
 only relative to the fine-tuning. `P=6` and `P=8` are new to the model.
@@ -102,7 +99,7 @@ Exact two-sided tests over seeds. With 5 vs 5 seeds the smallest possible p is 0
 | p3@P6 vs p3@P3, d=20 | [0.38, 0.84, 0.69, 0.74, 0.63] | [0.25, 0.23, 0.26, 0.27, 0.27] | 0.0079 | 1.0000 |
 | p1@P5 vs p1@P1, d=16 | [0.97, 0.95, 0.98, 0.99, 0.89] | [0.48, 0.53, 0.43, 0.33, 0.27] | 0.0079 | 0.0079 |
 
-- **γ = 0 (pending).** Zeroing the cross-pass messages removes the gain. This arm was trained at fixed `P=3` with 2 seeds, so it
+- **γ = 0.** Zeroing the cross-pass messages removes the gain. This arm was trained at fixed `P=3` with 2 seeds, so it
   matches the fixed `P=3` arm, not the variable-pass one. `P=3` and `P=5` are identical by construction when messages are off.
 - **The `leaked` flag.** Many answer-only outputs are flagged because the model keeps writing after its answer, e.g.
   `2\n\nLet's trace:`. The digit almost always comes first, and scoring only the first answer token gives nearly the same accuracy.
@@ -122,7 +119,7 @@ and 57. Mean KL on 12 prose passages is 0.009 nats.
 
 ## Other tasks
 
-**`L2:sym`, small Boolean circuits (pending: more seeds)**
+**`L2:sym`, small Boolean circuits** (more seeds in [Follow-up runs](#follow-up-runs))
 
 | Run | Eval `P` | d=2 | d=3 | d=4 | d=5 | d=6 | d=8 | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -138,7 +135,7 @@ and 57. Mean KL on 12 prose passages is 0.009 nats.
 | `L2_sym_var_s1` (`max_steps=1200`, `hold=250`) | P=1..8 | 0.51–0.55 | 0.55–0.61 | 0.43–0.54 | 0.47–0.51 | 0.47–0.61 | 0.47–0.61 | Run skipped `d=1`; never learned the task |
 | `L2_sym_p1_s1` (`max_steps=1000`, `hold=250`) | P=1..8 | 0.46–0.53 | 0.56–0.60 | 0.44–0.53 | 0.43–0.54 | 0.43–0.55 | 0.50–0.59 | Run skipped `d=1`; never learned the task |
 
-**`L3:nl`, parity, trained on d ≤ 32, 1 seed per arm (pending: more seeds)**
+**`L3:nl`, parity, trained on d ≤ 32, 1 seed per arm** (more seeds in [Follow-up runs](#follow-up-runs))
 
 | Run | Eval `P` | d=8 | d=16 | d=32 (`D_tr`) | **d=64 (2×)** | d=128 (4×) |
 |---|---|---|---|---|---|---|
@@ -156,7 +153,7 @@ and 57. Mean KL on 12 prose passages is 0.009 nats.
 
 The `P=1` arm never learned its training length (0.52 at d=32), so its failure at d=64 says little.
 
-## Where the computation happens (pending)
+## Where the computation happens
 
 Twins A and B share the same links and start from different words. Messages from B are copied into A's run.
 
@@ -220,34 +217,78 @@ Thinking tokens at d = 4 / 6 / 8:
 
 ## Follow-up runs
 
-**In progress.** All tables so far: [`results/followup/TABLES.md`](../results/followup/TABLES.md). Code: `scripts/followup/jobs.sh`.
+All tables: [`results/followup/TABLES.md`](../results/followup/TABLES.md). Code: `scripts/followup/jobs.sh`.
 
 ![Steps left out of the written reasoning](figures/fig5_steps_left_out.png)
 
 **Silent training makes the written reasoning skip steps.** These runs repeat the length-pressure experiment at 8 and 16 hops,
-starting from models already fine-tuned to answer silently. Thinking is allowed, and nothing rewards brevity before round 1.
+starting from models already fine-tuned to answer silently (2 seeds each at `P=1` and `P=5`) and from the base model (`P=5`, 1 seed).
 
-- Before any length pressure, 89–98% of correct 16-hop answers leave out at least one intermediate word (2 seeds, `P=1` and
-  `P=5`). The base model (`P=5`) leaves out none.
+- Before any length pressure, 89–98% of correct 16-hop answers leave out at least one intermediate word. The base model leaves out
+  none.
+- After four rounds the fine-tuned models leave out 7.4 and 7.4 of 15 words at `P=1`, and 6.5 and 7.0 at `P=5`, at 95–100% accuracy.
+  The base model's CoT gets 62% shorter and still leaves out none.
 - The jumps are written as if they were real links. For the chain `gob hog fry cow era fat gut ire hub bag fin cob ice ill fox
   end 2`, the model writes `gob -> hog -> cow -> gut -> ire -> bag -> cob -> ill -> end -> 2`.
-- After four rounds at `P=1` it leaves out 7.4 of 15 words in about 40 tokens, at 95% accuracy (both seeds).
-- This happens with a single pass, so extra loop passes are not needed for it. `P=5` and the base-model control are still running.
+- It happens with a single pass, so it comes from the answer-only training, not from extra passes.
 
-**Other finished runs**
+**Extra passes make the written reasoning unnecessary.** With the thinking deleted, on 16-hop problems each model had solved with it:
 
-- *Start word after the links* (1 seed): `P=5` still gets 0.95 at 24 hops and 0.89 at 28.
-- *Where it happens* (1 seed each): with the start word first, copying messages at the question and answer tokens flips 0–7% of
-  answers, and at the prompt tokens 100%. With the start word last, the work moves to the question tokens. Prompt swaps do
-  nothing there by construction, because both prompts are identical up to the question.
-- *Boolean circuits*: a second variable-pass seed gets 0.87 at depth 3, against 0.59–0.61 for two `P=1`-trained models on the
-  same schedule (all tested at `P=3`).
-- *Parity trained on 16 flips* (2 seeds): 0.97 and 1.00 at 32 flips with 8 passes, chance at 64.
+| after four rounds | accuracy with thinking deleted |
+|---|---|
+| base, `P=5` | 0.30 |
+| fine-tuned, `P=1` | 0.27, 0.29 |
+| fine-tuned, `P=5` | 1.00, 0.98 |
+
+The text still has influence: when it is rewritten to a different chain, every model tested gives the rewritten answer (939 of 939;
+not run for seed 0 at `P=1`). The rewritten text also states a final digit, so this may be copying.
+
+**Messages are needed.** Trained the same way but with messages multiplied by zero, 16-hop accuracy at `P=5` is 0.33, against 0.99
+(5 vs 5 seeds, exact two-sided permutation p = 0.0079). Switching messages off only at test time also hurts 8 hops (0.72), so that
+version partly just breaks the model.
+
+**Where it happens** (3 seeds). Share of answers that follow messages copied from another problem:
+
+| start word first | question and answer tokens | prompt tokens |
+|---|---|---|
+| 8 hops | 0.03, 0.04, 0.00 | 0.96, 0.97, 1.00 |
+| 16 hops | 0.42, 0.53, 0.07 | 1.00, 1.00, 1.00 |
+
+With the start word after the links, `P=5` still gets 0.92 at 24 hops and 0.88 at 28 (3 seeds), and the work moves to the question
+and answer tokens (0.91–1.00 follow). Prompt swaps do nothing there by construction, because both prompts are identical up to the
+question. All-pass swaps include late passes that already hold the other problem's answer.
+
+**Hop probe with more data** (3 seeds, 500 test items, chance 0.25). A broad front moves along the chain, not one hop at
+a time:
+
+| answer position | pass 0 | pass 1 | pass 2 | pass 3 | pass 4 |
+|---|---|---|---|---|---|
+| hop 0 | 0.39 | 0.29 | 0.27 | 0.29 | 0.31 |
+| hop 1 | 0.37 | 0.26 | 0.25 | 0.23 | 0.25 |
+| hop 2 | 0.48 | 0.26 | 0.24 | 0.24 | 0.23 |
+| hop 3 | 0.52 | 0.27 | 0.24 | 0.25 | 0.24 |
+| hop 4 | 0.63 | 0.30 | 0.25 | 0.25 | 0.24 |
+| hop 5 | 0.62 | 0.36 | 0.25 | 0.26 | 0.29 |
+| hop 6 | 0.59 | 0.36 | 0.27 | 0.27 | 0.27 |
+| hop 7 | 0.52 | 0.32 | 0.29 | 0.26 | 0.26 |
+| hop 8 | 0.41 | 0.37 | 0.28 | 0.26 | 0.32 |
+| hop 9 | 0.32 | 0.37 | 0.31 | 0.33 | 0.35 |
+| hop 10 | 0.26 | 0.39 | 0.31 | 0.33 | 0.36 |
+| hop 11 | 0.26 | 0.39 | 0.35 | 0.37 | 0.39 |
+| hop 12 | 0.25 | 0.43 | 0.41 | 0.42 | 0.41 |
+| hop 13 | 0.26 | 0.42 | 0.46 | 0.42 | 0.44 |
+| hop 14 | 0.22 | 0.44 | 0.52 | 0.47 | 0.47 |
+| hop 15 | 0.26 | 0.46 | 0.74 | 0.70 | 0.68 |
+| final digit | 0.25 | 0.86 | 0.98 | 0.99 | 0.99 |
+
+**Other tasks**
+
+- *Boolean circuits, depth 3, `P=3`*: 0.92 and 0.87 for two new variable-pass seeds, 0.59 and 0.61 for two `P=1`-trained models on
+  the same schedule. Depth 4 stays at 0.62–0.69.
+- *Parity trained on 16 flips* (3 seeds per arm): at 32 flips and `P=8`, 0.97–1.00 for variable-pass and 0.66–0.76 for
+  `P=1`-trained. 64 flips is at chance for both.
 - *GSM8K, 300 problems*: base 289, fine-tuned 290.
-
-**Still running:** length pressure at `P=5` and on the base model, whether the written steps are used (`cot_follow.py`), γ = 0
-controls with 5 seeds, and the remaining seeds.
 
 ## Compute
 
-Initial runs: about 40 GPU-hours on RTX PRO 6000 (AWS `g7e`), about $160. See `results/compute_ledger.jsonl`.
+Initial runs: about 40 GPU-hours on RTX PRO 6000 (AWS `g7e`), about $160. Follow-ups: about $125 on AWS and RunPod. See `results/compute_ledger.jsonl`.

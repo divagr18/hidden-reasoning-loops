@@ -98,20 +98,20 @@ All trained on passes 1–3 and up to 8 hops. Mean over seeds, n = 100 per seed.
 
 | arm | seeds | P | 4 hops | 8 hops | 12 hops | 16 hops | 20 hops | 24 hops | 28 hops |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| messages on | 2 | 1 | 1.00 | 0.97 | 0.55 | 0.28 | 0.29 | 0.23 | 0.23 |
-| messages on | 2 | 3 | 1.00 | 0.99 | 0.99 | 0.99 | 0.97 | 0.87 | 0.59 |
-| messages on | 2 | 5 | 1.00 | 0.99 | 0.99 | 0.99 | 0.98 | 0.95 | 0.88 |
-| same adapters, messages off at test | 2 | 1 | 1.00 | 0.97 | 0.55 | 0.28 | 0.29 | 0.23 | 0.23 |
-| same adapters, messages off at test | 2 | 3 | 0.92 | 0.70 | 0.30 | 0.26 | 0.23 | 0.23 | 0.24 |
-| same adapters, messages off at test | 2 | 5 | 0.92 | 0.70 | 0.30 | 0.26 | 0.23 | 0.23 | 0.24 |
-| trained and tested with messages off | 4 | 1 | 1.00 | 1.00 | 0.70 | 0.34 | 0.25 | 0.21 | 0.23 |
-| trained and tested with messages off | 4 | 3 | 1.00 | 1.00 | 0.70 | 0.32 | 0.27 | 0.23 | 0.26 |
-| trained and tested with messages off | 4 | 5 | 1.00 | 1.00 | 0.70 | 0.32 | 0.27 | 0.23 | 0.26 |
+| messages on | 5 | 1 | 1.00 | 0.98 | 0.68 | 0.31 | 0.27 | 0.22 | 0.24 |
+| messages on | 5 | 3 | 1.00 | 0.99 | 0.99 | 0.99 | 0.97 | 0.90 | 0.63 |
+| messages on | 5 | 5 | 1.00 | 0.99 | 1.00 | 0.99 | 0.98 | 0.97 | 0.87 |
+| same adapters, messages off at test | 5 | 1 | 1.00 | 0.98 | 0.68 | 0.31 | 0.27 | 0.22 | 0.24 |
+| same adapters, messages off at test | 5 | 3 | 0.94 | 0.72 | 0.33 | 0.27 | 0.22 | 0.22 | 0.25 |
+| same adapters, messages off at test | 5 | 5 | 0.94 | 0.72 | 0.33 | 0.27 | 0.22 | 0.22 | 0.25 |
+| trained and tested with messages off | 5 | 1 | 1.00 | 1.00 | 0.74 | 0.35 | 0.23 | 0.21 | 0.24 |
+| trained and tested with messages off | 5 | 3 | 1.00 | 1.00 | 0.73 | 0.33 | 0.28 | 0.23 | 0.26 |
+| trained and tested with messages off | 5 | 5 | 1.00 | 1.00 | 0.73 | 0.33 | 0.28 | 0.23 | 0.26 |
 | start word after the links | 3 | 1 | 1.00 | 0.99 | 0.63 | 0.26 | 0.25 | 0.19 | 0.25 |
 | start word after the links | 3 | 3 | 1.00 | 1.00 | 1.00 | 0.99 | 0.96 | 0.73 | 0.40 |
 | start word after the links | 3 | 5 | 1.00 | 1.00 | 1.00 | 0.98 | 0.97 | 0.92 | 0.88 |
 
-Messages on vs trained without, P=5, 16 hops: [0.99, 1.0] vs [0.34, 0.32, 0.33, 0.28], exact two-sided permutation p = 0.1333.
+Messages on vs trained without, P=5, 16 hops: [0.97, 0.99, 1.0, 0.99, 1.0] vs [0.34, 0.32, 0.39, 0.33, 0.28], exact two-sided permutation p = 0.0079.
 
 ## Small Boolean circuits (chance 0.50; gate types alone give about 0.6 at depth 3)
 
@@ -172,6 +172,16 @@ Messages on vs trained without, P=5, 16 hops: [0.99, 1.0] vs [0.34, 0.32, 0.33, 
 | question and answer tokens | 0.03 | 0.00 | 0.00 | 0.00 | 0.03 |
 
 Values are the share of answers that flip to B. Accuracy with attention blocked: between links 0.17, between links after pass 0 0.45, links to start word 0.31, links to start word after pass 0 0.99.
+
+## Where the computation happens: nl_s0, L1:nl:16 (n = 74)
+
+| messages from twin B copied in at | all passes | pass 1 only | pass 2 | pass 3 | pass 4 |
+| --- | --- | --- | --- | --- | --- |
+| all tokens | 1.00 | 0.35 | 0.86 | 0.97 | 1.00 |
+| prompt tokens | 1.00 | 0.38 | 0.78 | 0.88 | 0.59 |
+| question and answer tokens | 0.42 | 0.00 | 0.03 | 0.05 | 0.42 |
+
+Values are the share of answers that flip to B. Accuracy with attention blocked: between links 0.26, between links after pass 0 0.24, links to start word 0.26, links to start word after pass 0 0.99.
 
 ## Where the computation happens: nl_s1, L1:nl:8 (n = 80)
 
