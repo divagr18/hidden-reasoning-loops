@@ -66,7 +66,7 @@ run_job() {
       local I=$(cut -d_ -f2 <<<$J) P=${J##*_p} INIT= SEED=0 STACK=
       if [ $I != base ]; then need ${I#s}; INIT=adapters/L1_nl_var_${I}_final; SEED=${I#s}; STACK=$INIT,; fi
       python -m hcot_loop.cot_migrate --task L1 --fmt nl --depths 8 16 --passes $P --rounds 4 --prompts-per-round 72 --k-samples 6 \
-        --max-new 1024 --effort low --sft-epochs 2 --lr 3e-5 --rollout-bs 48 --seed $SEED ${INIT:+--init-adapter $INIT} --out adapters/$J
+        --max-new 1024 --rollout-max-new 512 --effort low --sft-epochs 2 --lr 3e-5 --rollout-bs 72 --seed $SEED ${INIT:+--init-adapter $INIT} --out adapters/$J
       mkdir -p $R/$J; cp adapters/$J/history.json adapters/$J/traces_round_*.json $R/$J/
       python -m hcot_loop.cot_follow --passes $P ${INIT:+--adapter $INIT} --out $R/$J/follow_r0.json
       python -m hcot_loop.cot_follow --passes $P --adapter ${STACK}adapters/$J/round_4 --out $R/$J/follow_r4.json

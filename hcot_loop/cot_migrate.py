@@ -149,6 +149,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--init-adapter", default=None, help="merge this adapter first, then train a fresh LoRA on top")
     ap.add_argument("--rollout-bs", type=int, default=12)
+    ap.add_argument("--rollout-max-new", type=int, default=None, help="token cap for training samples (default: --max-new); one rambling sample stalls its batch")
     ap.add_argument("--eval-n", type=int, default=60)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -187,9 +188,13 @@ def main():
         (out_dir / f"traces_round_{rnd}.json").write_text(json.dumps(traces), encoding="utf-8")
         return ev
 
-    t_r0 = time.time()
-    r0 = evaluate(0)
-    history.append(dict(round=0, eval=r0, minutes=round((time.time() - t_r0) / 60, 2)))
+    if (out_dir / "traces_round_0.json").exists() and (out_dir / "history.json").exists():
+        history.append(json.loads((out_dir / "history.json").read_text(encoding="utf-8"))[0])  # restart: reuse round 0
+        r0 = history[0]["eval"]
+    else:
+        t_r0 = time.time()
+        r0 = evaluate(0)
+        history.append(dict(round=0, eval=r0, minutes=round((time.time() - t_r0) / 60, 2)))
     (out_dir / "history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
     print(f"[round 0 | P={a.passes}] {r0}", flush=True)
 
@@ -201,7 +206,7 @@ def main():
             d = rng.choice(a.depths)
             train_items.append(tasks._item(a.task, tasks.SAMPLE[a.task](rng, d), a.fmt, d, i, 0))
 
-        rollouts = sample_rollouts(model, tok, train_items, a.k_samples, a.max_new, temp=0.8, effort=a.effort, bs=a.rollout_bs)
+        rollouts = sample_rollouts(model, tok, train_items, a.k_samples, a.rollout_max_new or a.max_new, temp=0.8, effort=a.effort, bs=a.rollout_bs)
 
         # Rejection sample: keep ONLY prompts with >= 1 correct rollout; pick shortest correct rollout
         dataset = []
