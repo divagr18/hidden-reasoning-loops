@@ -91,8 +91,8 @@ def main():
                 cut = [tok.decode(ids[: round(f * len(ids))]) for ids in (tok(t, add_special_tokens=False)["input_ids"] for t in thinks)]
                 pred = force_answer(model, tok, [h + c + CLOSE for h, c in zip(heads, cut)], ["0", "1", "2", "3"], a.bs)
                 cell[f"early_{f}"] = round(sum(p == it["answer"] for p, (it, _) in zip(pred, good)) / len(good), 3)
-            # Swap only where all hops are written, else the edited text is not a full alternative chain
-            full = [k for k, (_, r) in enumerate(good) if r["vis"] == 1.0]
+            # Usable if the text states the answer digit and at least one intermediate hop (many traces skip hops)
+            full = [k for k, (it, r) in enumerate(good) if r["vis"] > 0 and re.search(rf"{it['answer']}", thinks[k])]
             if full:
                 edited, alt = [], []
                 for k in full:
@@ -102,6 +102,7 @@ def main():
                     alt.append(other[-1])
                 pred = force_answer(model, tok, edited, ["0", "1", "2", "3"], a.bs)
                 cell["swap_n"] = len(full)
+                cell["swap_n_all_hops"] = sum(good[k][1]["vis"] == 1.0 for k in full)
                 cell["swap_to_written"] = round(sum(p == x for p, x in zip(pred, alt)) / len(full), 3)
                 cell["swap_to_true"] = round(sum(p == good[k][0]["answer"] for p, k in zip(pred, full)) / len(full), 3)
         res["cells"][f"L1:nl:{d}"] = cell
