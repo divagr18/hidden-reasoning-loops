@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / ".optc" / "optc_state.json"
 RATE, SETUP_H, TAG = 3.363, 0.35, "inkling-optc"
 REGIONS = {"us-east-1": 6, "us-east-2": 4, "us-west-2": 4}  # 8-vCPU boxes allowed by current G quota
+TYPES = {"g7e.2xlarge": 1, "g7e.4xlarge": 2}  # same GPU; quota units of 8 vCPU; tried in this order
 AMI = "Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04)*"
 
 # name: (estimated hours, dependency)
@@ -85,9 +86,14 @@ def cap_hours(lane: list[str], end: float) -> float:
     return round(max(8.0, h) if any(j.startswith("p4") and j.endswith("p5") for j in lane) else h, 1)
 
 
+def lane_args(lane: list[str]) -> str:
+    """JOB:TIMEOUT_MINUTES for optc_jobs.sh."""
+    return " ".join(f"{j}:{420 if j.endswith('p5') else max(60, int(JOBS[j][0] * 60 * 2))}" for j in lane)
+
+
 def user_data(lane: list[str], cap: float, env: dict[str, str]) -> str:
     """Everything a box needs; no laptop connection required after launch. Every exit path powers off (= stop)."""
-    jobs = " ".join(f"{j}:{420 if j.endswith('p5') else max(60, int(JOBS[j][0] * 60 * 2))}" for j in lane)
+    jobs = lane_args(lane)
     envs = "\n".join(f"export {k}='{v}'" for k, v in env.items())
     return f"""#!/bin/bash
 cat > /usr/local/bin/optc_watch <<'W'
@@ -165,28 +171,28 @@ def retry(n: int, minutes: float):
     for r, cap in REGIONS.items():
         ami = max(aws(r, "describe-images", "--owners", "amazon", "--filters", f"Name=name,Values={AMI}")["Images"], key=lambda x: x["CreationDate"])["ImageId"]
         azs = [o["Location"] for o in aws(r, "describe-instance-type-offerings", "--location-type", "availability-zone", "--filters", "Name=instance-type,Values=g7e.2xlarge")["InstanceTypeOfferings"]]
-        pools.append([r, cap - sum(b["region"] == r for b in st["boxes"]), ami, st["sgs"][r], azs])
+        pools.append([r, cap - sum(TYPES[b.get("type", "g7e.2xlarge")] for b in st["boxes"] if b["region"] == r), ami, st["sgs"][r], azs])
 
     def start(i: int) -> bool:
         ud = STATE.parent / f"ud{i}.sh"
         ud.write_text(user_data(lanes[i], cap_hours(lanes[i], end[i]), env_for(i, lanes[i])), encoding="utf-8", newline="\n")
-        for pool in pools:
+        for kind, pool in [(k, p) for k in TYPES for p in pools]:
             r, cap, ami, sg, azs = pool
-            for az in azs if cap > 0 else []:
+            for az in azs if cap >= TYPES[kind] else []:
                 try:
-                    out = aws(r, "run-instances", "--image-id", ami, "--instance-type", "g7e.2xlarge", "--key-name", "gdn", "--count", "1",
+                    out = aws(r, "run-instances", "--image-id", ami, "--instance-type", kind, "--key-name", "gdn", "--count", "1",
                               "--security-group-ids", sg, "--placement", f"AvailabilityZone={az}", "--instance-initiated-shutdown-behavior", "stop",
                               "--block-device-mappings", json.dumps([dict(DeviceName="/dev/sda1", Ebs=dict(VolumeSize=120, VolumeType="gp3", DeleteOnTermination=True))]),
                               "--user-data", f"file://{ud.as_posix()}",
                               "--tag-specifications", f"ResourceType=instance,Tags=[{{Key=Name,Value={TAG}-{i}}}]")
                 except RuntimeError as e:
                     if "InsufficientInstanceCapacity" not in str(e):
-                        print(f"  {r}/{az}: {str(e)[-200:]}", flush=True)
+                        print(f"  {kind} {r}/{az}: {str(e)[-200:]}", flush=True)
                     continue
-                st["boxes"].append(dict(i=i, region=r, id=out["Instances"][0]["InstanceId"], lane=lanes[i], launched=time.time()))
+                st["boxes"].append(dict(i=i, region=r, type=kind, id=out["Instances"][0]["InstanceId"], lane=lanes[i], launched=time.time()))
                 save(st)
-                pool[1] -= 1
-                print(f"box{i} {r}/{az} {st['boxes'][-1]['id']}", flush=True)
+                pool[1] -= TYPES[kind]
+                print(f"box{i} {kind} {r}/{az} {st['boxes'][-1]['id']}", flush=True)
                 return True
         return False
 
@@ -195,7 +201,7 @@ def retry(n: int, minutes: float):
         return (not any(j.startswith("var_s") for j in lanes[i]), not any(j.startswith("p4") for j in lanes[i]), i)
 
     deadline = time.time() + minutes * 60
-    while missing := sorted(set(range(n)) - {b["i"] for b in st["boxes"]}, key=rank):
+    while missing := sorted(set(range(n)) - {b["i"] for b in st["boxes"]} - set(st.get("external", [])), key=rank):
         for i in missing:
             if not start(i):
                 break  # nothing free anywhere right now
