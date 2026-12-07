@@ -1,0 +1,36 @@
+{
+  "adapter": "adapters/L1_nl_var_s0_final",
+  "passes": 5,
+  "cells": {
+    "L1:nl:8": {
+      "n": 60,
+      "n_correct": 60,
+      "n_used": 60,
+      "mean_think": 153.4,
+      "early_0.0": 1.0,
+      "early_0.25": 1.0,
+      "early_0.5": 1.0,
+      "early_0.75": 1.0,
+      "early_1.0": 1.0,
+      "swap_n": 60,
+      "swap_n_all_hops": 6,
+      "swap_to_written": 1.0,
+      "swap_to_true": 0.0
+    },
+    "L1:nl:16": {
+      "n": 60,
+      "n_correct": 57,
+      "n_used": 57,
+      "mean_think": 219.5,
+      "early_0.0": 0.965,
+      "early_0.25": 1.0,
+      "early_0.5": 1.0,
+      "early_0.75": 1.0,
+      "early_1.0": 1.0,
+      "swap_n": 57,
+      "swap_n_all_hops": 2,
+      "swap_to_written": 1.0,
+      "swap_to_true": 0.0
+    }
+  }
+}

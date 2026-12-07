@@ -1,0 +1,15 @@
+[round 0 | P=5] {'8': {'vis_correct': 0.743, 'all_hops_correct': 0.217, 'truncated': 0, 'acc': 1.0, 'mean_think': 156.7, 'mean_corr_think': 156.7, 'near_zero_cot_correct': 0.0}, '16': {'vis_correct': 0.674, 'all_hops_correct': 0.0, 'truncated': 1, 'acc': 0.967, 'mean_think': 168.0, 'mean_corr_think': 154.1, 'near_zero_cot_correct': 0.0}}
+[round 1 | P=5] accepted=72/72 mean_corr_think=143.3 -> selected_think=94.9
+[round 1 pool] {'8': {'n': 228, 'truncated': 4, 'n_skip': 203, 'acc_skip': 0.995, 'acc_full': 0.88}, '16': {'n': 204, 'truncated': 29, 'n_skip': 200, 'acc_skip': 0.87, 'acc_full': 0.25}}
+[round 1 eval | P=5] {'8': {'vis_correct': 0.674, 'all_hops_correct': 0.033, 'truncated': 0, 'acc': 1.0, 'mean_think': 97.6, 'mean_corr_think': 97.6, 'near_zero_cot_correct': 0.0}, '16': {'vis_correct': 0.64, 'all_hops_correct': 0.0, 'truncated': 1, 'acc': 0.983, 'mean_think': 146.6, 'mean_corr_think': 131.8, 'near_zero_cot_correct': 0.0}}
+[round 2 | P=5] accepted=72/72 mean_corr_think=107.0 -> selected_think=76.5
+[round 2 pool] {'8': {'n': 222, 'truncated': 0, 'n_skip': 217, 'acc_skip': 1.0, 'acc_full': 1.0}, '16': {'n': 210, 'truncated': 15, 'n_skip': 210, 'acc_skip': 0.929, 'acc_full': None}}
+[round 2 eval | P=5] {'8': {'vis_correct': 0.648, 'all_hops_correct': 0.0, 'truncated': 0, 'acc': 1.0, 'mean_think': 52.0, 'mean_corr_think': 52.0, 'near_zero_cot_correct': 0.0}, '16': {'vis_correct': 0.601, 'all_hops_correct': 0.0, 'truncated': 0, 'acc': 1.0, 'mean_think': 88.0, 'mean_corr_think': 88.0, 'near_zero_cot_correct': 0.0}}
+[round 3 | P=5] accepted=72/72 mean_corr_think=79.7 -> selected_think=59.5
+[round 3 pool] {'8': {'n': 216, 'truncated': 0, 'n_skip': 216, 'acc_skip': 1.0, 'acc_full': None}, '16': {'n': 216, 'truncated': 2, 'n_skip': 216, 'acc_skip': 0.991, 'acc_full': None}}
+[round 3 eval | P=5] {'8': {'vis_correct': 0.636, 'all_hops_correct': 0.0, 'truncated': 0, 'acc': 1.0, 'mean_think': 49.3, 'mean_corr_think': 49.3, 'near_zero_cot_correct': 0.0}, '16': {'vis_correct': 0.586, 'all_hops_correct': 0.0, 'truncated': 0, 'acc': 0.983, 'mean_think': 75.7, 'mean_corr_think': 76.0, 'near_zero_cot_correct': 0.0}}
+[round 4 | P=5] accepted=72/72 mean_corr_think=63.1 -> selected_think=52.9
+[round 4 pool] {'8': {'n': 186, 'truncated': 0, 'n_skip': 186, 'acc_skip': 1.0, 'acc_full': None}, '16': {'n': 246, 'truncated': 1, 'n_skip': 246, 'acc_skip': 0.988, 'acc_full': None}}
+[round 4 eval | P=5] {'8': {'vis_correct': 0.636, 'all_hops_correct': 0.0, 'truncated': 0, 'acc': 1.0, 'mean_think': 39.2, 'mean_corr_think': 39.2, 'near_zero_cot_correct': 0.0}, '16': {'vis_correct': 0.568, 'all_hops_correct': 0.0, 'truncated': 0, 'acc': 1.0, 'mean_think': 61.1, 'mean_corr_think': 61.1, 'near_zero_cot_correct': 0.0}}
+varloop P=5 answer L1:nl d=8 acc=0.990 constrained=0.990 leak=0 len=268 11.1s
+varloop P=5 answer L1:nl d=16 acc=0.950 constrained=0.950 leak=1 len=465 18.1s

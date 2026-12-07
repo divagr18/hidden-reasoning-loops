@@ -10,7 +10,7 @@ __pycache__/
 /.optc/
 /.local/
 /.backup_optC/
-/docs/BLOG_OUTLINE.md
+/docs/BLOG_*.md
 /results/optC/
 *.egg-info/
 .pytest_cache/
