@@ -1,8 +1,4 @@
-"""Phase 3 causal mechanism & localization primitives for Inkling-2 looped transformers.
-
-Fixes issue #1 (true causal localization over pass x layer x message-channel) and issue #2
-(2x2 causal intervention matrix separating vertical messages, pass-p KV-cache backup copies,
-and prefill-time vs post-prompt attention knockout).
+"""Hooks for causal experiments on the loop: message swaps, attention knockouts, per-pass KV resets.
 
 IMPORTANT (verified from modeling_inkling2_loop.py):
   - `eager_attention_forward` uses an ADDITIVE float mask (`0.0` allow, `-1e9` / `finfo.min` mask).

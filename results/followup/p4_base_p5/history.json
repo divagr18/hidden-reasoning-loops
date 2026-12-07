@@ -1,0 +1,69 @@
+[
+  {
+    "round": 0,
+    "eval": {
+      "8": {
+        "vis_correct": 1.0,
+        "all_hops_correct": 1.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 224.7,
+        "mean_corr_think": 224.7,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 1.0,
+        "all_hops_correct": 1.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 280.6,
+        "mean_corr_think": 280.6,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 12.66
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 228,
+        "truncated": 0,
+        "n_skip": 0,
+        "acc_skip": null,
+        "acc_full": 1.0
+      },
+      "16": {
+        "n": 204,
+        "truncated": 16,
+        "n_skip": 2,
+        "acc_skip": 0.0,
+        "acc_full": 0.931
+      }
+    },
+    "selected_all_hops": 1.0,
+    "round": 1,
+    "accepted": 72,
+    "selected_mean_think": 172.5,
+    "eval": {
+      "8": {
+        "vis_correct": 1.0,
+        "all_hops_correct": 1.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 159.2,
+        "mean_corr_think": 159.2,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 1.0,
+        "all_hops_correct": 1.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 219.2,
+        "mean_corr_think": 219.2,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 73.68
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "lost": 4,
+  "won": 5,
+  "mcnemar_p": 1.0,
+  "model": "varloop",
+  "adapter": "adapters/L1_nl_var_s0_final",
+  "passes": 3,
+  "gsm8k_base": {
+    "acc": 0.963,
+    "correct": 289,
+    "n": 300,
+    "mean_think": 323.0,
+    "truncated": 2
+  },
+  "gsm8k_adapted": {
+    "acc": 0.967,
+    "correct": 290,
+    "n": 300,
+    "mean_think": 253.0,
+    "truncated": 0
+  },
+  "prose_mean_kl_nats": 0.00912,
+  "prose_max_kl_nats": 0.01433,
+  "seconds": 6319.3
+}

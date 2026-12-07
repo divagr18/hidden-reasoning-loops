@@ -1,0 +1,198 @@
+[
+  {
+    "round": 0,
+    "eval": {
+      "8": {
+        "vis_correct": 0.643,
+        "all_hops_correct": 0.033,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 218.7,
+        "mean_corr_think": 218.7,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.614,
+        "all_hops_correct": 0.0,
+        "truncated": 4,
+        "acc": 0.9,
+        "mean_think": 319.2,
+        "mean_corr_think": 266.1,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 9.88
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 258,
+        "truncated": 1,
+        "n_skip": 251,
+        "acc_skip": 0.992,
+        "acc_full": 1.0
+      },
+      "16": {
+        "n": 174,
+        "truncated": 12,
+        "n_skip": 174,
+        "acc_skip": 0.885,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 1,
+    "accepted": 72,
+    "selected_mean_think": 99.8,
+    "eval": {
+      "8": {
+        "vis_correct": 0.559,
+        "all_hops_correct": 0.017,
+        "truncated": 0,
+        "acc": 0.983,
+        "mean_think": 81.1,
+        "mean_corr_think": 81.3,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.522,
+        "all_hops_correct": 0.0,
+        "truncated": 1,
+        "acc": 0.9,
+        "mean_think": 127.4,
+        "mean_corr_think": 111.8,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 27.63
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 216,
+        "truncated": 0,
+        "n_skip": 216,
+        "acc_skip": 1.0,
+        "acc_full": null
+      },
+      "16": {
+        "n": 216,
+        "truncated": 2,
+        "n_skip": 216,
+        "acc_skip": 0.949,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 2,
+    "accepted": 72,
+    "selected_mean_think": 67.1,
+    "eval": {
+      "8": {
+        "vis_correct": 0.547,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 0.983,
+        "mean_think": 67.0,
+        "mean_corr_think": 67.0,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.521,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 0.933,
+        "mean_think": 75.1,
+        "mean_corr_think": 74.8,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 17.61
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 198,
+        "truncated": 0,
+        "n_skip": 198,
+        "acc_skip": 1.0,
+        "acc_full": null
+      },
+      "16": {
+        "n": 234,
+        "truncated": 0,
+        "n_skip": 234,
+        "acc_skip": 1.0,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 3,
+    "accepted": 72,
+    "selected_mean_think": 46.7,
+    "eval": {
+      "8": {
+        "vis_correct": 0.557,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 0.967,
+        "mean_think": 32.0,
+        "mean_corr_think": 31.9,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.524,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 0.933,
+        "mean_think": 39.6,
+        "mean_corr_think": 39.6,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 8.4
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 192,
+        "truncated": 0,
+        "n_skip": 192,
+        "acc_skip": 1.0,
+        "acc_full": null
+      },
+      "16": {
+        "n": 240,
+        "truncated": 0,
+        "n_skip": 240,
+        "acc_skip": 0.975,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 4,
+    "accepted": 72,
+    "selected_mean_think": 35.0,
+    "eval": {
+      "8": {
+        "vis_correct": 0.561,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 0.95,
+        "mean_think": 30.8,
+        "mean_corr_think": 30.7,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.51,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 0.95,
+        "mean_think": 38.4,
+        "mean_corr_think": 38.5,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 5.6
+  }
+]

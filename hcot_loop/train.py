@@ -1,14 +1,8 @@
-"""Phase 2: Matched-convergence LoRA + full loop-gate SFT for Inkling-2 varloop.
+"""Answer-only fine-tuning: LoRA on attention plus the loop message gates.
 
-Fixes issue #3 from OLMo-Hybrid:
-  - Uses native `TML-d24-varloop-research` pass counts (`--passes 1`, `--passes 3`, `--passes 5`,
-    or varloop multi-pass `--passes 1 2 3` sampled per batch) with zero post-hoc hard clamping.
-  - Matched convergence: evaluates periodically on a held-out selection set at `max_depth`
-    (`seed=99`) and stops early once selection accuracy >= 0.98 for 3 consecutive evals (or
-    plateaus), giving slower arms (e.g. P=1) the full budget up to `--max-steps` so optimization
-    speed is not confounded with reasoning-depth capacity.
-  - Saves both `best` (highest selection accuracy) and `final` adapters, including `loop_params.pt`
-    for the unfrozen BF16/FP32 message-gate and AttnRes parameters.
+Depth curriculum, then early stopping once held-out accuracy at `--max-depth` reaches `--stop-acc` for
+`--stop-patience` evals. `--passes 1 2 3` samples a pass count per step; `--gamma 0` turns cross-pass messages off.
+Saves `<out>` (best) and `<out>_final`.
 
 Example (fixed-P arm):
     python -m hcot_loop.train --task L1 --fmt sym --passes 3 --max-depth 8 --seed 0 --out adapters/L1_sym_p3_s0

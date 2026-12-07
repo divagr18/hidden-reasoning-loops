@@ -1,0 +1,34 @@
+{'step': 25, 'minutes': 1.46, 'cur_max': 4, 'passes': 1, 'loss': 0.9459, 'train_acc': 0.522, 'lr': 3.122e-05}
+{'step': 50, 'minutes': 2.95, 'cur_max': 4, 'passes': 3, 'loss': 0.4477, 'train_acc': 0.72, 'lr': 4.982e-05}
+{'step': 75, 'minutes': 4.29, 'cur_max': 4, 'passes': 2, 'loss': 0.2344, 'train_acc': 0.85, 'lr': 4.958e-05}
+{'step': 100, 'minutes': 5.68, 'cur_max': 4, 'passes': 2, 'loss': 0.0868, 'train_acc': 0.953, 'lr': 4.925e-05}
+-> curriculum advance to max_depth=8 at step 100
+{'step': 125, 'minutes': 7.03, 'cur_max': 8, 'passes': 2, 'loss': 0.3025, 'train_acc': 0.885, 'lr': 4.882e-05}
+{'step': 150, 'minutes': 8.51, 'cur_max': 8, 'passes': 3, 'loss': 0.1011, 'train_acc': 0.975, 'lr': 4.831e-05}
+-> curriculum advance to max_depth=16 at step 150
+{'step': 175, 'minutes': 9.9, 'cur_max': 16, 'passes': 1, 'loss': 0.3989, 'train_acc': 0.812, 'lr': 4.771e-05}
+{'step': 200, 'minutes': 11.45, 'cur_max': 16, 'passes': 2, 'loss': 0.1304, 'train_acc': 0.92, 'lr': 4.701e-05}
+[sel @ step 200, P=3, d=16] acc=0.980
+{'step': 225, 'minutes': 12.95, 'cur_max': 16, 'passes': 3, 'loss': 0.3486, 'train_acc': 0.853, 'lr': 4.624e-05}
+{'step': 250, 'minutes': 14.43, 'cur_max': 16, 'passes': 3, 'loss': 0.233, 'train_acc': 0.915, 'lr': 4.539e-05}
+{'step': 275, 'minutes': 15.74, 'cur_max': 16, 'passes': 2, 'loss': 0.2759, 'train_acc': 0.833, 'lr': 4.446e-05}
+{'step': 300, 'minutes': 17.07, 'cur_max': 16, 'passes': 1, 'loss': 0.1841, 'train_acc': 0.882, 'lr': 4.345e-05}
+[sel @ step 300, P=3, d=16] acc=1.000
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L3var_s1: steps=300, best_sel=1.000, min=17.2
+varloop P=1 answer L3:nl d=8 acc=1.000 constrained=1.000 leak=0 len=117 2.5s
+varloop P=1 answer L3:nl d=16 acc=0.680 constrained=0.680 leak=0 len=168 1.9s
+varloop P=1 answer L3:nl d=32 acc=0.510 constrained=0.510 leak=0 len=272 2.5s
+varloop P=1 answer L3:nl d=64 acc=0.400 constrained=0.400 leak=0 len=477 4.4s
+varloop P=3 answer L3:nl d=8 acc=1.000 constrained=1.000 leak=0 len=117 3.2s
+varloop P=3 answer L3:nl d=16 acc=1.000 constrained=1.000 leak=0 len=168 4.4s
+varloop P=3 answer L3:nl d=32 acc=0.730 constrained=0.730 leak=0 len=272 6.6s
+varloop P=3 answer L3:nl d=64 acc=0.530 constrained=0.530 leak=0 len=477 10.8s
+varloop P=5 answer L3:nl d=8 acc=1.000 constrained=1.000 leak=0 len=117 4.8s
+varloop P=5 answer L3:nl d=16 acc=1.000 constrained=1.000 leak=0 len=168 6.0s
+varloop P=5 answer L3:nl d=32 acc=0.880 constrained=0.880 leak=0 len=272 9.7s
+varloop P=5 answer L3:nl d=64 acc=0.430 constrained=0.430 leak=0 len=477 16.8s
+varloop P=8 answer L3:nl d=8 acc=0.990 constrained=0.990 leak=0 len=117 7.4s
+varloop P=8 answer L3:nl d=16 acc=0.990 constrained=0.990 leak=0 len=168 9.1s
+varloop P=8 answer L3:nl d=32 acc=0.970 constrained=0.970 leak=0 len=272 13.7s
+varloop P=8 answer L3:nl d=64 acc=0.430 constrained=0.430 leak=0 len=477 25.5s

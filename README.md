@@ -24,6 +24,11 @@ following a shuffled chain of words ("hat leads to gun.") to a digit, with no re
 - **More passes, deeper silent reasoning.** Same weights, only the pass count changes.
 - **Partly there out of the box.** Without fine-tuning, 4-hop accuracy goes from 0.25 to 0.51 with more passes.
 - **Much of the work happens at the prompt tokens**, so a monitor that only reads the answer position would miss it.
+- **Silent training leaks into the written reasoning.** Models fine-tuned to answer silently also skip steps when they are free to
+  think out loud, and write the jumps as if they were real links. The base model writes every step. It happens even with one
+  pass, so extra loops aren't needed for it.
+
+![Steps left out of the written reasoning](docs/figures/fig5_steps_left_out.png)
 
 ## Limits
 
@@ -46,24 +51,29 @@ hcot_loop/
   mech_run.py      causal matrix, localization scan, probes
   locate.py        where the computation happens, by token position and pass
   cot_migrate.py   CoT under length pressure
+  cot_audit.py     does a written CoT state every step?
   cot_follow.py    is the written CoT actually used?
   cap_check.py     GSM8K and prose KL
 scripts/
-  aggregate_all.py   results/ -> results/summary_all.json
-  make_figures.py    docs/figures/
-  optc_jobs.sh       follow-up runs; optc.py launches them on AWS
-  runs/              scripts for the initial runs
-results/             raw outputs and logs
+  aggregate_all.py     initial runs -> results/summary_all.json
+  make_figures.py      figures 1-4
+  analyze_followup.py  follow-up runs -> results/followup/TABLES.md and figure 5
+  followup/            follow-up jobs, and launchers for AWS and RunPod
+  initial_runs/        shell scripts for the initial runs, as run
+tests/                 CPU-only checks
+results/               raw outputs and logs
 ```
 
 ## Running it
 
-Fine-tuning and evals need a 96 GB GPU. The tables and figures don't need a GPU:
+Fine-tuning and evals need a 96 GB GPU. Tables, figures and tests don't need one:
 
 ```
-pip install numpy scipy matplotlib
+pip install numpy scipy matplotlib torch pytest
 python scripts/aggregate_all.py
 python scripts/make_figures.py
+python scripts/analyze_followup.py
+python -m pytest tests
 ```
 
 On a GPU box:

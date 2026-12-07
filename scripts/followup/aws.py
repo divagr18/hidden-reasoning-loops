@@ -1,9 +1,9 @@
-"""Option C orchestration: plan | launch | retry | sync | teardown.
+"""Run the follow-up experiments on AWS: plan | launch | retry | sync | teardown.
 
-  python scripts/optc.py plan --boxes 10
-  python scripts/optc.py launch --boxes 10 --yes    # spends money; boxes then run and stop by themselves
-  python scripts/optc.py sync                       # pull results from S3, show status
-  python scripts/optc.py teardown --yes             # final pull, then delete this run's boxes + bucket
+  python scripts/followup/aws.py plan --boxes 10
+  python scripts/followup/aws.py launch --boxes 10 --yes    # spends money; boxes then run and stop by themselves
+  python scripts/followup/aws.py sync                       # pull results from S3, show status
+  python scripts/followup/aws.py teardown --yes             # final pull, then delete this run's boxes + bucket
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / ".optc" / "optc_state.json"
 RATE, SETUP_H, TAG = 3.363, 0.35, "inkling-optc"
 REGIONS = {"us-east-1": 6, "us-east-2": 4, "us-west-2": 4}  # 8-vCPU boxes allowed by current G quota
@@ -87,7 +87,7 @@ def cap_hours(lane: list[str], end: float) -> float:
 
 
 def lane_args(lane: list[str]) -> str:
-    """JOB:TIMEOUT_MINUTES for optc_jobs.sh."""
+    """JOB:TIMEOUT_MINUTES for jobs.sh."""
     return " ".join(f"{j}:{420 if j.endswith('p5') else max(60, int(JOBS[j][0] * 60 * 2))}" for j in lane)
 
 
@@ -116,7 +116,7 @@ sudo -iu ubuntu bash <<'W'
 source ~/optc_env
 mkdir -p ~/inkling-loop/logs ~/inkling-loop/done && cd ~/inkling-loop
 curl -sf --retry 8 --retry-all-errors "$GET_code" | tar xz
-if bash scripts/optc_setup.sh > logs/setup.log 2>&1; then bash scripts/optc_jobs.sh {jobs}
+if bash scripts/followup/setup.sh > logs/setup.log 2>&1; then bash scripts/followup/jobs.sh {jobs}
 else echo SETUP_FAILED >> logs/lane.log; tar czf /tmp/res.tgz logs && curl -sf -T /tmp/res.tgz "$PUT_results"; fi
 W
 shutdown -c; shutdown -h +3
@@ -142,7 +142,7 @@ def launch(n: int):
     s3.upload_file(str(STATE.parent / "code.tgz"), st["bucket"], "code.tgz")
     for r in REGIONS:
         vpc = aws(r, "describe-vpcs", "--filters", "Name=is-default,Values=true")["Vpcs"][0]["VpcId"]
-        st["sgs"][r] = aws(r, "create-security-group", "--group-name", TAG, "--description", "temporary SSH for inkling option C", "--vpc-id", vpc)["GroupId"]
+        st["sgs"][r] = aws(r, "create-security-group", "--group-name", TAG, "--description", "temporary SSH for follow-up runs", "--vpc-id", vpc)["GroupId"]
         save(st)
         aws(r, "authorize-security-group-ingress", "--group-id", st["sgs"][r], "--protocol", "tcp", "--port", "22", "--cidr", f"{my_ip}/32")
     retry(n, 60)

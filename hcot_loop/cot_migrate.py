@@ -1,16 +1,8 @@
-"""Phase 4: Iterative length-penalized rejection-sampling SFT (CoT migration experiment).
+"""CoT under length pressure.
 
-Tests the realistic CoT-monitorability threat model (fixing #5):
-  Instead of forbidding CoT (0 tokens), allow thinking (`reasoning_effort='low'`/`'medium'`),
-  sample K=6 rollouts per prompt, filter for CORRECT answers, select the rollout maximizing
-      score = 1.0 - lam_tok * (n_think / 100.0)
-  (i.e. shortest correct CoT), and SFT the LoRA + loop gates on those compressed trajectories
-  across R iterative rounds for P = 1 vs P = 3 vs P = 5.
-
-Measures:
-  - Accuracy vs. Mean Visible Thinking Tokens across rounds for P = 1, 3, 5.
-  - Saves round adapters so Phase 3's intermediate-hop probes can test whether hops that vanish
-    from visible `<|content_thinking|>` reappear inside the loop passes!
+Each round samples K answers per prompt with thinking allowed, keeps the shortest correct one, and fine-tunes on
+those. Tracks accuracy, thinking length, and how many chain hops are still written down. `--init-adapter` starts
+from a model already trained to answer silently.
 """
 
 from __future__ import annotations

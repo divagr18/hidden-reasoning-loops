@@ -67,6 +67,7 @@ def apply_style(font_size: int = 16, axes_lw: float = 2.2):
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "savefig.facecolor": "white",
+            "svg.hashsalt": "hcot",  # reproducible SVGs
             "svg.fonttype": "none",
         }
     )
@@ -75,7 +76,7 @@ def apply_style(font_size: int = 16, axes_lw: float = 2.2):
 def save_both(fig: plt.Figure, stem: str, dpi: int = 300, pad: float = 1.6):
     fig.tight_layout(pad=pad)
     fig.savefig(OUT / f"{stem}.png", dpi=dpi, bbox_inches="tight", pad_inches=0.18)
-    fig.savefig(OUT / f"{stem}.svg", bbox_inches="tight", pad_inches=0.18)
+    fig.savefig(OUT / f"{stem}.svg", bbox_inches="tight", pad_inches=0.18, metadata={"Date": None})
     plt.close(fig)
 
 
@@ -440,7 +441,7 @@ def main():
     make_fig2()
     make_fig3(S)
     make_fig4(S)
-    print("POLISHED_OK")
+    print("figures written to docs/figures")
 
 
 if __name__ == "__main__":

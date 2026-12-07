@@ -17,7 +17,7 @@ Tasks:
       like a 16-state automaton). Gate equations are shuffled in the prompt. Wire indices
       past layer 0 are arbitrary, so per-wire probes on those layers are not meaningful.
 
-  L3  Parity (T2 bridge to OLMo-Hybrid / hidden-reasoning study), both sym and nl.
+  L3  Parity of a light switch (the task from the earlier hidden-reasoning repo).
 
 Every item splits the user prompt into:
   prefix + body + sep + question

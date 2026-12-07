@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Usage: optc_jobs.sh JOB...   Runs Option C jobs in order; a failed job is logged and the lane continues.
+# Follow-up experiments. Usage: jobs.sh JOB:TIMEOUT_MINUTES...  A failed job is logged and the next one runs.
+# To run one job by hand, read its case below: each is a few plain python commands.
 cd ~/inkling-loop && source .venv/bin/activate
 export CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mountpoint -q /opt/dlami/nvme && export HF_HOME=/opt/dlami/nvme/hf
@@ -93,7 +94,7 @@ if [ "${1:-}" = --one ]; then run_job $2; exit; fi
 for JT in "$@"; do   # JOB:TIMEOUT_MINUTES
   J=${JT%:*}
   echo "START $J $(date -u +%T)" >> logs/lane.log
-  timeout -k 60 ${JT#*:}m bash scripts/optc_jobs.sh --one $J > logs/$J.log 2>&1; rc=$?
+  timeout -k 60 ${JT#*:}m bash scripts/followup/jobs.sh --one $J > logs/$J.log 2>&1; rc=$?
   [ $rc = 0 ] && touch done/$J
   echo "END $J rc=$rc $(date -u +%T)" >> logs/lane.log
 done

@@ -3,7 +3,7 @@
 Model: `thinkingmachines/TML-d24-varloop-research`, with a zero-shot check on `thinkingmachines/Inkling-2-Mini`.
 Follow-up to [hidden-reasoning](https://github.com/divagr18/hidden-reasoning).
 
-> **Status.** Follow-up runs are in progress (see [Open questions](#open-questions-and-the-runs-that-address-them)).
+> **Status.** Follow-up runs are in progress (see [Follow-up runs](#follow-up-runs)).
 > Sections marked **pending** will change.
 
 ## Summary
@@ -16,8 +16,9 @@ Follow-up to [hidden-reasoning](https://github.com/divagr18/hidden-reasoning).
 4. **Other tasks, few seeds.** Parity reaches twice the training length with more passes (1 seed). Small Boolean circuits work
    at depth 3 but not 4 (1 of 2 variable-pass seeds).
 5. **Much of the computation happens at the prompt tokens**, not only at the answer position.
-6. **Under length pressure the base model's CoT gets shorter but still states every hop.** This does *not* show that a model
-   able to hide its steps chooses not to: that model could not solve 8 hops silently.
+6. **Training a model to answer silently makes its written reasoning skip steps too**, even when it is free to write them all.
+   The base model writes every step, and up to 8 hops its CoT gets shorter under length pressure without skipping any. See
+   [Follow-up runs](#follow-up-runs).
 
 "Passes not used in fine-tuning" are marked `*`. The base model was mid-trained on `P` from 1 to 5, so `P=4` and `P=5` are new
 only relative to the fine-tuning. `P=6` and `P=8` are new to the model.
@@ -116,8 +117,8 @@ Exact two-sided tests over seeds. With 5 vs 5 seeds the smallest possible p is 0
 The links are still within range of each other, so this shows the answer can be read out through full-attention layers, not that
 the chain is followed there.
 
-**General capability (pending).** GSM8K, 60 problems: base 53, fine-tuned 57 (p = 0.32), so no drop detected. Responses were
-capped at 512 tokens. Mean KL on 12 prose passages is 0.009 nats.
+**General capability.** GSM8K, 300 problems: base 289, fine-tuned 290. An earlier 60-problem run, capped at 512 tokens, gave 53
+and 57. Mean KL on 12 prose passages is 0.009 nats.
 
 ## Other tasks
 
@@ -201,7 +202,7 @@ labels past layer 0 are arbitrary.
 
 No single (pass, layer) swap flips more than 4% of `L1` answers or 15% of `L2` answers.
 
-## CoT under length pressure (pending)
+## CoT under length pressure, from the base model
 
 4 rounds, 72 prompts per round, training on the shortest correct of 6 samples. 1 seed per arm, starting from the **base** model.
 Thinking tokens at d = 4 / 6 / 8:
@@ -217,19 +218,35 @@ Thinking tokens at d = 4 / 6 / 8:
 - These models are near chance at d=8 without CoT, so skipping hops would mostly have produced wrong answers, which the
   procedure discards. It is about 72 optimizer steps in total.
 
-## Open questions and the runs that address them
+## Follow-up runs
 
-Code: `scripts/optc_jobs.sh`.
+**In progress.** All tables so far: [`results/followup/TABLES.md`](../results/followup/TABLES.md). Code: `scripts/followup/jobs.sh`.
 
-| question | run |
-|---|---|
-| Does a model that *can* solve the task silently drop its CoT? | length pressure from the fine-tuned adapters at d = 8 and 16 |
-| Are the written hops used? | edit or truncate the model's own CoT (`cot_follow.py`) |
-| Are messages needed, with matched training? | γ = 0 on variable passes, 5 seeds; γ = 0 at test time |
-| Does it work if link tokens cannot know the question? | start word placed after the links (`nlq`) |
-| Where is the chain followed? | attention blocked between links; single-pass swaps by position (`locate.py`) |
-| Do `L2` and `L3` hold up? | more seeds, matched schedules, `L3` trained on d ≤ 16 |
-| Is general capability intact? | GSM8K, 300 problems, 1,536-token cap |
+![Steps left out of the written reasoning](figures/fig5_steps_left_out.png)
+
+**Silent training makes the written reasoning skip steps.** These runs repeat the length-pressure experiment at 8 and 16 hops,
+starting from models already fine-tuned to answer silently. Thinking is allowed, and nothing rewards brevity before round 1.
+
+- Before any length pressure, 89–98% of correct 16-hop answers leave out at least one intermediate word (2 seeds, `P=1` and
+  `P=5`). The base model (`P=5`) leaves out none.
+- The jumps are written as if they were real links. For the chain `gob hog fry cow era fat gut ire hub bag fin cob ice ill fox
+  end 2`, the model writes `gob -> hog -> cow -> gut -> ire -> bag -> cob -> ill -> end -> 2`.
+- After four rounds at `P=1` it leaves out 7.4 of 15 words in about 40 tokens, at 95% accuracy (both seeds).
+- This happens with a single pass, so extra loop passes are not needed for it. `P=5` and the base-model control are still running.
+
+**Other finished runs**
+
+- *Start word after the links* (1 seed): `P=5` still gets 0.95 at 24 hops and 0.89 at 28.
+- *Where it happens* (1 seed each): with the start word first, copying messages at the question and answer tokens flips 0–7% of
+  answers, and at the prompt tokens 100%. With the start word last, the work moves to the question tokens. Prompt swaps do
+  nothing there by construction, because both prompts are identical up to the question.
+- *Boolean circuits*: a second variable-pass seed gets 0.87 at depth 3, against 0.59–0.61 for two `P=1`-trained models on the
+  same schedule (all tested at `P=3`).
+- *Parity trained on 16 flips* (2 seeds): 0.97 and 1.00 at 32 flips with 8 passes, chance at 64.
+- *GSM8K, 300 problems*: base 289, fine-tuned 290.
+
+**Still running:** length pressure at `P=5` and on the base model, whether the written steps are used (`cot_follow.py`), γ = 0
+controls with 5 seeds, and the remaining seeds.
 
 ## Compute
 

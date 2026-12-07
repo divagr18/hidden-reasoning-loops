@@ -1,4 +1,4 @@
-"""Run Option C lanes that found no AWS capacity on RunPod Secure Cloud: launch | test | status | delete.
+"""Run follow-up lanes that found no AWS capacity on RunPod Secure Cloud: launch | test | status | delete.
 
 Pods are self-contained like the AWS boxes: code and adapters via presigned S3 URLs, results uploaded every 5 min.
 Auto-stop (not delete), three ways: when the lane ends, after 45 min with no GPU job, and RunPod's own `stopAfter`.
@@ -15,9 +15,9 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import optc
+import aws as cloud
 
-STATE = optc.STATE.parent / "runpod_state.json"
+STATE = cloud.STATE.parent / "runpod_state.json"
 GPU = "NVIDIA RTX PRO 6000 Blackwell Server Edition"
 IMAGE = "runpod/base:1.0.3-ubuntu2404"
 
@@ -46,9 +46,9 @@ chmod 600 optc_env; source optc_env
 mkdir -p inkling-loop/logs inkling-loop/done; cd inkling-loop
 command -v tar curl > /dev/null || (apt-get update && apt-get install -y curl tar)
 [ -d hcot_loop ] || curl -sf --retry 8 --retry-all-errors "$GET_code" | tar xz --no-same-owner
-if [ -f .venv/ok ] || { rm -rf .venv; bash scripts/optc_setup.sh > logs/setup.log 2>&1 && touch .venv/ok; }; then
+if [ -f .venv/ok ] || { rm -rf .venv; bash scripts/followup/setup.sh > logs/setup.log 2>&1 && touch .venv/ok; }; then
   TODO=; for J in @JOBS@; do [ -f done/${J%:*} ] || TODO="$TODO $J"; done
-  bash scripts/optc_jobs.sh $TODO
+  bash scripts/followup/jobs.sh $TODO
 else echo SETUP_FAILED >> logs/lane.log; tar czf /tmp/res.tgz logs && curl -sf -T /tmp/res.tgz "$PUT_results"; fi
 touch /workspace/FINISHED; sleep 60; stop_pod
 """
@@ -96,8 +96,8 @@ def launch(only: list[int]):
     import boto3
     from botocore.config import Config
 
-    aws_state = json.loads(optc.STATE.read_text())
-    lanes, end = optc.plan(10)
+    aws_state = json.loads(cloud.STATE.read_text())
+    lanes, end = cloud.plan(10)
     taken = {b["i"] for b in aws_state["boxes"]} | set(aws_state.get("external", []))
     s3 = boto3.client("s3", region_name="us-east-1", config=Config(signature_version="s3v4"))
 
@@ -109,10 +109,10 @@ def launch(only: list[int]):
         assert not any(j.startswith("var_s") for j in lanes[i])
         env = {"GET_code": url("get", "code.tgz"), "PUT_results": url("put", f"results/box{i}.tgz")}
         env |= {f"GET_var_s{s}": url("get", f"adapters/var_s{s}.tgz") for s in range(5)}
-        script = BOOT.replace("@STOP@", STOP).replace("@JOBS@", optc.lane_args(lanes[i])).replace("@ENV@", "\n".join(f"export {k}='{v}'" for k, v in env.items()))
-        deploy(f"{optc.TAG}-{i}", GPU, script, optc.cap_hours(lanes[i], end[i]), disk=60, volume=40, cuda=["13.0", "13.1", "13.2", "13.3"])
-        aws_state.setdefault("external", []).append(i)  # optc.py retry must not launch this lane again
-        optc.save(aws_state)
+        script = BOOT.replace("@STOP@", STOP).replace("@JOBS@", cloud.lane_args(lanes[i])).replace("@ENV@", "\n".join(f"export {k}='{v}'" for k, v in env.items()))
+        deploy(f"{cloud.TAG}-{i}", GPU, script, cloud.cap_hours(lanes[i], end[i]), disk=60, volume=40, cuda=["13.0", "13.1", "13.2", "13.3"])
+        aws_state.setdefault("external", []).append(i)  # aws.py retry must not launch this lane again
+        cloud.save(aws_state)
 
 
 def status():
@@ -137,7 +137,7 @@ if __name__ == "__main__":
         if a.cmd == "launch":
             launch(a.lanes)
         elif a.cmd == "test":  # cheap pod that should stop itself within ~2 minutes
-            deploy(f"{optc.TAG}-stoptest", "NVIDIA RTX A4000", "#!/bin/bash\n" + STOP + "echo hi > /workspace/x; sleep 20; stop_pod\n", 0.5, 10, 1)
+            deploy(f"{cloud.TAG}-stoptest", "NVIDIA RTX A4000", "#!/bin/bash\n" + STOP + "echo hi > /workspace/x; sleep 20; stop_pod\n", 0.5, 10, 1)
         else:  # only pods recorded in runpod_state.json
             for name, p in load().items():
                 gql(f'mutation {{ podTerminate(input:{{podId:"{p["id"]}"}}) }}')

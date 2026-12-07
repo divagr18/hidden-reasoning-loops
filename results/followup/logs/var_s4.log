@@ -1,0 +1,15 @@
+{'step': 25, 'minutes': 1.72, 'cur_max': 2, 'passes': 1, 'loss': 0.191, 'train_acc': 0.895, 'lr': 3.123e-05}
+{'step': 50, 'minutes': 3.13, 'cur_max': 2, 'passes': 3, 'loss': 0.0072, 'train_acc': 0.995, 'lr': 4.99e-05}
+-> curriculum advance to max_depth=4 at step 50
+{'step': 75, 'minutes': 4.48, 'cur_max': 4, 'passes': 2, 'loss': 0.1404, 'train_acc': 0.922, 'lr': 4.976e-05}
+-> curriculum advance to max_depth=6 at step 75
+{'step': 100, 'minutes': 6.13, 'cur_max': 6, 'passes': 3, 'loss': 0.0834, 'train_acc': 0.958, 'lr': 4.958e-05}
+-> curriculum advance to max_depth=8 at step 100
+[sel @ step 100, P=3, d=8] acc=1.000
+{'step': 125, 'minutes': 7.83, 'cur_max': 8, 'passes': 2, 'loss': 0.0731, 'train_acc': 0.96, 'lr': 4.934e-05}
+{'step': 150, 'minutes': 9.27, 'cur_max': 8, 'passes': 2, 'loss': 0.0432, 'train_acc': 0.983, 'lr': 4.904e-05}
+{'step': 175, 'minutes': 10.79, 'cur_max': 8, 'passes': 1, 'loss': 0.0124, 'train_acc': 0.993, 'lr': 4.87e-05}
+{'step': 200, 'minutes': 12.47, 'cur_max': 8, 'passes': 2, 'loss': 0.0125, 'train_acc': 0.998, 'lr': 4.83e-05}
+[sel @ step 200, P=3, d=8] acc=1.000
+Early stop: sel_acc >= 0.98 for 2 evals
+DONE adapters/L1_nl_var_s4: steps=200, best_sel=1.000, min=12.6

@@ -1,8 +1,4 @@
-"""General capability & KL-drift check (fixing #4: WikiText-2 PPL alone is a weak capability proxy).
-
-Compares base `varloop` vs a fine-tuned adapter at P=3 on:
-  1) 60 held-out GSM8K math word problems (`openai/gsm8k`, test[:60], reasoning_effort='low')
-  2) Mean next-token KL(base || adapted) on 30 diverse general prose passages (non-task distribution).
+"""General capability check: GSM8K accuracy (paired) and next-token KL on 12 prose passages, base vs adapter.
 """
 
 from __future__ import annotations

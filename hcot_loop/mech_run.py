@@ -5,7 +5,6 @@ Subcommands:
   matrix  Run the full 2x2 causal intervention matrix at both D_train and D_extrap.
   scan    Causal localization scan across single passes, (pass, layer), and message channels.
   probe   Per-pass (p = 0..P-1) intermediate-hop linear probes (Pass x Hop heatmap).
-  steer   Stage-3 causal intermediate-hop steering verification.
 
 Example:
     python -m hcot_loop.mech_run matrix --adapter adapters/L1_sym_var_s0 --passes 3 --cells L1:sym:8 L1:sym:12 --n 100 --out results/p3/matrix_L1_s0.json
@@ -68,7 +67,7 @@ class Runner:
         return sp
 
 
-# --- 1. 2x2 CAUSAL INTERVENTION MATRIX (fixing #2) ---------------------------------------------
+# --- 1. 2x2 CAUSAL INTERVENTION MATRIX ---------------------------------------------
 
 
 def run_matrix(R: Runner, cells, n: int, out_path: str):
@@ -98,7 +97,7 @@ def run_matrix(R: Runner, cells, n: int, out_path: str):
             _, c_ko_all, _ = ex.eval_logits(sa, ko_rects=ko_all)
             _, c_ko_prefill_g, _ = ex.eval_logits(sa, ko_rects=ko_prefill_global, ko_layers=set(ex.full_layers))
 
-            # 1) Answer-only message swap (pass-p KV cache of A left intact -> tests KV backup trap)
+            # 1) Answer-only message swap (pass-p KV cache of A left intact)
             assert (sa.T - sa.q0) == (sb.T - sb.q0), (sa.T - sa.q0, sb.T - sb.q0)
             patch_ans = {k: (v[:, sb.q0 :, :, :], slice(sa.q0, None), None) for k, v in msgsB.items()}
             _, c_swap_ans, _ = ex.eval_logits(sa, patch_msgs=patch_ans)
@@ -173,7 +172,7 @@ def run_matrix(R: Runner, cells, n: int, out_path: str):
         Path(out_path).write_text(json.dumps(res, indent=2), encoding="utf-8")
 
 
-# --- 2. CAUSAL LOCALIZATION SCAN: PASS x LAYER x CHANNEL (fixing #1) ---------------------------
+# --- 2. CAUSAL LOCALIZATION SCAN: PASS x LAYER x CHANNEL ---------------------------
 
 
 def run_scan(R: Runner, cells, n: int, out_path: str):
@@ -329,7 +328,7 @@ def ridge_embed_probe(
     gold_idx: torch.Tensor,
     lams=(1e-1, 1.0, 10.0, 100.0, 1000.0),
 ):
-    """High-SNR embedding-regression ridge probe for L1 intermediate hops.
+    """Embedding-regression ridge probe for L1 intermediate hops.
 
     Fits linear map `X -> unit_embed(hop_k)` (avoids 120-class sample starvation) and evaluates
     4-way cosine ranking against the 4 chains' hop-k candidate words (`cand_embs`: [Nte, 4, E],
@@ -419,7 +418,7 @@ def run_probe(R: Runner, cells, n: int, out_path: str):
             H_ans.append(torch.stack([h[0, -1] for h in pass_h]).half().cpu())
             for k, (y, nc) in probe_targets(it).items():
                 if t == "L1" and k.startswith("hop_"):
-                    continue  # handled by high-SNR 4-way embedding regression below
+                    continue  # handled by 4-way embedding regression below
                 ys.setdefault(k, []).append(y)
                 ncls_map[k] = nc
             if t == "L1":

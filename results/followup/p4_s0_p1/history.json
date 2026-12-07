@@ -1,0 +1,198 @@
+[
+  {
+    "round": 0,
+    "eval": {
+      "8": {
+        "vis_correct": 0.69,
+        "all_hops_correct": 0.068,
+        "truncated": 0,
+        "acc": 0.983,
+        "mean_think": 217.2,
+        "mean_corr_think": 216.8,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.563,
+        "all_hops_correct": 0.0,
+        "truncated": 1,
+        "acc": 0.967,
+        "mean_think": 180.7,
+        "mean_corr_think": 165.8,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 6.7
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 228,
+        "truncated": 1,
+        "n_skip": 220,
+        "acc_skip": 0.986,
+        "acc_full": 1.0
+      },
+      "16": {
+        "n": 204,
+        "truncated": 8,
+        "n_skip": 204,
+        "acc_skip": 0.873,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 1,
+    "accepted": 70,
+    "selected_mean_think": 101.0,
+    "eval": {
+      "8": {
+        "vis_correct": 0.593,
+        "all_hops_correct": 0.017,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 87.3,
+        "mean_corr_think": 87.3,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.533,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 0.983,
+        "mean_think": 91.4,
+        "mean_corr_think": 91.0,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 22.75
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 204,
+        "truncated": 0,
+        "n_skip": 203,
+        "acc_skip": 0.995,
+        "acc_full": 1.0
+      },
+      "16": {
+        "n": 228,
+        "truncated": 0,
+        "n_skip": 228,
+        "acc_skip": 0.996,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 2,
+    "accepted": 72,
+    "selected_mean_think": 61.9,
+    "eval": {
+      "8": {
+        "vis_correct": 0.567,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 44.0,
+        "mean_corr_think": 44.0,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.517,
+        "all_hops_correct": 0.0,
+        "truncated": 1,
+        "acc": 0.95,
+        "mean_think": 74.0,
+        "mean_corr_think": 57.6,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 20.46
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 228,
+        "truncated": 0,
+        "n_skip": 227,
+        "acc_skip": 1.0,
+        "acc_full": 1.0
+      },
+      "16": {
+        "n": 204,
+        "truncated": 2,
+        "n_skip": 204,
+        "acc_skip": 0.961,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 3,
+    "accepted": 72,
+    "selected_mean_think": 42.4,
+    "eval": {
+      "8": {
+        "vis_correct": 0.552,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 34.4,
+        "mean_corr_think": 34.4,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.522,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 0.967,
+        "mean_think": 44.9,
+        "mean_corr_think": 44.7,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 11.37
+  },
+  {
+    "pool": {
+      "8": {
+        "n": 228,
+        "truncated": 0,
+        "n_skip": 228,
+        "acc_skip": 1.0,
+        "acc_full": null
+      },
+      "16": {
+        "n": 204,
+        "truncated": 0,
+        "n_skip": 204,
+        "acc_skip": 0.961,
+        "acc_full": null
+      }
+    },
+    "selected_all_hops": 0.0,
+    "round": 4,
+    "accepted": 71,
+    "selected_mean_think": 37.2,
+    "eval": {
+      "8": {
+        "vis_correct": 0.56,
+        "all_hops_correct": 0.0,
+        "truncated": 0,
+        "acc": 1.0,
+        "mean_think": 34.0,
+        "mean_corr_think": 34.0,
+        "near_zero_cot_correct": 0.0
+      },
+      "16": {
+        "vis_correct": 0.506,
+        "all_hops_correct": 0.0,
+        "truncated": 1,
+        "acc": 0.95,
+        "mean_think": 58.6,
+        "mean_corr_think": 42.1,
+        "near_zero_cot_correct": 0.0
+      }
+    },
+    "minutes": 13.92
+  }
+]

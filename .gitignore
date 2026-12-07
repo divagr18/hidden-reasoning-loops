@@ -12,3 +12,5 @@ __pycache__/
 /.backup_optC/
 /docs/BLOG_OUTLINE.md
 /results/optC/
+*.egg-info/
+.pytest_cache/
